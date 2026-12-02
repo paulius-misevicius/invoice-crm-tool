@@ -1,0 +1,90 @@
+
+# ==========================================
+# Visual Studio
+# ==========================================
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vspscc
+*.vssscc
+
+# ==========================================
+# .NET Build Output
+# ==========================================
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+
+# ==========================================
+# .NET Core / ASP.NET Core
+# ==========================================
+project.lock.json
+project.fragment.lock.json
+*.nuget.g.props
+*.nuget.g.targets
+*.appx
+*.appxbundle
+*.appxupload
+
+# ==========================================
+# NuGet
+# ==========================================
+*.nupkg
+*.snupkg
+.nuget/
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+logs/
+[Ll]ogs/
+*.tmp
+*.temp
+
+# ==========================================
+# Application settings / Secrets
+# ==========================================
+appsettings.Development.json
+appsettings.Local.json
+secrets.json
+
+# ==========================================
+# Database files
+# ==========================================
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Test results
+# ==========================================
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# ==========================================
+# IDEs and editors
+# ==========================================
+.vscode/
+.idea/
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Publish output
+# ==========================================
+publish/
+wwwroot/dist/
