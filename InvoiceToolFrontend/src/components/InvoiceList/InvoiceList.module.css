@@ -1,0 +1,48 @@
+.page {
+  width: 100%;
+}
+
+.headerSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filterSection {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filterButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 4px;
+  border-radius: 8px;
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.listSection {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.propertyLabels {
+  border-bottom: 1px solid black;
+  padding-bottom: 8px;
+}
+
+.invoiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.invoiceRow {
+  border: 1px solid black;
+  border-radius: 20px;
+}

@@ -1,0 +1,33 @@
+.listRow {
+  --side-width: 120px;
+
+  display: grid;
+  grid-template-columns: var(--side-width) 1fr;
+  align-items: center;
+  width: 100%;
+  transition: background-color 0.15s ease;
+  .checkbox {
+    width: 16px;
+    height: 16px;
+    justify-self: center;
+  }
+  .listRowContent {
+    display: grid;
+    gap: 20px;
+    grid-template-columns:
+      minmax(0, 0.2fr) minmax(0, 0.2fr) minmax(120px, 0.5fr)
+      minmax(0, 0.2fr) minmax(0, 0.2fr) var(--side-width);
+    align-items: center;
+    z-index: 1;
+    padding-block: 16px;
+  }
+  .icon {
+    justify-self: center;
+  }
+  &:has(.listRowContent:hover) {
+    background-color: lightgray;
+  }
+  &:has(.checkbox:checked) {
+    background-color: lightblue;
+  }
+}
