@@ -1,0 +1,11 @@
+@InvoiceToolBackend_HostAddress = http://localhost:5261
+
+GET {{InvoiceToolBackend_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{InvoiceToolBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
