@@ -1,9 +1,9 @@
 import styles from "./ListRow.module.css";
 import { Link } from "react-router";
-import type { ListRowProps } from "./ListRow.types";
+import type { InvoiceRowProps } from "./ListRow.types";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 
-export const ListRow = ({
+export const InvoiceRow = ({
   id,
   children,
   isSelected,
@@ -11,21 +11,21 @@ export const ListRow = ({
   handleSelect,
   to,
   className,
-}: ListRowProps) => {
+}: InvoiceRowProps) => {
   return (
     <div className={`${styles.listRow} ${className ?? ""}`}>
-      <label className="sr-only" htmlFor="select-all">
-        Select all items
+      <label className="sr-only" htmlFor="select-invoice">
+        Select invoice
       </label>
       <input
         className={styles.checkbox}
-        id="select-all"
+        id="select-invoice"
         type="checkbox"
         checked={isSelected}
         onChange={() => handleSelect(id)}
       />
       <Link
-        className={styles.listRowContent}
+        className={`${styles.listRowContent} ${styles.invoiceRow}`}
         style={{
           pointerEvents: isSelectMode ? "none" : undefined,
         }}

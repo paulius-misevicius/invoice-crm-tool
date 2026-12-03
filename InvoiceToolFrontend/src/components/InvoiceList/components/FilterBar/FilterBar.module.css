@@ -1,0 +1,11 @@
+.filterButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-inline: 4px;
+  border-radius: 8px;
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}

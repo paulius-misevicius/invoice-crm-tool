@@ -11,6 +11,9 @@
     height: 16px;
     justify-self: center;
   }
+  .icon {
+    justify-self: center;
+  }
   .listRowContent {
     display: grid;
     gap: 20px;
@@ -18,16 +21,14 @@
       minmax(0, 0.2fr) minmax(0, 0.2fr) minmax(120px, 0.5fr)
       minmax(0, 0.2fr) minmax(0, 0.2fr) var(--side-width);
     align-items: center;
-    z-index: 1;
+  }
+  .invoiceRow {
     padding-block: 16px;
   }
-  .icon {
-    justify-self: center;
-  }
-  &:has(.listRowContent:hover) {
+  &:has(.invoiceRow:hover) {
     background-color: lightgray;
   }
-  &:has(.checkbox:checked) {
+  &:has(.checkbox:checked):has(.invoiceRow) {
     background-color: lightblue;
   }
 }
