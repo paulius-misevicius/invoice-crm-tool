@@ -1,10 +1,10 @@
+import type { SelectBarProps } from "./SelectBar.types";
+
 export const SelectBar = ({
+  cancelSelect,
   selectedCount,
   totalCount,
-}: {
-  selectedCount: number;
-  totalCount: number;
-}) => {
+}: SelectBarProps) => {
   return (
     <>
       <p>
@@ -13,7 +13,7 @@ export const SelectBar = ({
       <div>
         <button>Download</button>
         <button>Delete</button>
-        <button>Cancel</button>
+        <button onClick={cancelSelect}>Cancel</button>
       </div>
     </>
   );

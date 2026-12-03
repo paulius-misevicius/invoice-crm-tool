@@ -15,6 +15,9 @@ export const InvoiceList = () => {
   const selectedCount = selectedIds.size;
   const isSelectMode = selectedCount > 0;
 
+  const cancelSelect = () => {
+    setSelectedIds(new Set());
+  };
   const handleSelect = (id: number) => {
     if (selectedIds.has(id)) {
       setSelectedIds((prev) => {
@@ -36,7 +39,7 @@ export const InvoiceList = () => {
 
       setSelectedIds(allIds);
     } else {
-      setSelectedIds(new Set());
+      cancelSelect();
     }
   };
 
@@ -48,7 +51,11 @@ export const InvoiceList = () => {
       </header>
       <section className={styles.filterSection}>
         {isSelectMode ? (
-          <SelectBar selectedCount={selectedCount} totalCount={totalCount} />
+          <SelectBar
+            cancelSelect={cancelSelect}
+            selectedCount={selectedCount}
+            totalCount={totalCount}
+          />
         ) : (
           <FilterBar />
         )}
