@@ -1,0 +1,35 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace InvoiceToolBackend.Entities
+{
+    public class Invoice
+    {
+        public int Id { get; set; }
+        public int SellerId { get; set; }
+        public int CustomerId { get; set; }
+        [MaxLength(50)]
+        public required string InvoiceSeries { get; set; }
+        public int InvoiceNumber { get; set; }
+        public DateTimeOffset IssuedOn { get; set; }
+        public DateTimeOffset UpdatedOn { get; set; }
+        [MaxLength(50)]
+        public required string SellerName { get; set; }
+        [MaxLength(200)]
+        public string SellerAddress { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string SellerVATNumber { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string SellerRegistrationNumber { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public required string CustomerName { get; set; }
+        [MaxLength(200)]
+        public string CustomerAddress { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string CustomerVATNumber { get; set; } = string.Empty;
+        [MaxLength(50)]
+        public string CustomerRegistrationNumber { get; set; } = string.Empty;
+        public bool IsActive { get; set; }
+        public Seller Seller { get; set; } = null!;
+        public Customer Customer { get; set; } = null!;
+    }
+}
