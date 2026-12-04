@@ -15,7 +15,8 @@ namespace InvoiceToolBackend.Entities
         public string RegistrationNumber { get; set; } = string.Empty;
         [MaxLength(50)]
         public string VATNumber { get; set; } = string.Empty;
-        public DateTimeOffset CreatedOn = DateTimeOffset.Now;
+        public DateTimeOffset CreatedOn { get; set; } = DateTimeOffset.Now;
+        [EnumDataType(typeof(ContactPlatform))]
         public ContactPlatform ContactPlatform { get; set; }
         [MaxLength(50)]
         public string ContactName { get; set; } = string.Empty;

@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Entities
 {
+    [Index(nameof(SellerId), nameof(InvoiceSeries), IsUnique = true)]
     public class SellerInvoiceSeries
     {
         public int Id { get; set; }

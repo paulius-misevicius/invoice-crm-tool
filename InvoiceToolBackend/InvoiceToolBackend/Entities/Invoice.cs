@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Entities
 {
+    [Index(nameof(SellerId), nameof(InvoiceSeries), nameof(InvoiceNumber), IsUnique = true)]
     public class Invoice
     {
         public int Id { get; set; }
@@ -9,6 +11,7 @@ namespace InvoiceToolBackend.Entities
         public int CustomerId { get; set; }
         [MaxLength(50)]
         public required string InvoiceSeries { get; set; }
+        [Range(1, int.MaxValue)]
         public int InvoiceNumber { get; set; }
         public DateTimeOffset IssuedOn { get; set; }
         public DateTimeOffset UpdatedOn { get; set; }
