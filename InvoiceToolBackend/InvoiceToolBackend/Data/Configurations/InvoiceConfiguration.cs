@@ -1,4 +1,5 @@
-﻿using InvoiceToolBackend.Entities;
+﻿using InvoiceToolBackend.Data.SeedData;
+using InvoiceToolBackend.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -18,6 +19,7 @@ namespace InvoiceToolBackend.Data.Configurations
                 .WithMany()
                 .HasForeignKey(i => i.CustomerId)
                 .OnDelete(DeleteBehavior.NoAction);
+            builder.HasData(InvoicesSeedData.Invoices);
         }
     }
 }
