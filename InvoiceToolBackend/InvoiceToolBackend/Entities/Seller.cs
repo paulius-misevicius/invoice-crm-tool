@@ -5,7 +5,7 @@ namespace InvoiceToolBackend.Entities
     public class Seller
     {
         public int Id { get; set; }
-        public int UserId { get; set; }
+        public string UserId { get; set; } = null!;
         [MaxLength(50)]
         public required string Name { get; set; }
         [MaxLength(200)]

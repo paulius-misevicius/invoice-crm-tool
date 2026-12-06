@@ -1,11 +1,15 @@
 using InvoiceToolBackend.Data;
 using InvoiceToolBackend.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.AddDbContext<ApplicationDbContext>(
+    options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services
     .AddIdentityCore<User>()
