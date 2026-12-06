@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206114220_InitialCreate";
+    public override string LastMigrationId => "20261206163407_AddSeedData";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -77,6 +77,47 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("SellerId");
 
                 b.ToTable("Customers");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Address = "Konstitucijos pr. 21, Vilnius",
+                        ContactName = "Jonas Petrauskas",
+                        ContactPlatform = 0,
+                        CreatedOn = new DateTimeOffset(new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        IsActive = true,
+                        Name = "UAB Tech Solutions",
+                        RegistrationNumber = "302987654",
+                        SellerId = 1,
+                        VATNumber = "LT100098765432"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        Address = "Laisvės al. 50, Kaunas",
+                        ContactName = "Aistė Kazlauskienė",
+                        ContactPlatform = 1,
+                        CreatedOn = new DateTimeOffset(new DateTime(2026, 2, 15, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        IsActive = true,
+                        Name = "UAB Green Energy",
+                        RegistrationNumber = "304567891",
+                        SellerId = 1,
+                        VATNumber = "LT100045678912"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        Address = "Pilies g. 5, Klaipėda",
+                        ContactName = "Mantas Jankauskas",
+                        ContactPlatform = 2,
+                        CreatedOn = new DateTimeOffset(new DateTime(2026, 3, 5, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        IsActive = true,
+                        Name = "MB Creative Studio",
+                        RegistrationNumber = "306123789",
+                        SellerId = 1,
+                        VATNumber = ""
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.CustomerEvent", b =>
@@ -103,6 +144,29 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("CustomerId");
 
                 b.ToTable("CustomerEvents");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        CustomerId = 1,
+                        Date = new DateTimeOffset(new DateTime(2026, 1, 10, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        Description = "Customer created"
+                    },
+                    new
+                    {
+                        Id = 2,
+                        CustomerId = 1,
+                        Date = new DateTimeOffset(new DateTime(2026, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        Description = "First invoice issued"
+                    },
+                    new
+                    {
+                        Id = 3,
+                        CustomerId = 2,
+                        Date = new DateTimeOffset(new DateTime(2026, 2, 15, 10, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        Description = "Customer created"
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.Invoice", b =>
@@ -184,6 +248,483 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Invoices");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 1,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 2,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 2,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 1, 29, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 1, 29, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 3,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 3,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 2, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 2, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 4,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 4,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 2, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 2, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 5,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 5,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 3, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 3, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 6,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 6,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 3, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 3, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 7,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 7,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 4, 9, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 4, 9, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 8,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 8,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 4, 23, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 4, 23, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 9,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 9,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 5, 7, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 5, 7, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 10,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 10,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 5, 21, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 5, 21, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 11,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 11,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 6, 4, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 6, 4, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 12,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 12,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 6, 18, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 6, 18, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 13,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 13,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 2, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 2, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 14,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 14,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 16, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 16, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 15,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 15,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 30, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 30, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 16,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 16,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 8, 13, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 8, 13, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 17,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 17,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 8, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 8, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 18,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 18,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 9, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 9, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 19,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 19,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 9, 24, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 9, 24, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 20,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 20,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 10, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 10, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 21,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 21,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 22,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 22,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 23,
+                        CustomerAddress = "Laisvės al. 50, Kaunas",
+                        CustomerId = 2,
+                        CustomerName = "UAB Green Energy",
+                        CustomerRegistrationNumber = "304567891",
+                        CustomerVATNumber = "LT100045678912",
+                        InvoiceNumber = 23,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 24,
+                        CustomerAddress = "Pilies g. 5, Klaipėda",
+                        CustomerId = 3,
+                        CustomerName = "MB Creative Studio",
+                        CustomerRegistrationNumber = "306123789",
+                        CustomerVATNumber = "",
+                        InvoiceNumber = 24,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 12, 3, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 12, 3, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    },
+                    new
+                    {
+                        Id = 25,
+                        CustomerAddress = "Konstitucijos pr. 21, Vilnius",
+                        CustomerId = 1,
+                        CustomerName = "UAB Tech Solutions",
+                        CustomerRegistrationNumber = "302987654",
+                        CustomerVATNumber = "LT100098765432",
+                        InvoiceNumber = 25,
+                        InvoiceSeries = "LT",
+                        IsActive = true,
+                        IssuedOn = new DateTimeOffset(new DateTime(2026, 12, 6, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                        SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
+                        SellerId = 1,
+                        SellerName = "Baltic Software Solutions",
+                        SellerRegistrationNumber = "305123456",
+                        SellerVATNumber = "LT100012345678",
+                        UpdatedOn = new DateTimeOffset(new DateTime(2026, 12, 6, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.InvoiceItem", b =>
@@ -217,6 +758,458 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("InvoiceId");
 
                 b.ToTable("InvoiceItems");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        InvoiceId = 1,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 10
+                    },
+                    new
+                    {
+                        Id = 2,
+                        InvoiceId = 1,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 2
+                    },
+                    new
+                    {
+                        Id = 3,
+                        InvoiceId = 2,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 20
+                    },
+                    new
+                    {
+                        Id = 4,
+                        InvoiceId = 2,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 5
+                    },
+                    new
+                    {
+                        Id = 5,
+                        InvoiceId = 3,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 8
+                    },
+                    new
+                    {
+                        Id = 6,
+                        InvoiceId = 3,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 3
+                    },
+                    new
+                    {
+                        Id = 7,
+                        InvoiceId = 4,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 12
+                    },
+                    new
+                    {
+                        Id = 8,
+                        InvoiceId = 4,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 4
+                    },
+                    new
+                    {
+                        Id = 9,
+                        InvoiceId = 5,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 15
+                    },
+                    new
+                    {
+                        Id = 10,
+                        InvoiceId = 5,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 6
+                    },
+                    new
+                    {
+                        Id = 11,
+                        InvoiceId = 6,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 5
+                    },
+                    new
+                    {
+                        Id = 12,
+                        InvoiceId = 6,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 10
+                    },
+                    new
+                    {
+                        Id = 13,
+                        InvoiceId = 7,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 18
+                    },
+                    new
+                    {
+                        Id = 14,
+                        InvoiceId = 7,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 2
+                    },
+                    new
+                    {
+                        Id = 15,
+                        InvoiceId = 8,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 7
+                    },
+                    new
+                    {
+                        Id = 16,
+                        InvoiceId = 8,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 9
+                    },
+                    new
+                    {
+                        Id = 17,
+                        InvoiceId = 9,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 4
+                    },
+                    new
+                    {
+                        Id = 18,
+                        InvoiceId = 9,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 12
+                    },
+                    new
+                    {
+                        Id = 19,
+                        InvoiceId = 10,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 14
+                    },
+                    new
+                    {
+                        Id = 20,
+                        InvoiceId = 10,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 3
+                    },
+                    new
+                    {
+                        Id = 21,
+                        InvoiceId = 11,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 11
+                    },
+                    new
+                    {
+                        Id = 22,
+                        InvoiceId = 11,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 5
+                    },
+                    new
+                    {
+                        Id = 23,
+                        InvoiceId = 12,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 6
+                    },
+                    new
+                    {
+                        Id = 24,
+                        InvoiceId = 12,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 8
+                    },
+                    new
+                    {
+                        Id = 25,
+                        InvoiceId = 13,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 20
+                    },
+                    new
+                    {
+                        Id = 26,
+                        InvoiceId = 13,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 1
+                    },
+                    new
+                    {
+                        Id = 27,
+                        InvoiceId = 14,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 9
+                    },
+                    new
+                    {
+                        Id = 28,
+                        InvoiceId = 14,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 7
+                    },
+                    new
+                    {
+                        Id = 29,
+                        InvoiceId = 15,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 3
+                    },
+                    new
+                    {
+                        Id = 30,
+                        InvoiceId = 15,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 15
+                    },
+                    new
+                    {
+                        Id = 31,
+                        InvoiceId = 16,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 16
+                    },
+                    new
+                    {
+                        Id = 32,
+                        InvoiceId = 16,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 4
+                    },
+                    new
+                    {
+                        Id = 33,
+                        InvoiceId = 17,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 13
+                    },
+                    new
+                    {
+                        Id = 34,
+                        InvoiceId = 17,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 6
+                    },
+                    new
+                    {
+                        Id = 35,
+                        InvoiceId = 18,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 8
+                    },
+                    new
+                    {
+                        Id = 36,
+                        InvoiceId = 18,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 10
+                    },
+                    new
+                    {
+                        Id = 37,
+                        InvoiceId = 19,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 22
+                    },
+                    new
+                    {
+                        Id = 38,
+                        InvoiceId = 19,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 2
+                    },
+                    new
+                    {
+                        Id = 39,
+                        InvoiceId = 20,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 12
+                    },
+                    new
+                    {
+                        Id = 40,
+                        InvoiceId = 20,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 5
+                    },
+                    new
+                    {
+                        Id = 41,
+                        InvoiceId = 21,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 5
+                    },
+                    new
+                    {
+                        Id = 42,
+                        InvoiceId = 21,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 14
+                    },
+                    new
+                    {
+                        Id = 43,
+                        InvoiceId = 22,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 17
+                    },
+                    new
+                    {
+                        Id = 44,
+                        InvoiceId = 22,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 3
+                    },
+                    new
+                    {
+                        Id = 45,
+                        InvoiceId = 23,
+                        LineNumber = 1,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 10
+                    },
+                    new
+                    {
+                        Id = 46,
+                        InvoiceId = 23,
+                        LineNumber = 2,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 8
+                    },
+                    new
+                    {
+                        Id = 47,
+                        InvoiceId = 24,
+                        LineNumber = 1,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 7
+                    },
+                    new
+                    {
+                        Id = 48,
+                        InvoiceId = 24,
+                        LineNumber = 2,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        Quantity = 12
+                    },
+                    new
+                    {
+                        Id = 49,
+                        InvoiceId = 25,
+                        LineNumber = 1,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        Quantity = 25
+                    },
+                    new
+                    {
+                        Id = 50,
+                        InvoiceId = 25,
+                        LineNumber = 2,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        Quantity = 4
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.Seller", b =>
@@ -259,6 +1252,18 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("UserId");
 
                 b.ToTable("Sellers");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        Address = "Vilniaus g. 10, Vilnius, LT-01119",
+                        IsActive = true,
+                        Name = "Baltic Software Solutions",
+                        RegistrationNumber = "305123456",
+                        UserId = "76b15cef-9ab7-4163-82fd-edaa6b1e38c1",
+                        VATNumber = "LT100012345678"
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.SellerInvoiceSeries", b =>
@@ -286,6 +1291,15 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("SellerInvoiceSeries");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        InvoiceSeries = "LT",
+                        IsDefault = true,
+                        SellerId = 1
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.SellerItem", b =>
@@ -317,6 +1331,32 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("SellerItems");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        IsDefault = true,
+                        Name = "Software development",
+                        Price = 65.00m,
+                        SellerId = 1
+                    },
+                    new
+                    {
+                        Id = 2,
+                        IsDefault = false,
+                        Name = "Technical consultation",
+                        Price = 50.00m,
+                        SellerId = 1
+                    },
+                    new
+                    {
+                        Id = 3,
+                        IsDefault = false,
+                        Name = "Website maintenance",
+                        Price = 35.00m,
+                        SellerId = 1
+                    });
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.User", b =>

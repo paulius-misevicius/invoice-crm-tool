@@ -1,0 +1,60 @@
+﻿using InvoiceToolBackend.Entities;
+
+namespace InvoiceToolBackend.Data.SeedData
+{
+    public static class InvoiceItemsSeedData
+    {
+        public static InvoiceItem[] InvoiceItems => [
+            new InvoiceItem { Id = 1, InvoiceId = 1, LineNumber = 1, Quantity = 10, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 2, InvoiceId = 1, LineNumber = 2, Quantity = 2, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 3, InvoiceId = 2, LineNumber = 1, Quantity = 20, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 4, InvoiceId = 2, LineNumber = 2, Quantity = 5, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 5, InvoiceId = 3, LineNumber = 1, Quantity = 8, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 6, InvoiceId = 3, LineNumber = 2, Quantity = 3, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 7, InvoiceId = 4, LineNumber = 1, Quantity = 12, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 8, InvoiceId = 4, LineNumber = 2, Quantity = 4, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 9, InvoiceId = 5, LineNumber = 1, Quantity = 15, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 10, InvoiceId = 5, LineNumber = 2, Quantity = 6, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 11, InvoiceId = 6, LineNumber = 1, Quantity = 5, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 12, InvoiceId = 6, LineNumber = 2, Quantity = 10, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 13, InvoiceId = 7, LineNumber = 1, Quantity = 18, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 14, InvoiceId = 7, LineNumber = 2, Quantity = 2, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 15, InvoiceId = 8, LineNumber = 1, Quantity = 7, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 16, InvoiceId = 8, LineNumber = 2, Quantity = 9, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 17, InvoiceId = 9, LineNumber = 1, Quantity = 4, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 18, InvoiceId = 9, LineNumber = 2, Quantity = 12, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 19, InvoiceId = 10, LineNumber = 1, Quantity = 14, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 20, InvoiceId = 10, LineNumber = 2, Quantity = 3, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 21, InvoiceId = 11, LineNumber = 1, Quantity = 11, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 22, InvoiceId = 11, LineNumber = 2, Quantity = 5, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 23, InvoiceId = 12, LineNumber = 1, Quantity = 6, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 24, InvoiceId = 12, LineNumber = 2, Quantity = 8, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 25, InvoiceId = 13, LineNumber = 1, Quantity = 20, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 26, InvoiceId = 13, LineNumber = 2, Quantity = 1, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 27, InvoiceId = 14, LineNumber = 1, Quantity = 9, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 28, InvoiceId = 14, LineNumber = 2, Quantity = 7, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 29, InvoiceId = 15, LineNumber = 1, Quantity = 3, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 30, InvoiceId = 15, LineNumber = 2, Quantity = 15, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 31, InvoiceId = 16, LineNumber = 1, Quantity = 16, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 32, InvoiceId = 16, LineNumber = 2, Quantity = 4, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 33, InvoiceId = 17, LineNumber = 1, Quantity = 13, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 34, InvoiceId = 17, LineNumber = 2, Quantity = 6, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 35, InvoiceId = 18, LineNumber = 1, Quantity = 8, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 36, InvoiceId = 18, LineNumber = 2, Quantity = 10, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 37, InvoiceId = 19, LineNumber = 1, Quantity = 22, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 38, InvoiceId = 19, LineNumber = 2, Quantity = 2, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 39, InvoiceId = 20, LineNumber = 1, Quantity = 12, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 40, InvoiceId = 20, LineNumber = 2, Quantity = 5, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 41, InvoiceId = 21, LineNumber = 1, Quantity = 5, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 42, InvoiceId = 21, LineNumber = 2, Quantity = 14, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 43, InvoiceId = 22, LineNumber = 1, Quantity = 17, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 44, InvoiceId = 22, LineNumber = 2, Quantity = 3, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 45, InvoiceId = 23, LineNumber = 1, Quantity = 10, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 46, InvoiceId = 23, LineNumber = 2, Quantity = 8, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 47, InvoiceId = 24, LineNumber = 1, Quantity = 7, Name = "Technical consultation", Price = 50.00m },
+            new InvoiceItem { Id = 48, InvoiceId = 24, LineNumber = 2, Quantity = 12, Name = "Website maintenance", Price = 35.00m },
+            new InvoiceItem { Id = 49, InvoiceId = 25, LineNumber = 1, Quantity = 25, Name = "Software development", Price = 65.00m },
+            new InvoiceItem { Id = 50, InvoiceId = 25, LineNumber = 2, Quantity = 4, Name = "Technical consultation", Price = 50.00m }
+            ];
+    }
+}
