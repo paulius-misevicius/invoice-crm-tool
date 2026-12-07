@@ -6,6 +6,11 @@ using InvoiceToolBackend.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using InvoiceToolBackend.Services.Interfaces;
+using InvoiceToolBackend.Mappers;
+using Mapster;
+using InvoiceToolBackend.Repositories.Interfaces;
+using InvoiceToolBackend.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +19,9 @@ builder.Services.AddControllers()
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IAccountsService, AccountsService>();
+builder.Services.AddScoped<IInvoicesService, InvoicesService>();
+builder.Services.AddScoped<IInvoicesRepository, InvoicesRepository>();
+builder.Services.AddScoped<ISellersRepository, SellersRepository>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(
     options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
@@ -30,6 +38,8 @@ builder.Services
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
+MapsterConfig.Register(TypeAdapterConfig.GlobalSettings);
 
 var app = builder.Build();
 
