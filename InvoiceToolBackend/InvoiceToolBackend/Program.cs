@@ -21,6 +21,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<IAccountsService, AccountsService>();
 builder.Services.AddScoped<IInvoicesService, InvoicesService>();
 builder.Services.AddScoped<IInvoicesRepository, InvoicesRepository>();
+builder.Services.AddScoped<ISellersRepository, SellersRepository>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(
     options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));

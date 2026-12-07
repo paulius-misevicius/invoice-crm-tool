@@ -3,7 +3,7 @@
     public class NotFoundException(string detail) 
         : BaseException(
             StatusCodes.Status404NotFound,
-            "The request resource was not found.",
+            "The requested resource was not found.",
             detail)
     {
     }
