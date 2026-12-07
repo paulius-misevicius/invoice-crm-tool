@@ -2,13 +2,15 @@ using InvoiceToolBackend.Data;
 using InvoiceToolBackend.Entities;
 using InvoiceToolBackend.Middleware;
 using InvoiceToolBackend.Services;
+using InvoiceToolBackend.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddCustomValidation();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<IAccountsService, AccountsService>();
