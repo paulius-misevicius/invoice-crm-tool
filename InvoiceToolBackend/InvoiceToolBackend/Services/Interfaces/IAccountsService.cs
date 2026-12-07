@@ -1,7 +1,7 @@
 ﻿using InvoiceToolBackend.Dtos.Requests;
 using Microsoft.AspNetCore.Identity;
 
-namespace InvoiceToolBackend.Services
+namespace InvoiceToolBackend.Services.Interfaces
 {
     public interface IAccountsService
     {

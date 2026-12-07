@@ -1,5 +1,6 @@
 ﻿using InvoiceToolBackend.Dtos.Requests;
 using InvoiceToolBackend.Entities;
+using InvoiceToolBackend.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 
 namespace InvoiceToolBackend.Services

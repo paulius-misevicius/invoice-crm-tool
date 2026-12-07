@@ -1,5 +1,5 @@
 ﻿using InvoiceToolBackend.Dtos.Requests;
-using InvoiceToolBackend.Services;
+using InvoiceToolBackend.Services.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 

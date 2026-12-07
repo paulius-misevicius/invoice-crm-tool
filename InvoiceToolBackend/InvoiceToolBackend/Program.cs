@@ -6,6 +6,9 @@ using InvoiceToolBackend.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using InvoiceToolBackend.Services.Interfaces;
+using InvoiceToolBackend.Mappers;
+using Mapster;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +33,8 @@ builder.Services
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+
+MapsterConfig.Register(TypeAdapterConfig.GlobalSettings);
 
 var app = builder.Build();
 
