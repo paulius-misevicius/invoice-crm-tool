@@ -12,7 +12,7 @@ namespace InvoiceToolBackend.Controllers
     {
         [HttpPost("register")]
         [ProducesResponseType(StatusCodes.Status201Created)]
-        public async Task<IActionResult> RegisterAsync([FromBody] RegisterRequest request)
+        public async Task<ActionResult> RegisterAsync([FromBody] RegisterRequest request)
         {
             var result = await accountsService.RegisterAsync(request);
 
