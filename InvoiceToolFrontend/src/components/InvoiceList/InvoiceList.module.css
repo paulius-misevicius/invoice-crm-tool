@@ -1,0 +1,41 @@
+.page {
+  width: 100%;
+}
+
+.headerSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filterSection {
+  display: flex;
+  justify-content: space-between;
+}
+
+.listSection {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.propertyLabels {
+  border-bottom: 1px solid black;
+  padding-bottom: 8px;
+}
+
+.invoiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.labelRow {
+  border-bottom: 1px solid black;
+  padding-bottom: 8px;
+}
+
+.invoiceRow {
+  border: 1px solid black;
+  border-radius: 20px;
+}
