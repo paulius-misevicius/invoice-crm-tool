@@ -1,17 +1,22 @@
 import styles from "./InvoiceList.module.css";
 import { InvoiceRow, LabelRow } from "./components/ListRow";
 import { ROUTES } from "../../constants";
-import { invoiceData } from "./mockData";
 import { useState } from "react";
 import { SelectBar } from "./components/SelectBar";
 import { FilterBar } from "./components/FilterBar";
 import { LIST_PROPERTIES } from "./InvoiceList.constants";
 import { SortButton } from "./components/SortButton";
+import { useGetSellerInvoices } from "../../hooks";
 
 export const InvoiceList = () => {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const { invoices, isError, isLoading } = useGetSellerInvoices(1);
 
-  const totalCount = invoiceData.length;
+  if (isError || isLoading || !invoices) {
+    return <h1>...</h1>;
+  }
+
+  const totalCount = invoices.length;
   const selectedCount = selectedIds.size;
   const isSelectMode = selectedCount > 0;
 
@@ -33,7 +38,7 @@ export const InvoiceList = () => {
     if (selectedCount < totalCount) {
       const allIds = new Set<number>();
 
-      for (const invoice of invoiceData) {
+      for (const invoice of invoices) {
         allIds.add(invoice.id);
       }
 
@@ -73,7 +78,7 @@ export const InvoiceList = () => {
           ))}
         </LabelRow>
         <div className={styles.invoiceList}>
-          {invoiceData.map((item) => (
+          {invoices.map((item) => (
             <InvoiceRow
               isSelectMode={isSelectMode}
               handleSelect={handleSelect}
@@ -83,11 +88,11 @@ export const InvoiceList = () => {
               className={styles.invoiceRow}
               to={ROUTES.HOME}
             >
-              <p>{item.series}</p>
+              <p>{item.invoiceSeries}</p>
               <p>{item.invoiceNumber}</p>
-              <p>{item.name}</p>
-              <p>{item.amount} EUR</p>
-              <p>{item.date}</p>
+              <p>{item.customerName}</p>
+              <p>200 EUR</p>
+              <p>{item.issuedOn}</p>
             </InvoiceRow>
           ))}
         </div>
