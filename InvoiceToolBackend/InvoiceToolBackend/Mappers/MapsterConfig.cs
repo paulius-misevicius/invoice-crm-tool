@@ -1,0 +1,16 @@
+﻿using InvoiceToolBackend.Dtos.Responses;
+using InvoiceToolBackend.Entities;
+using Mapster;
+
+namespace InvoiceToolBackend.Mappers
+{
+    public static class MapsterConfig
+    {
+        public static void Register(TypeAdapterConfig config)
+        {
+            config.NewConfig<Invoice, InvoiceResponse>();
+
+            config.Compile();
+        }
+    }
+}

@@ -1,17 +1,68 @@
+using InvoiceToolBackend.Data;
+using InvoiceToolBackend.Entities;
+using InvoiceToolBackend.Middleware;
+using InvoiceToolBackend.Services;
+using InvoiceToolBackend.Extensions;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+using InvoiceToolBackend.Services.Interfaces;
+using InvoiceToolBackend.Mappers;
+using Mapster;
+using InvoiceToolBackend.Repositories.Interfaces;
+using InvoiceToolBackend.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddCustomValidation();
 builder.Services.AddOpenApi();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy => policy
+        .WithOrigins("http://localhost:5173")
+        .AllowAnyHeader()
+        .AllowAnyMethod());
+});
+
+builder.Services.AddScoped<IAccountsService, AccountsService>();
+builder.Services.AddScoped<IInvoicesService, InvoicesService>();
+builder.Services.AddScoped<IInvoicesRepository, InvoicesRepository>();
+builder.Services.AddScoped<ISellersRepository, SellersRepository>();
+
+builder.Services.AddDbContext<ApplicationDbContext>(
+    options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+
+builder.Services
+    .AddIdentityCore<User>()
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddSignInManager()
+    .AddDefaultTokenProviders();
+
+builder.Services
+    .AddAuthentication(IdentityConstants.ApplicationScheme)
+    .AddIdentityCookies();
+
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+
+MapsterConfig.Register(TypeAdapterConfig.GlobalSettings);
 
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
+app.UseCors("Frontend");
 app.UseHttpsRedirection();
 
+app.UseExceptionHandler();
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
