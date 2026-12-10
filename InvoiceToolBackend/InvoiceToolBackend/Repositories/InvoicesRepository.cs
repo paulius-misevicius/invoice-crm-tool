@@ -9,9 +9,13 @@ namespace InvoiceToolBackend.Repositories
     {
         public async Task<List<Invoice>> GetAllForSellerAsync(int sellerId)
         {
-            return await db.Invoices
+            var invoices = await db.Invoices
+                .AsNoTracking()
                 .Where(i => i.SellerId == sellerId)
+                .Include(i => i.InvoiceItems)
                 .ToListAsync();
+
+            return invoices;
         }
     }
 }

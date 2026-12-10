@@ -1,7 +1,10 @@
+import type { InvoiceItemResponse } from "./InvoiceItemResponse";
+
 export interface InvoiceResponse {
   id: number;
   invoiceSeries: string;
   invoiceNumber: number;
+  invoiceAmount: number;
   issuedOn: string;
   updatedOn: string;
   sellerName: string;
@@ -12,4 +15,5 @@ export interface InvoiceResponse {
   customerAddress: string;
   customerVATNumber: string;
   customerRegistrationNumber: string;
+  invoiceItems: InvoiceItemResponse[];
 }

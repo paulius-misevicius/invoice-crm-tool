@@ -34,5 +34,6 @@ namespace InvoiceToolBackend.Entities
         public bool IsActive { get; set; }
         public Seller Seller { get; set; } = null!;
         public Customer Customer { get; set; } = null!;
+        public ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>();
     }
 }

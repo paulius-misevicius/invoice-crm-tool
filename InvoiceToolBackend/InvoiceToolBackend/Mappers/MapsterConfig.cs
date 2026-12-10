@@ -8,7 +8,10 @@ namespace InvoiceToolBackend.Mappers
     {
         public static void Register(TypeAdapterConfig config)
         {
-            config.NewConfig<Invoice, InvoiceResponse>();
+            config.NewConfig<Invoice, InvoiceResponse>()
+                .Map(
+                    dest => dest.InvoiceAmount, 
+                    src => src.InvoiceItems.Sum(item => item.Price * item.Quantity));
 
             config.Compile();
         }
