@@ -7,6 +7,7 @@ import { FilterBar } from "./components/FilterBar";
 import { LIST_PROPERTIES } from "./InvoiceList.constants";
 import { SortButton } from "./components/SortButton";
 import { useGetSellerInvoices } from "../../hooks";
+import { formatDate } from "../../utils";
 
 export const InvoiceList = () => {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -92,7 +93,7 @@ export const InvoiceList = () => {
               <p>{item.invoiceNumber}</p>
               <p>{item.customerName}</p>
               <p>{item.invoiceAmount} EUR</p>
-              <p>{item.issuedOn}</p>
+              <p>{formatDate(item.issuedOn)}</p>
             </InvoiceRow>
           ))}
         </div>
