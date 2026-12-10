@@ -91,7 +91,7 @@ export const InvoiceList = () => {
               <p>{item.invoiceSeries}</p>
               <p>{item.invoiceNumber}</p>
               <p>{item.customerName}</p>
-              <p>200 EUR</p>
+              <p>{item.invoiceAmount} EUR</p>
               <p>{item.issuedOn}</p>
             </InvoiceRow>
           ))}
