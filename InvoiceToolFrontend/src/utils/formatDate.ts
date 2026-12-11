@@ -1,3 +1,3 @@
 export const formatDate = (date: string) => {
-  return new Date(date).toLocaleDateString("lt");
+  return new Date(date).toLocaleDateString("lt-LT");
 };

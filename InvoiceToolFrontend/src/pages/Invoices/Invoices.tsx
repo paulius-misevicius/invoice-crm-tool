@@ -7,7 +7,7 @@ import { FilterBar } from "../../components/FilterBar";
 import { LIST_PROPERTIES } from "./Invoices.constants";
 import { SortButton } from "../../components/SortButton";
 import { useGetSellerInvoices } from "../../hooks";
-import { formatDate } from "../../utils";
+import { formatAmount, formatDate } from "../../utils";
 import { PaginationBar } from "../../components/PaginationBar";
 
 export const Invoices = () => {
@@ -93,7 +93,7 @@ export const Invoices = () => {
               <p>{item.invoiceSeries}</p>
               <p>{item.invoiceNumber}</p>
               <p>{item.customerName}</p>
-              <p>{item.invoiceAmount} EUR</p>
+              <p>{formatAmount(item.invoiceAmount)}</p>
               <p>{formatDate(item.issuedOn)}</p>
             </InvoiceRow>
           ))}
