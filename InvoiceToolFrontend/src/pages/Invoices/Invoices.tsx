@@ -1,15 +1,15 @@
-import styles from "./InvoiceList.module.css";
-import { InvoiceRow, LabelRow } from "./components/ListRow";
+import styles from "./Invoices.module.css";
+import { InvoiceRow, LabelRow } from "../../components/ListRow";
 import { ROUTES } from "../../constants";
 import { useState } from "react";
-import { SelectBar } from "./components/SelectBar";
-import { FilterBar } from "./components/FilterBar";
-import { LIST_PROPERTIES } from "./InvoiceList.constants";
-import { SortButton } from "./components/SortButton";
+import { SelectBar } from "../../components/SelectBar";
+import { FilterBar } from "../../components/FilterBar";
+import { LIST_PROPERTIES } from "./Invoices.constants";
+import { SortButton } from "../../components/SortButton";
 import { useGetSellerInvoices } from "../../hooks";
 import { formatDate } from "../../utils";
 
-export const InvoiceList = () => {
+export const Invoices = () => {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const { invoices, isError, isLoading } = useGetSellerInvoices(1);
 

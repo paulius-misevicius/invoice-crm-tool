@@ -1,16 +1,16 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { ROUTES } from "./constants";
-import { CustomerList } from "./components/CustomerList";
-import { InvoiceList } from "./components/InvoiceList";
+import { Customers } from "./pages/Customers";
+import { Invoices } from "./pages/Invoices";
 
 const router = createBrowserRouter([
   {
     path: ROUTES.HOME,
-    element: <CustomerList />,
+    element: <Customers />,
   },
   {
     path: ROUTES.INVOICES,
-    element: <InvoiceList />,
+    element: <Invoices />,
   },
 ]);
 
