@@ -8,6 +8,7 @@ import { LIST_PROPERTIES } from "./Invoices.constants";
 import { SortButton } from "../../components/SortButton";
 import { useGetSellerInvoices } from "../../hooks";
 import { formatDate } from "../../utils";
+import { PaginationBar } from "../../components/PaginationBar";
 
 export const Invoices = () => {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
@@ -98,6 +99,7 @@ export const Invoices = () => {
           ))}
         </div>
       </section>
+      <PaginationBar />
     </div>
   );
 };

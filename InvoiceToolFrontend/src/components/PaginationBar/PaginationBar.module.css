@@ -1,0 +1,39 @@
+.doubleChevronLeft {
+  transform: rotate(180deg);
+}
+
+.pageNumberInput {
+  text-align: center;
+  width: 40px;
+  margin-inline: 8px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.paginationLeft,
+.paginationMiddle,
+.paginationRight {
+  display: flex;
+  align-items: center;
+}
+
+.paginationMiddle {
+  display: flex;
+  gap: 8px;
+}
+
+.navButtonGroup {
+  display: flex;
+  gap: 8px;
+  margin-inline: 24px;
+}
+
+.paginationRight select {
+  margin-left: 8px;
+}
