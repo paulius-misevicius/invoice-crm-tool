@@ -2,20 +2,51 @@ import styles from "./PaginationBar.module.css";
 import ChevronLeft from "@mui/icons-material/ChevronLeft";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import DoubleChevron from "@mui/icons-material/DoubleArrow";
+import type { PaginationBarProps } from "./PaginationBar.types";
+import { LIMIT_OPTIONS } from "./PaginationBar.constants";
+import { getPageNumbers } from "./getPageNumber";
+import { useQueryParams } from "../../hooks";
+import { useEffect, useState } from "react";
 
-export const PaginationBar = () => {
+export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
+  const { params, setSearchParams } = useQueryParams();
+  const currentPage = params.page;
+  const currentLimit = params.limit;
+
+  const [pageInput, setPageInput] = useState(currentPage);
+
+  useEffect(() => {
+    setPageInput(currentPage);
+  }, [currentPage]);
+
+  const pageNumbers = getPageNumbers(currentPage, totalPages);
+
+  const updatePagination = (page: number, limit = currentLimit) => {
+    setSearchParams((prev) => ({ ...prev, page, limit }));
+  };
+
   return (
     <section className={styles.pagination}>
       <div className={styles.paginationLeft}>
-        <p>
+        <label>
           Showing page
           <input
+            key={currentPage}
             className={styles.pageNumberInput}
             type="number"
-            defaultValue={1}
+            value={pageInput}
+            onChange={(e) => {
+              const value = Number(e.target.value);
+              if (value > 0 && value <= totalPages) {
+                setPageInput(value);
+              }
+            }}
+            onBlur={(e) => updatePagination(Number(e.target.value))}
+            min={1}
+            max={totalPages}
           />
-          of 10
-        </p>
+          of {totalPages}
+        </label>
       </div>
       <div className={styles.paginationMiddle}>
         <div className={styles.navButtonGroup}>
@@ -26,7 +57,22 @@ export const PaginationBar = () => {
             <ChevronLeft />
           </button>
         </div>
-        <p>1 2 3 ... 8 9 10</p>
+        <div className={styles.pageNumeration}>
+          {pageNumbers?.map((item, i) => {
+            return Number.isInteger(item) ? (
+              <button
+                key={item}
+                onClick={() => updatePagination(Number(item))}
+                className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
+                aria-label={`Go to page number ${item}`}
+              >
+                {item}
+              </button>
+            ) : (
+              <span key={`${item}-${i}`}>{item}</span>
+            );
+          })}
+        </div>
         <div className={styles.navButtonGroup}>
           <button>
             <ChevronRight />
@@ -37,13 +83,19 @@ export const PaginationBar = () => {
         </div>
       </div>
       <div className={styles.paginationRight}>
-        <p>Rows per page</p>
-        <select>
-          <option>10</option>
-          <option>25</option>
-          <option>50</option>
-          <option>100</option>
-        </select>
+        <label>
+          Rows per page
+          <select
+            value={currentLimit}
+            onChange={(e) => updatePagination(1, Number(e.target.value))}
+          >
+            {LIMIT_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
     </section>
   );

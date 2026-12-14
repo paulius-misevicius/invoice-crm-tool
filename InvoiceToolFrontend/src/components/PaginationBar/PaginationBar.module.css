@@ -23,6 +23,12 @@
   align-items: center;
 }
 
+.paginationLeft input[type="number"]::-webkit-inner-spin-button,
+.paginationLeft input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
 .paginationMiddle {
   display: flex;
   gap: 8px;
@@ -36,4 +42,23 @@
 
 .paginationRight select {
   margin-left: 8px;
+}
+
+.pageNumeration {
+  display: flex;
+  gap: 12px;
+}
+
+.pageNumeration span {
+  letter-spacing: -2px;
+}
+
+.pageNumber {
+  border: none;
+  background-color: transparent;
+}
+
+.currentPage {
+  color: blue;
+  text-decoration: underline;
 }

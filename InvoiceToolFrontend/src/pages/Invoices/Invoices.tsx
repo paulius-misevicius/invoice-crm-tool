@@ -6,19 +6,26 @@ import { SelectBar } from "../../components/SelectBar";
 import { FilterBar } from "../../components/FilterBar";
 import { LIST_PROPERTIES } from "./Invoices.constants";
 import { SortButton } from "../../components/SortButton";
-import { useGetSellerInvoices } from "../../hooks";
+import { useGetSellerInvoices, useQueryParams } from "../../hooks";
 import { formatAmount, formatDate } from "../../utils";
 import { PaginationBar } from "../../components/PaginationBar";
 
 export const Invoices = () => {
+  const { params } = useQueryParams();
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
-  const { invoices, isError, isLoading } = useGetSellerInvoices(1);
+  const { body, isError, isLoading } = useGetSellerInvoices(
+    1,
+    params.page,
+    params.limit,
+  );
 
-  if (isError || isLoading || !invoices) {
+  if (isError || isLoading || !body) {
     return <h1>...</h1>;
   }
 
-  const totalCount = invoices.length;
+  const { data: invoices, total, totalPages } = body;
+
+  const visibleItemCount = invoices.length;
   const selectedCount = selectedIds.size;
   const isSelectMode = selectedCount > 0;
 
@@ -37,7 +44,7 @@ export const Invoices = () => {
     }
   };
   const handleSelectAll = () => {
-    if (selectedCount < totalCount) {
+    if (selectedCount < visibleItemCount) {
       const allIds = new Set<number>();
 
       for (const invoice of invoices) {
@@ -61,7 +68,7 @@ export const Invoices = () => {
           <SelectBar
             cancelSelect={cancelSelect}
             selectedCount={selectedCount}
-            totalCount={totalCount}
+            totalCount={total}
           />
         ) : (
           <FilterBar />
@@ -70,7 +77,7 @@ export const Invoices = () => {
       <section className={styles.listSection}>
         <LabelRow
           className={styles.labelRow}
-          isSelected={selectedCount === totalCount}
+          isSelected={selectedCount === visibleItemCount}
           handleSelectAll={handleSelectAll}
         >
           {LIST_PROPERTIES.map((prop) => (
@@ -99,7 +106,7 @@ export const Invoices = () => {
           ))}
         </div>
       </section>
-      <PaginationBar />
+      <PaginationBar totalPages={totalPages} />
     </div>
   );
 };
