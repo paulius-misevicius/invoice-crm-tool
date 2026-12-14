@@ -4,6 +4,6 @@ namespace InvoiceToolBackend.Services.Interfaces
 {
     public interface IInvoicesService
     {
-        Task<List<InvoiceResponse>> GetAllForSellerAsync(int sellerId);
+        Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(int sellerId, int page, int limit);
     }
 }

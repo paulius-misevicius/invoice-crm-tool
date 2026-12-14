@@ -8,16 +8,17 @@ namespace InvoiceToolBackend.Services
 {
     public class InvoicesService(IInvoicesRepository invoicesRepository, ISellersRepository sellersRepository) : IInvoicesService
     {
-        public async Task<List<InvoiceResponse>> GetAllForSellerAsync(int sellerId)
+        public async Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(int sellerId, int page, int limit)
         {
             if (await sellersRepository.FindSellerAsync(sellerId) is null)
             {
                 throw new NotFoundException($"Seller with ID {sellerId} was not found.");
             }
 
-            var invoices = await invoicesRepository.GetAllForSellerAsync(sellerId);
+            var (invoices, total) = await invoicesRepository.GetAllForSellerAsync(sellerId, page, limit);
 
-            return invoices.Adapt<List<InvoiceResponse>>();
+            return new PaginatedResponse<InvoiceResponse>(
+                invoices.Adapt<List<InvoiceResponse>>(), total, page, limit);
         }
     }
 }

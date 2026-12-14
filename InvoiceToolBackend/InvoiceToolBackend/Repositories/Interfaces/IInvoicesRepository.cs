@@ -4,6 +4,7 @@ namespace InvoiceToolBackend.Repositories.Interfaces
 {
     public interface IInvoicesRepository
     {
-        Task<List<Invoice>> GetAllForSellerAsync(int sellerId);
+        Task<(List<Invoice> Invoices, int Total)> GetAllForSellerAsync(
+            int sellerId, int page, int limit);
     }
 }

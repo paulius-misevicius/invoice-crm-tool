@@ -13,11 +13,13 @@ namespace InvoiceToolBackend.Controllers
     public class InvoicesController(IInvoicesService invoicesService) : ControllerBase
     {
         [HttpGet("seller/{sellerId:int}")]
-        [ProducesResponseType(typeof(List<InvoiceResponse>), StatusCodes.Status200OK)]
-        public async Task<ActionResult<List<InvoiceResponse>>> GetAllForSellerAsync(
-            [Range(1, int.MaxValue)] int sellerId)
+        [ProducesResponseType(typeof(PaginatedResponse<InvoiceResponse>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<PaginatedResponse<InvoiceResponse>>> GetAllForSellerAsync(
+            [Range(1, int.MaxValue)] int sellerId,
+            [FromQuery][Range(1, int.MaxValue)] int page = 1,
+            [FromQuery][Range(1, 100)] int limit = 10)
         {
-            var result = await invoicesService.GetAllForSellerAsync(sellerId);
+            var result = await invoicesService.GetAllForSellerAsync(sellerId, page, limit);
 
             return Ok(result);
         }
