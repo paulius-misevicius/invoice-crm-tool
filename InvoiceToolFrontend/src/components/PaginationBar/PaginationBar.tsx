@@ -57,7 +57,11 @@ export const PaginationBar = ({
       </div>
       <div className={styles.paginationMiddle}>
         <div className={styles.navButtonGroup}>
-          <button>
+          <button
+            aria-label="Go to first page"
+            onClick={() => updatePagination("1")}
+            disabled={currentPage === "1"}
+          >
             <DoubleChevron className={styles.doubleChevronLeft} />
           </button>
           <button>
@@ -66,11 +70,13 @@ export const PaginationBar = ({
         </div>
         <div className={styles.pageNumeration}>
           {pageNumbers?.map((item, i) => {
+            const stringItem = item.toString();
+
             return Number.isInteger(item) ? (
               <button
                 key={item}
-                onClick={() => updatePagination(item.toString())}
-                className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
+                onClick={() => updatePagination(stringItem)}
+                className={`${styles.pageNumber} ${stringItem === currentPage ? styles.currentPage : ""}`}
                 aria-label={`Go to page number ${item}`}
               >
                 {item}

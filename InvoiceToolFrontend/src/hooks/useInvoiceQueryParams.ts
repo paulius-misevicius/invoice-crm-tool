@@ -16,7 +16,8 @@ export const useInvoiceQueryParams = () => {
         : page,
     limit:
       !limit ||
-      !isValidNumber(limit, PARAM_RULES.LIMIT.MIN, PARAM_RULES.LIMIT.MAX)
+      !isValidNumber(limit, PARAM_RULES.LIMIT.MIN, PARAM_RULES.LIMIT.MAX) ||
+      !PARAM_RULES.LIMIT.ALLOWED_VALUES.includes(limit)
         ? PARAM_RULES.LIMIT.DEFAULT
         : limit,
   };

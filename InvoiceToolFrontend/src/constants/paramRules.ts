@@ -8,5 +8,6 @@ export const PARAM_RULES = {
     DEFAULT: "10",
     MIN: 1,
     MAX: 100,
+    ALLOWED_VALUES: ["5", "10", "25", "50", "100"],
   },
 };
