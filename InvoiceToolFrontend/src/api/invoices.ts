@@ -1,6 +1,5 @@
-import type { PaginatedResponse } from "../types";
+import type { PaginatedResponse, QueryParams } from "../types";
 import type { InvoiceResponse } from "../types/dtos";
-import type { QueryParams } from "../types/QueryParams";
 import { apiFetch } from "./apiFetch";
 
 const ENDPOINT = "/invoices";

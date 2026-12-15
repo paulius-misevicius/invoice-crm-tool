@@ -4,7 +4,7 @@ import ChevronRight from "@mui/icons-material/ChevronRight";
 import DoubleChevron from "@mui/icons-material/DoubleArrow";
 import type { PaginationBarProps } from "./PaginationBar.types";
 import { LIMIT_OPTIONS } from "./PaginationBar.constants";
-import { getPageNumbers } from "./getPageNumber";
+import { getPageNumbers } from "./getPageNumbers";
 import { useEffect, useState } from "react";
 
 export const PaginationBar = ({

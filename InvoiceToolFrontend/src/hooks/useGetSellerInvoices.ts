@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getSellerInvoices } from "../api";
-import type { QueryParams } from "../types/QueryParams";
+import type { QueryParams } from "../types";
 
 export const useGetSellerInvoices = (
   sellerId: number,
