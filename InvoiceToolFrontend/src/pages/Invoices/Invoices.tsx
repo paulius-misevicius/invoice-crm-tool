@@ -6,18 +6,15 @@ import { SelectBar } from "../../components/SelectBar";
 import { FilterBar } from "../../components/FilterBar";
 import { LIST_PROPERTIES } from "./Invoices.constants";
 import { SortButton } from "../../components/SortButton";
-import { useGetSellerInvoices, useQueryParams } from "../../hooks";
+import { useGetSellerInvoices, useInvoiceQueryParams } from "../../hooks";
 import { formatAmount, formatDate } from "../../utils";
 import { PaginationBar } from "../../components/PaginationBar";
 
 export const Invoices = () => {
-  const { params } = useQueryParams();
+  const { queryParams, setQueryParams } = useInvoiceQueryParams();
+
+  const { body, isError, isLoading } = useGetSellerInvoices(1, queryParams);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
-  const { body, isError, isLoading } = useGetSellerInvoices(
-    1,
-    params.page,
-    params.limit,
-  );
 
   if (isError || isLoading || !body) {
     return <h1>...</h1>;
@@ -106,7 +103,11 @@ export const Invoices = () => {
           ))}
         </div>
       </section>
-      <PaginationBar totalPages={totalPages} />
+      <PaginationBar
+        totalPages={totalPages}
+        queryParams={queryParams}
+        setQueryParams={setQueryParams}
+      />
     </div>
   );
 };

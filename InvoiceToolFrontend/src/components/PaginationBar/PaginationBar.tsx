@@ -5,13 +5,16 @@ import DoubleChevron from "@mui/icons-material/DoubleArrow";
 import type { PaginationBarProps } from "./PaginationBar.types";
 import { LIMIT_OPTIONS } from "./PaginationBar.constants";
 import { getPageNumbers } from "./getPageNumber";
-import { useQueryParams } from "../../hooks";
 import { useEffect, useState } from "react";
 
-export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
-  const { params, setSearchParams } = useQueryParams();
-  const currentPage = params.page;
-  const currentLimit = params.limit;
+export const PaginationBar = ({
+  totalPages,
+  queryParams,
+  setQueryParams,
+}: PaginationBarProps) => {
+  const currentPage = queryParams.page;
+  const currentLimit = queryParams.limit;
+  const pageNumbers = getPageNumbers(Number(currentPage), totalPages);
 
   const [pageInput, setPageInput] = useState(currentPage);
 
@@ -19,10 +22,15 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
     setPageInput(currentPage);
   }, [currentPage]);
 
-  const pageNumbers = getPageNumbers(currentPage, totalPages);
+  const updatePagination = (page: string, limit = currentLimit) => {
+    setQueryParams((prev) => {
+      const updatedParams = new URLSearchParams(prev);
 
-  const updatePagination = (page: number, limit = currentLimit) => {
-    setSearchParams((prev) => ({ ...prev, page, limit }));
+      updatedParams.set("page", page);
+      updatedParams.set("limit", limit);
+
+      return updatedParams;
+    });
   };
 
   return (
@@ -31,17 +39,16 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
         <label>
           Showing page
           <input
-            key={currentPage}
             className={styles.pageNumberInput}
             type="number"
             value={pageInput}
             onChange={(e) => {
-              const value = Number(e.target.value);
-              if (value > 0 && value <= totalPages) {
-                setPageInput(value);
+              const numericValue = Number(e.target.value);
+              if (numericValue > 0 && numericValue <= totalPages) {
+                setPageInput(e.target.value);
               }
             }}
-            onBlur={(e) => updatePagination(Number(e.target.value))}
+            onBlur={(e) => updatePagination(e.target.value)}
             min={1}
             max={totalPages}
           />
@@ -62,7 +69,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             return Number.isInteger(item) ? (
               <button
                 key={item}
-                onClick={() => updatePagination(Number(item))}
+                onClick={() => updatePagination(item.toString())}
                 className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
                 aria-label={`Go to page number ${item}`}
               >
@@ -87,7 +94,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
           Rows per page
           <select
             value={currentLimit}
-            onChange={(e) => updatePagination(1, Number(e.target.value))}
+            onChange={(e) => updatePagination("1", e.target.value)}
           >
             {LIMIT_OPTIONS.map((option) => (
               <option key={option} value={option}>

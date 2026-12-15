@@ -1,2 +1,2 @@
 export * from "./useGetSellerInvoices";
-export * from "./useQueryParams";
+export * from "./useInvoiceQueryParams";
