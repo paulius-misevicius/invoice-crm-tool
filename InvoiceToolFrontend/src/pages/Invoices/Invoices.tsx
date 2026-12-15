@@ -22,9 +22,13 @@ export const Invoices = () => {
 
   const { data: invoices, total, totalPages } = body;
 
-  const visibleItemCount = invoices.length;
-  const selectedCount = selectedIds.size;
-  const isSelectMode = selectedCount > 0;
+  const pageItemCount = invoices.length;
+  const selectedPageItemCount = invoices.reduce((count, invoice) => {
+    if (selectedIds.has(invoice.id)) return count + 1;
+    return count;
+  }, 0);
+  const totalSelectedCount = selectedIds.size;
+  const isSelectMode = totalSelectedCount > 0;
 
   const cancelSelect = () => {
     setSelectedIds(new Set());
@@ -41,16 +45,26 @@ export const Invoices = () => {
     }
   };
   const handleSelectAll = () => {
-    if (selectedCount < visibleItemCount) {
-      const allIds = new Set<number>();
+    if (selectedPageItemCount < pageItemCount) {
+      setSelectedIds((prev) => {
+        const allIds = new Set(prev);
 
-      for (const invoice of invoices) {
-        allIds.add(invoice.id);
-      }
+        for (const invoice of invoices) {
+          allIds.add(invoice.id);
+        }
 
-      setSelectedIds(allIds);
+        return allIds;
+      });
     } else {
-      cancelSelect();
+      setSelectedIds((prev) => {
+        const allIds = new Set(prev);
+
+        for (const invoice of invoices) {
+          allIds.delete(invoice.id);
+        }
+
+        return allIds;
+      });
     }
   };
 
@@ -64,7 +78,7 @@ export const Invoices = () => {
         {isSelectMode ? (
           <SelectBar
             cancelSelect={cancelSelect}
-            selectedCount={selectedCount}
+            selectedCount={totalSelectedCount}
             totalCount={total}
           />
         ) : (
@@ -74,7 +88,7 @@ export const Invoices = () => {
       <section className={styles.listSection}>
         <LabelRow
           className={styles.labelRow}
-          isSelected={selectedCount === visibleItemCount}
+          isSelected={selectedPageItemCount === pageItemCount}
           handleSelectAll={handleSelectAll}
         >
           {LIST_PROPERTIES.map((prop) => (
