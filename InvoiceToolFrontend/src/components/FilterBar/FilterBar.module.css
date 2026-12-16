@@ -9,6 +9,10 @@
     height: 24px;
   }
 }
+.active {
+  background-color: black;
+  color: white;
+}
 
 .filterList {
   display: flex;

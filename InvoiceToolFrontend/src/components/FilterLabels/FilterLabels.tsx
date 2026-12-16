@@ -1,24 +1,16 @@
-import { PARAM_RULES, POSSIBLE_FILTERS } from "../../constants";
-import type { QueryParams } from "../../types";
+import { PARAM_RULES } from "../../constants";
 import { formatAmount, formatRange, toPascalCase } from "../../utils";
+import styles from "./FilterLabels.module.css";
+import type { FilterLabelProps } from "./FilterLabels.types";
 
-export const FilterLabels = ({ queryParams }: { queryParams: QueryParams }) => {
-  const arr = Object.entries(queryParams).filter(([key]) =>
-    POSSIBLE_FILTERS.includes(key),
-  );
-
+export const FilterLabels = ({ activeFilters }: FilterLabelProps) => {
   const { AMOUNT, DATE } = PARAM_RULES;
 
   return (
     <>
-      {arr.map(([name, value]) => {
+      {activeFilters.map(([name, value]) => {
         const isArray = Array.isArray(value);
         const isObject = value && typeof value === "object";
-        const isEmptyArray = isArray && value.length < 1;
-        const isEmptyObject =
-          isObject && Object.values(value).every((item) => item === null);
-
-        if (!value || isEmptyArray || isEmptyObject) return;
 
         let displayValue;
 
@@ -42,6 +34,7 @@ export const FilterLabels = ({ queryParams }: { queryParams: QueryParams }) => {
         return (
           <button
             key={name}
+            className={styles.labelButton}
           >{`${toPascalCase(name)}: ${isArray ? value.join(", ") : displayValue}`}</button>
         );
       })}
