@@ -1,16 +1,33 @@
 import { useSearchParams } from "react-router";
 import { PARAM_RULES } from "../constants";
-import { isValidNumber } from "../utils";
+import { isValidDate, isValidNumber } from "../utils";
 import { useEffect } from "react";
 
 export const useInvoiceQueryParams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { PAGE, LIMIT, SORT_BY, SORT_ORDER } = PARAM_RULES;
+  const {
+    PAGE,
+    LIMIT,
+    SORT_BY,
+    SORT_ORDER,
+    SERIES,
+    CUSTOMER,
+    MIN_AMOUNT,
+    MAX_AMOUNT,
+    DATE_FROM,
+    DATE_TO,
+  } = PARAM_RULES;
 
   const page = searchParams.get(PAGE.NAME);
   const limit = searchParams.get(LIMIT.NAME);
   const sortBy = searchParams.get(SORT_BY.NAME);
   const sortOrder = searchParams.get(SORT_ORDER.NAME);
+  const series = searchParams.get(SERIES.NAME);
+  const customer = searchParams.get(CUSTOMER.NAME);
+  const minAmount = searchParams.get(MIN_AMOUNT.NAME);
+  const maxAmount = searchParams.get(MAX_AMOUNT.NAME);
+  const dateFrom = searchParams.get(DATE_FROM.NAME);
+  const dateTo = searchParams.get(DATE_TO.NAME);
 
   const queryParams = {
     page:
@@ -31,16 +48,41 @@ export const useInvoiceQueryParams = () => {
       !sortOrder || !SORT_ORDER.ALLOWED_VALUES.includes(sortOrder)
         ? SORT_ORDER.VALUES.DEFAULT
         : sortOrder,
+    series,
+    customer,
+    minAmount:
+      minAmount && isValidNumber(minAmount, MIN_AMOUNT.MIN, MIN_AMOUNT.MAX)
+        ? minAmount
+        : null,
+    maxAmount:
+      maxAmount && isValidNumber(maxAmount, MAX_AMOUNT.MIN, MAX_AMOUNT.MAX)
+        ? maxAmount
+        : null,
+    dateFrom: dateFrom && isValidDate(dateFrom) ? dateFrom : null,
+    dateTo: dateTo && isValidDate(dateTo) ? dateTo : null,
   };
 
   useEffect(() => {
-    const updates: Record<string, string> = {};
+    const updates: Record<string, string | null> = {};
 
-    if (page !== queryParams.page) updates.page = queryParams.page;
-    if (limit !== queryParams.limit) updates.limit = queryParams.limit;
-    if (sortBy !== queryParams.sortBy) updates.sortBy = queryParams.sortBy;
+    if (page !== queryParams.page) updates[PAGE.NAME] = queryParams.page;
+    if (limit !== queryParams.limit) updates[LIMIT.NAME] = queryParams.limit;
+    if (sortBy !== queryParams.sortBy)
+      updates[SORT_BY.NAME] = queryParams.sortBy;
     if (sortOrder !== queryParams.sortOrder)
-      updates.sortOrder = queryParams.sortOrder;
+      updates[SORT_ORDER.NAME] = queryParams.sortOrder;
+    if (series !== queryParams.series)
+      updates[SERIES.NAME] = queryParams.series;
+    if (customer !== queryParams.customer)
+      updates[CUSTOMER.NAME] = queryParams.customer;
+    if (minAmount !== queryParams.minAmount)
+      updates[MIN_AMOUNT.NAME] = queryParams.minAmount;
+    if (maxAmount !== queryParams.maxAmount)
+      updates[MAX_AMOUNT.NAME] = queryParams.maxAmount;
+    if (dateFrom !== queryParams.dateFrom)
+      updates[DATE_FROM.NAME] = queryParams.dateFrom;
+    if (dateTo !== queryParams.dateTo)
+      updates[DATE_TO.NAME] = queryParams.dateTo;
 
     if (Object.keys(updates).length > 0) {
       setSearchParams(
@@ -48,6 +90,11 @@ export const useInvoiceQueryParams = () => {
           const updatedParams = new URLSearchParams(prev);
 
           Object.entries(updates).forEach(([key, value]) => {
+            if (value === null) {
+              updatedParams.delete(key);
+              return;
+            }
+
             updatedParams.set(key, value);
           });
 
@@ -56,7 +103,19 @@ export const useInvoiceQueryParams = () => {
         { replace: true },
       );
     }
-  }, [page, limit, sortBy, sortOrder, setSearchParams]);
+  }, [
+    page,
+    limit,
+    sortBy,
+    sortOrder,
+    series,
+    customer,
+    minAmount,
+    maxAmount,
+    dateFrom,
+    dateTo,
+    setSearchParams,
+  ]);
 
   return { queryParams, setQueryParams: setSearchParams };
 };

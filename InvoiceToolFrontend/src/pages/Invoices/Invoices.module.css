@@ -1,5 +1,6 @@
 .page {
   width: 100%;
+  padding: 20px 40px;
 }
 
 .headerSection {
@@ -11,6 +12,7 @@
 .filterSection {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .listSection {

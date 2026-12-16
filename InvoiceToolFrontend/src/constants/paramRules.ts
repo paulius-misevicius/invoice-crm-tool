@@ -54,4 +54,26 @@ export const PARAM_RULES = {
     },
     ALLOWED_VALUES: Object.values(VALUES.SORT_ORDER),
   },
+  SERIES: {
+    NAME: "series",
+  },
+  CUSTOMER: {
+    NAME: "customer",
+  },
+  MIN_AMOUNT: {
+    NAME: "minAmount",
+    MIN: 1,
+    MAX: Number.MAX_SAFE_INTEGER,
+  },
+  MAX_AMOUNT: {
+    NAME: "maxAmount",
+    MIN: 1,
+    MAX: Number.MAX_SAFE_INTEGER,
+  },
+  DATE_FROM: {
+    NAME: "dateFrom",
+  },
+  DATE_TO: {
+    NAME: "dateTo",
+  },
 } as const;
