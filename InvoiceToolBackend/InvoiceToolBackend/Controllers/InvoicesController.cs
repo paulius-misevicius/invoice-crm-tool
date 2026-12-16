@@ -17,9 +17,11 @@ namespace InvoiceToolBackend.Controllers
         public async Task<ActionResult<PaginatedResponse<InvoiceResponse>>> GetAllForSellerAsync(
             [Range(1, int.MaxValue)] int sellerId,
             [FromQuery][Range(1, int.MaxValue)] int page = 1,
-            [FromQuery][Range(1, 100)] int limit = 10)
+            [FromQuery][Range(1, 100)] int limit = 10,
+            [FromQuery] string sortBy = "date",
+            [FromQuery] string sortOrder = "desc")
         {
-            var result = await invoicesService.GetAllForSellerAsync(sellerId, page, limit);
+            var result = await invoicesService.GetAllForSellerAsync(sellerId, page, limit, sortBy, sortOrder);
 
             return Ok(result);
         }
