@@ -1,6 +1,11 @@
 import { useSearchParams } from "react-router";
 import { PARAM_RULES } from "../constants";
-import { isValidDate, isValidNumber } from "../utils";
+import {
+  filterArray,
+  isValidDate,
+  isValidNumber,
+  isValidString,
+} from "../utils";
 import { useEffect } from "react";
 
 export const useInvoiceQueryParams = () => {
@@ -22,7 +27,7 @@ export const useInvoiceQueryParams = () => {
   const limit = searchParams.get(LIMIT.NAME);
   const sortBy = searchParams.get(SORT_BY.NAME);
   const sortOrder = searchParams.get(SORT_ORDER.NAME);
-  const series = searchParams.get(SERIES.NAME);
+  const series = searchParams.getAll(SERIES.NAME);
   const customer = searchParams.get(CUSTOMER.NAME);
   const minAmount = searchParams.get(MIN_AMOUNT.NAME);
   const maxAmount = searchParams.get(MAX_AMOUNT.NAME);
@@ -48,8 +53,8 @@ export const useInvoiceQueryParams = () => {
       !sortOrder || !SORT_ORDER.ALLOWED_VALUES.includes(sortOrder)
         ? SORT_ORDER.VALUES.DEFAULT
         : sortOrder,
-    series,
-    customer,
+    series: filterArray(series),
+    customer: customer && isValidString(customer) ? customer : null,
     minAmount:
       minAmount && isValidNumber(minAmount, MIN_AMOUNT.MIN, MIN_AMOUNT.MAX)
         ? minAmount
@@ -63,7 +68,7 @@ export const useInvoiceQueryParams = () => {
   };
 
   useEffect(() => {
-    const updates: Record<string, string | null> = {};
+    const updates: Record<string, string | string[] | null> = {};
 
     if (page !== queryParams.page) updates[PAGE.NAME] = queryParams.page;
     if (limit !== queryParams.limit) updates[LIMIT.NAME] = queryParams.limit;
@@ -71,7 +76,7 @@ export const useInvoiceQueryParams = () => {
       updates[SORT_BY.NAME] = queryParams.sortBy;
     if (sortOrder !== queryParams.sortOrder)
       updates[SORT_ORDER.NAME] = queryParams.sortOrder;
-    if (series !== queryParams.series)
+    if (series.length !== queryParams.series.length)
       updates[SERIES.NAME] = queryParams.series;
     if (customer !== queryParams.customer)
       updates[CUSTOMER.NAME] = queryParams.customer;
@@ -92,6 +97,11 @@ export const useInvoiceQueryParams = () => {
           Object.entries(updates).forEach(([key, value]) => {
             if (value === null) {
               updatedParams.delete(key);
+              return;
+            }
+            if (Array.isArray(value)) {
+              updatedParams.delete(key);
+              value.forEach((arrItem) => updatedParams.append(key, arrItem));
               return;
             }
 

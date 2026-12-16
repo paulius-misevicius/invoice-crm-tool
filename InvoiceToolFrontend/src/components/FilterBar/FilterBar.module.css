@@ -9,3 +9,8 @@
     height: 24px;
   }
 }
+
+.filterList {
+  display: flex;
+  gap: 40px;
+}

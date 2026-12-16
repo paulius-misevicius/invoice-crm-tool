@@ -27,6 +27,7 @@ export const PARAM_RULES = {
     VALUES: {
       DEFAULT: "1",
     },
+    PARAM_TYPE: "pagination",
   },
   LIMIT: {
     NAME: "limit",
@@ -37,6 +38,7 @@ export const PARAM_RULES = {
       DEFAULT: VALUES.LIMIT[10],
     },
     ALLOWED_VALUES: Object.values(VALUES.LIMIT),
+    PARAM_TYPE: "pagination",
   },
   SORT_BY: {
     NAME: "sortBy",
@@ -45,6 +47,7 @@ export const PARAM_RULES = {
       DEFAULT: VALUES.SORT_BY.DATE,
     },
     ALLOWED_VALUES: Object.values(VALUES.SORT_BY),
+    PARAM_TYPE: "sort",
   },
   SORT_ORDER: {
     NAME: "sortOrder",
@@ -53,27 +56,34 @@ export const PARAM_RULES = {
       DEFAULT: VALUES.SORT_ORDER.DESCENDING,
     },
     ALLOWED_VALUES: Object.values(VALUES.SORT_ORDER),
+    PARAM_TYPE: "sort",
   },
   SERIES: {
     NAME: "series",
+    PARAM_TYPE: "filter",
   },
   CUSTOMER: {
     NAME: "customer",
+    PARAM_TYPE: "filter",
   },
   MIN_AMOUNT: {
     NAME: "minAmount",
     MIN: 1,
     MAX: Number.MAX_SAFE_INTEGER,
+    PARAM_TYPE: "filter",
   },
   MAX_AMOUNT: {
     NAME: "maxAmount",
     MIN: 1,
     MAX: Number.MAX_SAFE_INTEGER,
+    PARAM_TYPE: "filter",
   },
   DATE_FROM: {
     NAME: "dateFrom",
+    PARAM_TYPE: "filter",
   },
   DATE_TO: {
     NAME: "dateTo",
+    PARAM_TYPE: "filter",
   },
 } as const;
