@@ -66,24 +66,36 @@ export const PARAM_RULES = {
     NAME: "customer",
     PARAM_TYPE: "filter",
   },
-  MIN_AMOUNT: {
-    NAME: "minAmount",
-    MIN: 1,
-    MAX: Number.MAX_SAFE_INTEGER,
+  AMOUNT: {
+    MIN_AMOUNT: {
+      NAME: "minAmount",
+      MIN: 1,
+      MAX: Number.MAX_SAFE_INTEGER,
+    },
+    MAX_AMOUNT: {
+      NAME: "maxAmount",
+      MIN: 1,
+      MAX: Number.MAX_SAFE_INTEGER,
+    },
     PARAM_TYPE: "filter",
+    NAME: "amount",
   },
-  MAX_AMOUNT: {
-    NAME: "maxAmount",
-    MIN: 1,
-    MAX: Number.MAX_SAFE_INTEGER,
+  DATE: {
+    DATE_FROM: {
+      NAME: "dateFrom",
+    },
+    DATE_TO: {
+      NAME: "dateTo",
+    },
     PARAM_TYPE: "filter",
-  },
-  DATE_FROM: {
-    NAME: "dateFrom",
-    PARAM_TYPE: "filter",
-  },
-  DATE_TO: {
-    NAME: "dateTo",
-    PARAM_TYPE: "filter",
+    NAME: "date",
   },
 } as const;
+
+export const POSSIBLE_FILTERS = Object.values(PARAM_RULES)
+  .map(({ NAME, PARAM_TYPE }) => {
+    if (PARAM_TYPE !== "filter") return;
+
+    return NAME;
+  })
+  .filter(Boolean) as string[];

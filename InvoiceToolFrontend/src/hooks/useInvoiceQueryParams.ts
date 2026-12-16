@@ -10,18 +10,8 @@ import { useEffect } from "react";
 
 export const useInvoiceQueryParams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const {
-    PAGE,
-    LIMIT,
-    SORT_BY,
-    SORT_ORDER,
-    SERIES,
-    CUSTOMER,
-    MIN_AMOUNT,
-    MAX_AMOUNT,
-    DATE_FROM,
-    DATE_TO,
-  } = PARAM_RULES;
+  const { PAGE, LIMIT, SORT_BY, SORT_ORDER, SERIES, CUSTOMER, AMOUNT, DATE } =
+    PARAM_RULES;
 
   const page = searchParams.get(PAGE.NAME);
   const limit = searchParams.get(LIMIT.NAME);
@@ -29,10 +19,10 @@ export const useInvoiceQueryParams = () => {
   const sortOrder = searchParams.get(SORT_ORDER.NAME);
   const series = searchParams.getAll(SERIES.NAME);
   const customer = searchParams.get(CUSTOMER.NAME);
-  const minAmount = searchParams.get(MIN_AMOUNT.NAME);
-  const maxAmount = searchParams.get(MAX_AMOUNT.NAME);
-  const dateFrom = searchParams.get(DATE_FROM.NAME);
-  const dateTo = searchParams.get(DATE_TO.NAME);
+  const minAmount = searchParams.get(AMOUNT.MIN_AMOUNT.NAME);
+  const maxAmount = searchParams.get(AMOUNT.MAX_AMOUNT.NAME);
+  const dateFrom = searchParams.get(DATE.DATE_FROM.NAME);
+  const dateTo = searchParams.get(DATE.DATE_TO.NAME);
 
   const queryParams = {
     page:
@@ -55,16 +45,22 @@ export const useInvoiceQueryParams = () => {
         : sortOrder,
     series: filterArray(series),
     customer: customer && isValidString(customer) ? customer : null,
-    minAmount:
-      minAmount && isValidNumber(minAmount, MIN_AMOUNT.MIN, MIN_AMOUNT.MAX)
-        ? minAmount
-        : null,
-    maxAmount:
-      maxAmount && isValidNumber(maxAmount, MAX_AMOUNT.MIN, MAX_AMOUNT.MAX)
-        ? maxAmount
-        : null,
-    dateFrom: dateFrom && isValidDate(dateFrom) ? dateFrom : null,
-    dateTo: dateTo && isValidDate(dateTo) ? dateTo : null,
+    amount: {
+      minAmount:
+        minAmount &&
+        isValidNumber(minAmount, AMOUNT.MIN_AMOUNT.MIN, AMOUNT.MIN_AMOUNT.MAX)
+          ? minAmount
+          : null,
+      maxAmount:
+        maxAmount &&
+        isValidNumber(maxAmount, AMOUNT.MAX_AMOUNT.MIN, AMOUNT.MAX_AMOUNT.MAX)
+          ? maxAmount
+          : null,
+    },
+    date: {
+      dateFrom: dateFrom && isValidDate(dateFrom) ? dateFrom : null,
+      dateTo: dateTo && isValidDate(dateTo) ? dateTo : null,
+    },
   };
 
   useEffect(() => {
@@ -80,14 +76,14 @@ export const useInvoiceQueryParams = () => {
       updates[SERIES.NAME] = queryParams.series;
     if (customer !== queryParams.customer)
       updates[CUSTOMER.NAME] = queryParams.customer;
-    if (minAmount !== queryParams.minAmount)
-      updates[MIN_AMOUNT.NAME] = queryParams.minAmount;
-    if (maxAmount !== queryParams.maxAmount)
-      updates[MAX_AMOUNT.NAME] = queryParams.maxAmount;
-    if (dateFrom !== queryParams.dateFrom)
-      updates[DATE_FROM.NAME] = queryParams.dateFrom;
-    if (dateTo !== queryParams.dateTo)
-      updates[DATE_TO.NAME] = queryParams.dateTo;
+    if (minAmount !== queryParams.amount.minAmount)
+      updates[AMOUNT.MIN_AMOUNT.NAME] = queryParams.amount.minAmount;
+    if (maxAmount !== queryParams.amount.maxAmount)
+      updates[AMOUNT.MAX_AMOUNT.NAME] = queryParams.amount.maxAmount;
+    if (dateFrom !== queryParams.date.dateFrom)
+      updates[DATE.DATE_FROM.NAME] = queryParams.date.dateFrom;
+    if (dateTo !== queryParams.date.dateTo)
+      updates[DATE.DATE_TO.NAME] = queryParams.date.dateTo;
 
     if (Object.keys(updates).length > 0) {
       setSearchParams(

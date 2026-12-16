@@ -5,3 +5,4 @@ export * from "./isValidDate";
 export * from "./filterArray";
 export * from "./toPascalCase";
 export * from "./isValidString";
+export * from "./formatRange";

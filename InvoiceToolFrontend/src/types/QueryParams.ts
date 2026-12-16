@@ -5,8 +5,12 @@ export type QueryParams = {
   sortOrder: string;
   series: string[];
   customer: string | null;
-  minAmount: string | null;
-  maxAmount: string | null;
-  dateFrom: string | null;
-  dateTo: string | null;
+  amount: {
+    minAmount: string | null;
+    maxAmount: string | null;
+  };
+  date: {
+    dateFrom: string | null;
+    dateTo: string | null;
+  };
 };
