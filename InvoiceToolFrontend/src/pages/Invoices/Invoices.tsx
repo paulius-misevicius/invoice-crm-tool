@@ -13,14 +13,14 @@ import { PaginationBar } from "../../components/PaginationBar";
 export const Invoices = () => {
   const { queryParams, setQueryParams } = useInvoiceQueryParams();
 
-  const { body, isError, isLoading } = useGetSellerInvoices(1, queryParams);
+  const { data, isError, isLoading } = useGetSellerInvoices(1, queryParams);
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
 
-  if (isError || isLoading || !body) {
+  if (isError || isLoading || !data) {
     return <h1>...</h1>;
   }
 
-  const { data: invoices, total, totalPages } = body;
+  const { data: invoices, total, totalPages } = data;
 
   const pageItemCount = invoices.length;
   const selectedPageItemCount = invoices.reduce((count, invoice) => {
@@ -92,9 +92,13 @@ export const Invoices = () => {
           handleSelectAll={handleSelectAll}
         >
           {LIST_PROPERTIES.map((prop) => (
-            <SortButton key={prop} isExpanded={false}>
-              {prop}
-            </SortButton>
+            <SortButton
+              key={prop}
+              prop={prop}
+              isActive={prop.toLowerCase() === queryParams.sortBy}
+              sortOrder={queryParams.sortOrder}
+              setQueryParams={setQueryParams}
+            />
           ))}
         </LabelRow>
         <div className={styles.invoiceList}>

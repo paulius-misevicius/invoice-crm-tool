@@ -19,6 +19,7 @@ export const PaginationButton = ({
       break;
     case "double":
       icon = <DoubleChevron className={iconStyles} />;
+      break;
   }
 
   return (

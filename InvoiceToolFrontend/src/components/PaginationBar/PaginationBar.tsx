@@ -4,6 +4,7 @@ import { LIMIT_OPTIONS } from "./PaginationBar.constants";
 import { getPageNumbers } from "./getPageNumbers";
 import { useEffect, useState } from "react";
 import { PaginationButton } from "../PaginationButton";
+import { PARAM_RULES } from "../../constants";
 
 export const PaginationBar = ({
   totalPages,
@@ -27,8 +28,8 @@ export const PaginationBar = ({
     setQueryParams((prev) => {
       const updatedParams = new URLSearchParams(prev);
 
-      updatedParams.set("page", page.toString());
-      updatedParams.set("limit", limit.toString());
+      updatedParams.set(PARAM_RULES.PAGE.NAME, page.toString());
+      updatedParams.set(PARAM_RULES.LIMIT.NAME, limit.toString());
 
       return updatedParams;
     });

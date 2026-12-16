@@ -1,13 +1,57 @@
-export const PARAM_RULES = {
-  PAGE: {
-    DEFAULT: "1",
-    MIN: 1,
-    MAX: Number.MAX_SAFE_INTEGER,
-  },
+const VALUES = {
   LIMIT: {
-    DEFAULT: "10",
-    MIN: 1,
-    MAX: 100,
-    ALLOWED_VALUES: ["5", "10", "25", "50", "100"],
+    5: "5",
+    10: "10",
+    25: "25",
+    50: "50",
+    100: "100",
+  },
+  SORT_BY: {
+    SERIES: "series",
+    NUMBER: "number",
+    CUSTOMER: "customer",
+    AMOUNT: "amount",
+    DATE: "date",
+  },
+  SORT_ORDER: {
+    DESCENDING: "desc",
+    ASCENDING: "asc",
   },
 };
+
+export const PARAM_RULES = {
+  PAGE: {
+    NAME: "page",
+    MIN: 1,
+    MAX: Number.MAX_SAFE_INTEGER,
+    VALUES: {
+      DEFAULT: "1",
+    },
+  },
+  LIMIT: {
+    NAME: "limit",
+    MIN: 1,
+    MAX: 100,
+    VALUES: {
+      ...VALUES.LIMIT,
+      DEFAULT: VALUES.LIMIT[10],
+    },
+    ALLOWED_VALUES: Object.values(VALUES.LIMIT),
+  },
+  SORT_BY: {
+    NAME: "sortBy",
+    VALUES: {
+      ...VALUES.SORT_BY,
+      DEFAULT: VALUES.SORT_BY.DATE,
+    },
+    ALLOWED_VALUES: Object.values(VALUES.SORT_BY),
+  },
+  SORT_ORDER: {
+    NAME: "sortOrder",
+    VALUES: {
+      ...VALUES.SORT_ORDER,
+      DEFAULT: VALUES.SORT_ORDER.DESCENDING,
+    },
+    ALLOWED_VALUES: Object.values(VALUES.SORT_ORDER),
+  },
+} as const;

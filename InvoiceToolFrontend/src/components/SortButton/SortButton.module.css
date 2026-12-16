@@ -6,3 +6,9 @@
   background-color: transparent;
   border: none;
 }
+
+.sortButton .defaultIcon {
+  width: 20px;
+  height: 20px;
+  color: lightgray;
+}
