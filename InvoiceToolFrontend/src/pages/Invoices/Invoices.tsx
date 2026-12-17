@@ -7,7 +7,13 @@ import { FilterBar } from "../../components/FilterBar";
 import { LIST_PROPERTIES } from "./Invoices.constants";
 import { SortButton } from "../../components/SortButton";
 import { useGetSellerInvoices, useInvoiceQueryParams } from "../../hooks";
-import { formatAmount, formatDate } from "../../utils";
+import {
+  formatAmount,
+  formatDate,
+  selectAllPageItems,
+  selectPageItem,
+  unselectAllItems,
+} from "../../utils";
 import { PaginationBar } from "../../components/PaginationBar";
 
 export const Invoices = () => {
@@ -30,43 +36,18 @@ export const Invoices = () => {
   const totalSelectedCount = selectedIds.size;
   const isSelectMode = totalSelectedCount > 0;
 
-  const cancelSelect = () => {
-    setSelectedIds(new Set());
-  };
-  const handleSelect = (id: number) => {
-    if (selectedIds.has(id)) {
-      setSelectedIds((prev) => {
-        const updatedSet = new Set(prev);
-        updatedSet.delete(id);
-        return updatedSet;
-      });
-    } else {
-      setSelectedIds((prev) => new Set(prev).add(id));
-    }
-  };
-  const handleSelectAll = () => {
-    if (selectedPageItemCount < pageItemCount) {
-      setSelectedIds((prev) => {
-        const allIds = new Set(prev);
+  const cancelSelect = () => unselectAllItems(setSelectedIds);
 
-        for (const invoice of invoices) {
-          allIds.add(invoice.id);
-        }
+  const handleSelect = (id: number) =>
+    selectPageItem(selectedIds, setSelectedIds, id);
 
-        return allIds;
-      });
-    } else {
-      setSelectedIds((prev) => {
-        const allIds = new Set(prev);
-
-        for (const invoice of invoices) {
-          allIds.delete(invoice.id);
-        }
-
-        return allIds;
-      });
-    }
-  };
+  const handleSelectAll = () =>
+    selectAllPageItems(
+      invoices,
+      setSelectedIds,
+      pageItemCount,
+      selectedPageItemCount,
+    );
 
   return (
     <div className={styles.page}>
