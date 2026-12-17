@@ -1,4 +1,5 @@
 export interface FilterLabelProps {
+  removeFilter: (name: string) => void;
   activeFilters: [
     string,
     (

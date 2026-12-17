@@ -82,7 +82,10 @@ export const Invoices = () => {
             totalCount={total}
           />
         ) : (
-          <FilterBar queryParams={queryParams} />
+          <FilterBar
+            queryParams={queryParams}
+            setQueryParams={setQueryParams}
+          />
         )}
       </section>
       <section className={styles.listSection}>
