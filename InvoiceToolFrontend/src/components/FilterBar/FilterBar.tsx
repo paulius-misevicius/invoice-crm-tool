@@ -7,7 +7,11 @@ import RefreshIcon from "@mui/icons-material/Refresh";
 import { getActiveFilters, removeQueryParams } from "../../utils";
 import { POSSIBLE_FILTERS } from "../../constants";
 
-export const FilterBar = ({ queryParams, setQueryParams }: FilterBarProps) => {
+export const FilterBar = ({
+  queryParams,
+  setQueryParams,
+  toggleModal,
+}: FilterBarProps) => {
   const activeFilters = getActiveFilters(queryParams);
   const isFiltering = activeFilters.length > 0;
 
@@ -36,6 +40,7 @@ export const FilterBar = ({ queryParams, setQueryParams }: FilterBarProps) => {
           )}
           <button
             className={`${styles.filterButton} ${isFiltering ? styles.active : ""}`}
+            onClick={toggleModal}
           >
             <FilterIcon />
           </button>

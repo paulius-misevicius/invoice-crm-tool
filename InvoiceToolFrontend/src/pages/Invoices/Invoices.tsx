@@ -15,12 +15,14 @@ import {
   unselectAllItems,
 } from "../../utils";
 import { PaginationBar } from "../../components/PaginationBar";
+import { Modal } from "../../components/Modal";
 
 export const Invoices = () => {
   const { queryParams, setQueryParams } = useInvoiceQueryParams();
-
   const { data, isError, isLoading } = useGetSellerInvoices(1, queryParams);
+
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (isError || isLoading || !data) {
     return <h1>...</h1>;
@@ -49,8 +51,19 @@ export const Invoices = () => {
       selectedPageItemCount,
     );
 
+  const toggleModal = () => {
+    setIsModalOpen((prev) => !prev);
+  };
+
   return (
     <div className={styles.page}>
+      <Modal
+        isOpen={isModalOpen}
+        setIsOpen={setIsModalOpen}
+        title="Filter results"
+      >
+        <p>My modal hehe</p>
+      </Modal>
       <header className={styles.headerSection}>
         <h1>All invoices</h1>
         <button>Create new</button>
@@ -66,6 +79,7 @@ export const Invoices = () => {
           <FilterBar
             queryParams={queryParams}
             setQueryParams={setQueryParams}
+            toggleModal={toggleModal}
           />
         )}
       </section>
