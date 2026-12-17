@@ -1,20 +1,37 @@
-.filterButton {
+.barRightSide {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-inline: 4px;
-  border-radius: 8px;
-  svg {
-    width: 24px;
-    height: 24px;
-  }
+  gap: 20px;
 }
+
 .active {
   background-color: black;
   color: white;
 }
 
-.filterList {
+.filterLabels {
   display: flex;
-  gap: 20px;
+  gap: 12px;
+}
+
+.filterButtons {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  .filterButton {
+    padding: 4px 6px;
+  }
+  .clearButton {
+    padding: 4px 8px;
+    background-color: transparent;
+    svg {
+      width: 20px;
+    }
+  }
 }

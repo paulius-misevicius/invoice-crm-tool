@@ -1,5 +1,13 @@
 @import "./reset.css";
 
+*,
+*::after {
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out,
+    opacity 0.15s ease-in-out;
+}
+
 body {
   font-family: "Space Mono", serif;
   font-weight: 500;
