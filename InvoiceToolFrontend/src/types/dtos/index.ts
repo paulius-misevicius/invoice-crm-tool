@@ -1,2 +1,2 @@
 export * from "./InvoiceResponse.types";
-export * from "./InvoiceItemResponse";
+export * from "./InvoiceItemResponse.types";

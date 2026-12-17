@@ -1,4 +1,4 @@
-import type { InvoiceItemResponse } from "./InvoiceItemResponse";
+import type { InvoiceItemResponse } from "./InvoiceItemResponse.types";
 
 export interface InvoiceResponse {
   id: number;

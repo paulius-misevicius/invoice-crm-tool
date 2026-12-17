@@ -1,2 +1,2 @@
-export * from "./routes";
-export * from "./paramRules";
+export * from "./routes.constants";
+export * from "./paramRules.constants";

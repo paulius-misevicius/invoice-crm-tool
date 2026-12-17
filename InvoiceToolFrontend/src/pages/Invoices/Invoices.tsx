@@ -1,11 +1,7 @@
 import styles from "./Invoices.module.css";
-import { InvoiceRow, LabelRow } from "../../components/ListRow";
 import { ROUTES } from "../../constants";
 import { useState } from "react";
-import { SelectBar } from "../../components/SelectBar";
-import { FilterBar } from "../../components/FilterBar";
 import { LIST_PROPERTIES } from "./Invoices.constants";
-import { SortButton } from "../../components/SortButton";
 import { useGetSellerInvoices, useInvoiceQueryParams } from "../../hooks";
 import {
   formatAmount,
@@ -14,8 +10,15 @@ import {
   selectPageItem,
   unselectAllItems,
 } from "../../utils";
-import { PaginationBar } from "../../components/PaginationBar";
-import { Modal } from "../../components/Modal";
+import {
+  FilterBar,
+  InvoiceRow,
+  LabelRow,
+  Modal,
+  PaginationBar,
+  SelectBar,
+  SortButton,
+} from "../../components";
 
 export const Invoices = () => {
   const { queryParams, setQueryParams } = useInvoiceQueryParams();
