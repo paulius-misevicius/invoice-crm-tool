@@ -4,14 +4,15 @@ import styles from "./SortButton.module.css";
 import type { SortButtonProps } from "./SortButton.types";
 import SwapVertIcon from "@mui/icons-material/SwapVert";
 import { PARAM_RULES } from "../../constants";
+import { useCustomContext } from "../../hooks";
+import { QueryParamContext } from "../../pages";
 
-export const SortButton = ({
-  prop,
-  isActive,
-  sortOrder,
-  setQueryParams,
-}: SortButtonProps) => {
+export const SortButton = ({ prop }: SortButtonProps) => {
+  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+
   const { SORT_BY, SORT_ORDER } = PARAM_RULES;
+  const sortOrder = queryParams[SORT_ORDER.NAME];
+  const isActive = prop.toLowerCase() === queryParams[SORT_BY.NAME];
 
   let activeIcon;
   switch (sortOrder) {

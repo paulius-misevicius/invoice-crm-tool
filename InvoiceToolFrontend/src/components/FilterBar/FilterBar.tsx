@@ -6,12 +6,12 @@ import { getActiveFilters, removeQueryParams } from "../../utils";
 import { POSSIBLE_FILTERS } from "../../constants";
 import { SearchField } from "../SearchField";
 import { FilterLabels } from "../FilterLabels";
+import { useCustomContext } from "../../hooks";
+import { QueryParamContext } from "../../pages";
 
-export const FilterBar = ({
-  queryParams,
-  setQueryParams,
-  toggleModal,
-}: FilterBarProps) => {
+export const FilterBar = ({ toggleModal }: FilterBarProps) => {
+  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+
   const activeFilters = getActiveFilters(queryParams);
   const isFiltering = activeFilters.length > 0;
 

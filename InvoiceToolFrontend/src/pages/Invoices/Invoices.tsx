@@ -1,6 +1,6 @@
 import styles from "./Invoices.module.css";
 import { ROUTES } from "../../constants";
-import { useState } from "react";
+import { createContext, useState } from "react";
 import { LIST_PROPERTIES } from "./Invoices.constants";
 import { useGetSellerInvoices, useInvoiceQueryParams } from "../../hooks";
 import {
@@ -19,6 +19,11 @@ import {
   SelectBar,
   SortButton,
 } from "../../components";
+import type { QueryParamContextProps } from "../../types";
+
+export const QueryParamContext = createContext<QueryParamContextProps | null>(
+  null,
+);
 
 export const Invoices = () => {
   const { queryParams, setQueryParams } = useInvoiceQueryParams();
@@ -59,68 +64,59 @@ export const Invoices = () => {
   };
 
   return (
-    <div className={styles.page}>
-      <FilterModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
-      <header className={styles.headerSection}>
-        <h1>All invoices</h1>
-        <button>Create new</button>
-      </header>
-      <section className={styles.filterSection}>
-        {isSelectMode ? (
-          <SelectBar
-            cancelSelect={cancelSelect}
-            selectedCount={totalSelectedCount}
-            totalCount={total}
-          />
-        ) : (
-          <FilterBar
-            queryParams={queryParams}
-            setQueryParams={setQueryParams}
-            toggleModal={toggleModal}
-          />
-        )}
-      </section>
-      <section className={styles.listSection}>
-        <LabelRow
-          className={styles.labelRow}
-          isSelected={selectedPageItemCount === pageItemCount}
-          handleSelectAll={handleSelectAll}
-        >
-          {LIST_PROPERTIES.map((prop) => (
-            <SortButton
-              key={prop}
-              prop={prop}
-              isActive={prop.toLowerCase() === queryParams.sortBy}
-              sortOrder={queryParams.sortOrder}
-              setQueryParams={setQueryParams}
+    <QueryParamContext.Provider value={{ queryParams, setQueryParams }}>
+      <div className={styles.page}>
+        <FilterModal
+          isModalOpen={isModalOpen}
+          setIsModalOpen={setIsModalOpen}
+        />
+        <header className={styles.headerSection}>
+          <h1>All invoices</h1>
+          <button>Create new</button>
+        </header>
+        <section className={styles.filterSection}>
+          {isSelectMode ? (
+            <SelectBar
+              cancelSelect={cancelSelect}
+              selectedCount={totalSelectedCount}
+              totalCount={total}
             />
-          ))}
-        </LabelRow>
-        <div className={styles.invoiceList}>
-          {invoices.map((item) => (
-            <InvoiceRow
-              isSelectMode={isSelectMode}
-              handleSelect={handleSelect}
-              id={item.id}
-              key={item.id}
-              isSelected={selectedIds.has(item.id)}
-              className={styles.invoiceRow}
-              to={ROUTES.HOME}
-            >
-              <p>{item.invoiceSeries}</p>
-              <p>{item.invoiceNumber}</p>
-              <p>{item.customerName}</p>
-              <p>{formatAmount(item.invoiceAmount)}</p>
-              <p>{formatDate(item.issuedOn)}</p>
-            </InvoiceRow>
-          ))}
-        </div>
-      </section>
-      <PaginationBar
-        totalPages={totalPages}
-        queryParams={queryParams}
-        setQueryParams={setQueryParams}
-      />
-    </div>
+          ) : (
+            <FilterBar toggleModal={toggleModal} />
+          )}
+        </section>
+        <section className={styles.listSection}>
+          <LabelRow
+            className={styles.labelRow}
+            isSelected={selectedPageItemCount === pageItemCount}
+            handleSelectAll={handleSelectAll}
+          >
+            {LIST_PROPERTIES.map((prop) => (
+              <SortButton key={prop} prop={prop} />
+            ))}
+          </LabelRow>
+          <div className={styles.invoiceList}>
+            {invoices.map((item) => (
+              <InvoiceRow
+                isSelectMode={isSelectMode}
+                handleSelect={handleSelect}
+                id={item.id}
+                key={item.id}
+                isSelected={selectedIds.has(item.id)}
+                className={styles.invoiceRow}
+                to={ROUTES.HOME}
+              >
+                <p>{item.invoiceSeries}</p>
+                <p>{item.invoiceNumber}</p>
+                <p>{item.customerName}</p>
+                <p>{formatAmount(item.invoiceAmount)}</p>
+                <p>{formatDate(item.issuedOn)}</p>
+              </InvoiceRow>
+            ))}
+          </div>
+        </section>
+        <PaginationBar totalPages={totalPages} />
+      </div>
+    </QueryParamContext.Provider>
   );
 };

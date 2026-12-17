@@ -7,12 +7,12 @@ import { PaginationButton } from "../PaginationButton";
 import { PARAM_RULES } from "../../constants";
 import { addQueryParams } from "../../utils";
 import type { ParamName } from "../../types";
+import { useCustomContext } from "../../hooks";
+import { QueryParamContext } from "../../pages";
 
-export const PaginationBar = ({
-  totalPages,
-  queryParams,
-  setQueryParams,
-}: PaginationBarProps) => {
+export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
+  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+
   const { PAGE, LIMIT } = PARAM_RULES;
 
   const currentPage = Number(queryParams[PAGE.NAME]);
