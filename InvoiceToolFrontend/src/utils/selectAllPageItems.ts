@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
-export const selectAllPageItems = (
-  pageItems: any[],
+export const selectAllPageItems = <T>(
+  pageItems: T & { id: number }[],
   setCollection: Dispatch<SetStateAction<Set<number>>>,
   itemCount: number,
   selectedItemCount: number,

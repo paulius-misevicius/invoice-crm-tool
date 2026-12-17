@@ -2,7 +2,13 @@ import { useEffect, useRef } from "react";
 import type { ModalProps } from "./Modal.types";
 import styles from "./Modal.module.css";
 
-export const Modal = ({ children, isOpen, setIsOpen, title }: ModalProps) => {
+export const Modal = ({
+  children,
+  isOpen,
+  setIsOpen,
+  title,
+  submitText,
+}: ModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -25,8 +31,17 @@ export const Modal = ({ children, isOpen, setIsOpen, title }: ModalProps) => {
       closedby="any"
       aria-labelledby="modal-title"
     >
-      <h1 id="modal-title">{title}</h1>
+      <h2 id="modal-title">{title}</h2>
       {children}
+      <div className={styles.buttonGroup}>
+        <button
+          className={styles.cancelButton}
+          onClick={() => setIsOpen(false)}
+        >
+          Cancel
+        </button>
+        <button className={styles.submitButton}>{submitText}</button>
+      </div>
     </dialog>
   );
 };

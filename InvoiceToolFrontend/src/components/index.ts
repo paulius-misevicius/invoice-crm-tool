@@ -7,3 +7,4 @@ export * from "./PaginationButton";
 export * from "./SearchField";
 export * from "./SelectBar";
 export * from "./SortButton";
+export * from "./FilterModal";

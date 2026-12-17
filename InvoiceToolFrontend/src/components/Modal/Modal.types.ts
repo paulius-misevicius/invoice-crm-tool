@@ -5,4 +5,5 @@ export interface ModalProps {
   isOpen: boolean;
   setIsOpen: Dispatch<SetStateAction<boolean>>;
   title: string;
+  submitText: string;
 }

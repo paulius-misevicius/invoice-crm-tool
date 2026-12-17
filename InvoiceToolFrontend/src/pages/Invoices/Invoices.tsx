@@ -12,9 +12,9 @@ import {
 } from "../../utils";
 import {
   FilterBar,
+  FilterModal,
   InvoiceRow,
   LabelRow,
-  Modal,
   PaginationBar,
   SelectBar,
   SortButton,
@@ -60,13 +60,7 @@ export const Invoices = () => {
 
   return (
     <div className={styles.page}>
-      <Modal
-        isOpen={isModalOpen}
-        setIsOpen={setIsModalOpen}
-        title="Filter results"
-      >
-        <p>My modal hehe</p>
-      </Modal>
+      <FilterModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
       <header className={styles.headerSection}>
         <h1>All invoices</h1>
         <button>Create new</button>
