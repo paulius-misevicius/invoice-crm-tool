@@ -5,14 +5,18 @@ import { getPageNumbers } from "./getPageNumbers";
 import { useEffect, useState } from "react";
 import { PaginationButton } from "../PaginationButton";
 import { PARAM_RULES } from "../../constants";
+import { addQueryParams } from "../../utils";
+import type { ParamName } from "../../types";
 
 export const PaginationBar = ({
   totalPages,
   queryParams,
   setQueryParams,
 }: PaginationBarProps) => {
-  const currentPage = Number(queryParams.page);
-  const currentLimit = Number(queryParams.limit);
+  const { PAGE, LIMIT } = PARAM_RULES;
+
+  const currentPage = Number(queryParams[PAGE.NAME]);
+  const currentLimit = Number(queryParams[LIMIT.NAME]);
   const pageNumbers = getPageNumbers(currentPage, totalPages);
 
   const [pageInput, setPageInput] = useState(currentPage);
@@ -21,19 +25,8 @@ export const PaginationBar = ({
     setPageInput(currentPage);
   }, [currentPage]);
 
-  const updatePagination = (
-    page: number | string,
-    limit: number | string = currentLimit,
-  ) => {
-    setQueryParams((prev) => {
-      const updatedParams = new URLSearchParams(prev);
-
-      updatedParams.set(PARAM_RULES.PAGE.NAME, page.toString());
-      updatedParams.set(PARAM_RULES.LIMIT.NAME, limit.toString());
-
-      return updatedParams;
-    });
-  };
+  const updatePagination = (params: [ParamName, number | string][]) =>
+    addQueryParams(params, setQueryParams);
 
   return (
     <section className={styles.pagination}>
@@ -50,7 +43,7 @@ export const PaginationBar = ({
                 setPageInput(value);
               }
             }}
-            onBlur={(e) => updatePagination(e.target.value)}
+            onBlur={(e) => updatePagination([[PAGE.NAME, e.target.value]])}
             min={1}
             max={totalPages}
           />
@@ -63,13 +56,13 @@ export const PaginationBar = ({
             variant="double"
             direction="left"
             ariaLabel="Go to first page"
-            onClick={() => updatePagination(1)}
+            onClick={() => updatePagination([[PAGE.NAME, 1]])}
             disabled={currentPage === 1}
           />
           <PaginationButton
             direction="left"
             ariaLabel="Go to previous page"
-            onClick={() => updatePagination(currentPage - 1)}
+            onClick={() => updatePagination([[PAGE.NAME, currentPage - 1]])}
             disabled={currentPage === 1}
           />
         </div>
@@ -78,7 +71,7 @@ export const PaginationBar = ({
             return Number.isInteger(item) ? (
               <button
                 key={item}
-                onClick={() => updatePagination(item)}
+                onClick={() => updatePagination([[PAGE.NAME, item]])}
                 className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
                 aria-label={`Go to page number ${item}`}
               >
@@ -93,14 +86,14 @@ export const PaginationBar = ({
           <PaginationButton
             direction="right"
             ariaLabel="Go to next page"
-            onClick={() => updatePagination(currentPage + 1)}
+            onClick={() => updatePagination([[PAGE.NAME, currentPage + 1]])}
             disabled={currentPage === totalPages}
           />
           <PaginationButton
             variant="double"
             direction="right"
             ariaLabel="Go to last page"
-            onClick={() => updatePagination(totalPages)}
+            onClick={() => updatePagination([[PAGE.NAME, totalPages]])}
             disabled={currentPage === totalPages}
           />
         </div>
@@ -110,7 +103,12 @@ export const PaginationBar = ({
           Rows per page
           <select
             value={currentLimit}
-            onChange={(e) => updatePagination(1, e.target.value)}
+            onChange={(e) =>
+              updatePagination([
+                [PAGE.NAME, 1],
+                [LIMIT.NAME, e.target.value],
+              ])
+            }
           >
             {LIMIT_OPTIONS.map((option) => (
               <option key={option} value={option}>

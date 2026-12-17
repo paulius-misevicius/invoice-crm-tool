@@ -8,3 +8,4 @@ export * from "./isValidString";
 export * from "./formatRange";
 export * from "./removeQueryParams";
 export * from "./getActiveFilters";
+export * from "./addQueryParams";
