@@ -109,7 +109,13 @@ export const Invoices = () => {
                 <p>{item.invoiceSeries}</p>
                 <p>{item.invoiceNumber}</p>
                 <p>{item.customerName}</p>
-                <p>{formatAmount(item.invoiceAmount)}</p>
+                <p>
+                  {formatAmount({
+                    amount: item.invoiceAmount,
+                    includeDecimals: true,
+                    includeSymbol: true,
+                  })}
+                </p>
                 <p>{formatDate(item.issuedOn)}</p>
               </InvoiceRow>
             ))}
