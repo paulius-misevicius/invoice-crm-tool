@@ -1,10 +1,13 @@
-export const formatAmount = (amount: number | string) => {
+export const formatAmount = (
+  amount: number | string,
+  hasSymbol: boolean = true,
+) => {
   const asNumber = typeof amount === "string" ? Number(amount) : amount;
 
   const formatter = new Intl.NumberFormat("lt-LT", {
-    style: "currency",
-    currency: "EUR",
-    currencyDisplay: "code",
+    style: hasSymbol ? "currency" : "decimal",
+    ...(hasSymbol ? { currency: "EUR", currencyDisplay: "code" } : {}),
+    maximumFractionDigits: 0,
   });
   return formatter.format(asNumber);
 };

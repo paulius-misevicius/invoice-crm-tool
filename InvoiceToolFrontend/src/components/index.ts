@@ -8,3 +8,6 @@ export * from "./SearchField";
 export * from "./SelectBar";
 export * from "./SortButton";
 export * from "./FilterModal";
+export * from "./CheckboxSelect";
+export * from "./DateInput";
+export * from "./CurrencyInput";
