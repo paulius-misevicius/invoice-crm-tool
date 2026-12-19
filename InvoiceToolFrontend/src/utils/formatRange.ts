@@ -1,9 +1,10 @@
+import { formatAmount } from "./formatAmount";
+import { formatDate } from "./formatDate";
+
 export const formatRange = (
   type: "amount" | "date",
   from: string | null,
   to: string | null,
-  formatter = ({ amount }: { amount: string; includeSymbol: boolean }) =>
-    amount,
 ) => {
   let fromWord = "";
   let toWord = "";
@@ -19,13 +20,18 @@ export const formatRange = (
       break;
   }
 
-  const formatAmount = (value: string) => {
-    return formatter({ amount: value, includeSymbol: true });
+  const formatValues = (value: string) => {
+    switch (type) {
+      case "amount":
+        return formatAmount({ amount: value, includeSymbol: true });
+      case "date":
+        return formatDate(value);
+    }
   };
 
-  if (from && to) return `${formatAmount(from)} – ${formatAmount(to)}`;
-  if (from) return `${fromWord} ${formatAmount(from)}`;
-  if (to) return `${toWord} ${formatAmount(to)}`;
+  if (from && to) return `${formatValues(from)} – ${formatValues(to)}`;
+  if (from) return `${fromWord} ${formatValues(from)}`;
+  if (to) return `${toWord} ${formatValues(to)}`;
 
   return "";
 };

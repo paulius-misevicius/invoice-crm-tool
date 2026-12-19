@@ -12,3 +12,4 @@ export * from "./selectAllPageItems";
 export * from "./unselectAllItems";
 export * from "./validateQueryParams";
 export * from "./paramsToArray";
+export * from "./joinRelatedQueryParams";

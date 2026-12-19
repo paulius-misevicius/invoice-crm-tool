@@ -1,4 +1,5 @@
-import { toPascalCase } from "../../utils";
+import { PARAM_RULES } from "../../constants";
+import { formatRange, joinRelatedQueryParams, toPascalCase } from "../../utils";
 import styles from "./FilterLabels.module.css";
 import type { FilterLabelProps } from "./FilterLabels.types";
 
@@ -6,17 +7,47 @@ export const FilterLabels = ({
   activeFilters,
   removeFilter,
 }: FilterLabelProps) => {
+  const groupedFilters = joinRelatedQueryParams(activeFilters);
+
+  const { MIN_AMOUNT, MAX_AMOUNT, DATE_FROM, DATE_TO } = PARAM_RULES;
+
   return (
     <>
-      {activeFilters.map(([name, value]) => {
+      {groupedFilters.map(([name, value]) => {
         const isArray = Array.isArray(value);
+        const isObject = typeof value === "object" && !isArray;
+
+        let displayName = name;
+        let displayValue = value;
+        if (isArray) {
+          displayName = name;
+          displayValue = value.join(", ");
+        }
+        if (isObject) {
+          if (MIN_AMOUNT.NAME in value || MAX_AMOUNT.NAME in value) {
+            displayName = name;
+            displayValue = formatRange(
+              "amount",
+              value[MIN_AMOUNT.NAME],
+              value[MAX_AMOUNT.NAME],
+            );
+          }
+          if (DATE_FROM.NAME in value || DATE_TO.NAME in value) {
+            displayName = name;
+            displayValue = formatRange(
+              "date",
+              value[DATE_FROM.NAME],
+              value[DATE_TO.NAME],
+            );
+          }
+        }
 
         return (
           <button
             key={name}
             onClick={() => removeFilter(name)}
             className={styles.labelButton}
-          >{`${toPascalCase(name)}: ${isArray ? value.join(", ") : value}`}</button>
+          >{`${toPascalCase(displayName)}: ${displayValue}`}</button>
         );
       })}
     </>
