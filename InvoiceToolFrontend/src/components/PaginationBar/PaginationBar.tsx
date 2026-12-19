@@ -1,8 +1,11 @@
 import styles from "./PaginationBar.module.css";
-import type { PaginationBarProps } from "./PaginationBar.types";
+import type {
+  NumberInputProps,
+  PaginationBarProps,
+} from "./PaginationBar.types";
 import { LIMIT_OPTIONS } from "./PaginationBar.constants";
 import { getPageNumbers } from "./getPageNumbers";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { PaginationButton } from "../PaginationButton";
 import { PARAM_RULES } from "../../constants";
 import { useCustomContext } from "../../hooks";
@@ -18,33 +21,16 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
   const currentLimit = Number(queryParams[LIMIT.NAME]);
   const pageNumbers = getPageNumbers(currentPage, totalPages);
 
-  const [pageInput, setPageInput] = useState(currentPage);
-
-  useEffect(() => {
-    setPageInput(currentPage);
-  }, [currentPage]);
-
   return (
     <section className={styles.pagination}>
       <div className={styles.paginationLeft}>
-        <label>
-          Showing page
-          <input
-            className={styles.pageNumberInput}
-            type="number"
-            value={pageInput}
-            onChange={(e) => {
-              const value = Number(e.target.value);
-              if (value > 0 && value <= totalPages) {
-                setPageInput(value);
-              }
-            }}
-            onBlur={(e) => updateQueryParams({ [PAGE.NAME]: e.target.value })}
-            min={1}
-            max={totalPages}
-          />
-          of {totalPages}
-        </label>
+        <NumberInput
+          key={String(currentPage)}
+          initialValue={currentPage}
+          onBlur={(e) => updateQueryParams({ [PAGE.NAME]: e.target.value })}
+          min={1}
+          max={totalPages}
+        />
       </div>
       <div className={styles.paginationMiddle}>
         <div className={styles.navButtonGroup}>
@@ -61,7 +47,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             direction="left"
             ariaLabel="Go to previous page"
             onClick={() =>
-              updateQueryParams({ [PAGE.NAME]: (currentPage - 1).toString() })
+              updateQueryParams({ [PAGE.NAME]: String(currentPage - 1) })
             }
             disabled={currentPage === 1}
           />
@@ -71,9 +57,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             return Number.isInteger(item) ? (
               <button
                 key={item}
-                onClick={() =>
-                  updateQueryParams({ [PAGE.NAME]: item.toString() })
-                }
+                onClick={() => updateQueryParams({ [PAGE.NAME]: String(item) })}
                 className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
                 aria-label={`Go to page number ${item}`}
               >
@@ -89,7 +73,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             direction="right"
             ariaLabel="Go to next page"
             onClick={() =>
-              updateQueryParams({ [PAGE.NAME]: (currentPage + 1).toString() })
+              updateQueryParams({ [PAGE.NAME]: String(currentPage + 1) })
             }
             disabled={currentPage === totalPages}
           />
@@ -98,7 +82,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             direction="right"
             ariaLabel="Go to last page"
             onClick={() =>
-              updateQueryParams({ [PAGE.NAME]: totalPages.toString() })
+              updateQueryParams({ [PAGE.NAME]: String(totalPages) })
             }
             disabled={currentPage === totalPages}
           />
@@ -127,3 +111,28 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
     </section>
   );
 };
+
+function NumberInput({ initialValue, onBlur, min, max }: NumberInputProps) {
+  const [pageInput, setPageInput] = useState(initialValue);
+
+  return (
+    <label>
+      Showing page
+      <input
+        className={styles.pageNumberInput}
+        type="number"
+        value={pageInput}
+        onChange={(e) => {
+          const value = Number(e.target.value);
+          if (value > 0 && value <= max) {
+            setPageInput(value);
+          }
+        }}
+        onBlur={onBlur}
+        min={min}
+        max={max}
+      />
+      of {max}
+    </label>
+  );
+}

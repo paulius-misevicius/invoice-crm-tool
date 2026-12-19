@@ -12,7 +12,7 @@ export const PARAM_RULES = {
     TYPE: PARAM_TYPES.PAGINATION,
     VALUES: {
       DEFAULT: function () {
-        return this.MIN.toString();
+        return String(this.MIN);
       },
       MIN: 1,
       MAX: Number.MAX_SAFE_INTEGER,

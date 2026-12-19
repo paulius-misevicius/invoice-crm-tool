@@ -61,7 +61,11 @@ export const Invoices = () => {
 
   return (
     <div className={styles.page}>
-      <FilterModal isModalOpen={isModalOpen} setIsModalOpen={setIsModalOpen} />
+      <FilterModal
+        key={String(isModalOpen)}
+        isModalOpen={isModalOpen}
+        setIsModalOpen={setIsModalOpen}
+      />
       <header className={styles.headerSection}>
         <h1>All invoices</h1>
         <button>Create new</button>

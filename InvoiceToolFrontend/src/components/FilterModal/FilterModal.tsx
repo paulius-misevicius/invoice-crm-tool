@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Modal } from "../Modal";
 import type { FilterModalProps } from "./FilterModal.types";
 import { useCustomContext } from "../../hooks";
@@ -17,10 +17,6 @@ export const FilterModal = ({
   const { queryParams } = useCustomContext(QueryParamsContext);
 
   const [filters, setFilters] = useState(queryParams);
-
-  useEffect(() => {
-    setFilters(queryParams);
-  }, [queryParams]);
 
   const SERIES_OPTIONS = ["LT", "EN"];
 
