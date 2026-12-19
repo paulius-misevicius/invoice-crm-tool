@@ -1,101 +1,156 @@
-const VALUES = {
-  LIMIT: {
-    5: "5",
-    10: "10",
-    25: "25",
-    50: "50",
-    100: "100",
-  },
-  SORT_BY: {
-    SERIES: "series",
-    NUMBER: "number",
-    CUSTOMER: "customer",
-    AMOUNT: "amount",
-    DATE: "date",
-  },
-  SORT_ORDER: {
-    DESCENDING: "desc",
-    ASCENDING: "asc",
-  },
+import { isValidDate, isValidNumber, isValidString } from "../utils";
+
+const PARAM_TYPES = {
+  PAGINATION: "pagination",
+  SORTING: "sorting",
+  FILTERING: "filtering",
 };
 
 export const PARAM_RULES = {
   PAGE: {
     NAME: "page",
-    MIN: 1,
-    MAX: Number.MAX_SAFE_INTEGER,
+    TYPE: PARAM_TYPES.PAGINATION,
     VALUES: {
-      DEFAULT: "1",
+      DEFAULT: function () {
+        return this.MIN.toString();
+      },
+      MIN: 1,
+      MAX: Number.MAX_SAFE_INTEGER,
     },
-    PARAM_TYPE: "pagination",
+    VALIDATE: function (value: string) {
+      const isValid = isValidNumber(value, this.VALUES.MIN, this.VALUES.MAX);
+      return isValid ? value : this.VALUES.DEFAULT();
+    },
+    ALLOW_MULTIPLE: false,
   },
   LIMIT: {
     NAME: "limit",
-    MIN: 1,
-    MAX: 100,
+    TYPE: PARAM_TYPES.PAGINATION,
     VALUES: {
-      ...VALUES.LIMIT,
-      DEFAULT: VALUES.LIMIT[10],
+      DEFAULT: function () {
+        return this[10];
+      },
+      MIN: function () {
+        return this[5];
+      },
+      MAX: function () {
+        return this[100];
+      },
+      5: "5",
+      10: "10",
+      25: "25",
+      50: "50",
+      100: "100",
     },
-    ALLOWED_VALUES: Object.values(VALUES.LIMIT),
-    PARAM_TYPE: "pagination",
+    VALIDATE: function (value: string) {
+      const isValid =
+        isValidNumber(value, this.VALUES.MIN(), this.VALUES.MAX()) &&
+        Object.values(this.VALUES).includes(value);
+      return isValid ? value : this.VALUES.DEFAULT();
+    },
+    ALLOW_MULTIPLE: false,
   },
   SORT_BY: {
     NAME: "sortBy",
+    TYPE: PARAM_TYPES.SORTING,
     VALUES: {
-      ...VALUES.SORT_BY,
-      DEFAULT: VALUES.SORT_BY.DATE,
+      DEFAULT: function () {
+        return this.DATE;
+      },
+      SERIES: "series",
+      NUMBER: "number",
+      CUSTOMER: "customer",
+      AMOUNT: "amount",
+      DATE: "date",
     },
-    ALLOWED_VALUES: Object.values(VALUES.SORT_BY),
-    PARAM_TYPE: "sort",
+    VALIDATE: function (value: string) {
+      const isValid = Object.values(this.VALUES).includes(value);
+      return isValid ? value : this.VALUES.DEFAULT();
+    },
+    ALLOW_MULTIPLE: false,
   },
   SORT_ORDER: {
     NAME: "sortOrder",
+    TYPE: PARAM_TYPES.SORTING,
     VALUES: {
-      ...VALUES.SORT_ORDER,
-      DEFAULT: VALUES.SORT_ORDER.DESCENDING,
+      DEFAULT: function () {
+        return this.DESCENDING;
+      },
+      DESCENDING: "desc",
+      ASCENDING: "asc",
     },
-    ALLOWED_VALUES: Object.values(VALUES.SORT_ORDER),
-    PARAM_TYPE: "sort",
+    VALIDATE: function (value: string) {
+      const isValid = Object.values(this.VALUES).includes(value);
+      return isValid ? value : this.VALUES.DEFAULT();
+    },
+    ALLOW_MULTIPLE: false,
   },
   SERIES: {
     NAME: "series",
-    PARAM_TYPE: "filter",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALIDATE: function (value: string) {
+      const isValid = isValidString(value);
+      return isValid ? value : "";
+    },
+    ALLOW_MULTIPLE: true,
   },
   CUSTOMER: {
     NAME: "customer",
-    PARAM_TYPE: "filter",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALIDATE: function (value: string) {
+      const isValid = isValidString(value);
+      return isValid ? value : "";
+    },
+    ALLOW_MULTIPLE: false,
   },
-  AMOUNT: {
-    MIN_AMOUNT: {
-      NAME: "minAmount",
+  MIN_AMOUNT: {
+    NAME: "minAmount",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALUES: {
       MIN: 1,
       MAX: Number.MAX_SAFE_INTEGER,
     },
-    MAX_AMOUNT: {
-      NAME: "maxAmount",
+    VALIDATE: function (value: string) {
+      const isValid = isValidNumber(value, this.VALUES.MIN, this.VALUES.MAX);
+      return isValid ? value : "";
+    },
+    ALLOW_MULTIPLE: false,
+  },
+  MAX_AMOUNT: {
+    NAME: "maxAmount",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALUES: {
       MIN: 1,
       MAX: Number.MAX_SAFE_INTEGER,
     },
-    PARAM_TYPE: "filter",
-    NAME: "amount",
-  },
-  DATE: {
-    DATE_FROM: {
-      NAME: "dateFrom",
+    VALIDATE: function (value: string) {
+      const isValid = isValidNumber(value, this.VALUES.MIN, this.VALUES.MAX);
+      return isValid ? value : "";
     },
-    DATE_TO: {
-      NAME: "dateTo",
-    },
-    PARAM_TYPE: "filter",
-    NAME: "date",
+    ALLOW_MULTIPLE: false,
   },
-} as const;
+  DATE_FROM: {
+    NAME: "dateFrom",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALIDATE: function (value: string) {
+      const isValid = isValidDate(value);
+      return isValid ? value : "";
+    },
+    ALLOW_MULTIPLE: false,
+  },
+  DATE_TO: {
+    NAME: "dateTo",
+    TYPE: PARAM_TYPES.FILTERING,
+    VALIDATE: function (value: string) {
+      const isValid = isValidDate(value);
+      return isValid ? value : "";
+    },
+    ALLOW_MULTIPLE: false,
+  },
+};
 
 export const POSSIBLE_FILTERS = Object.values(PARAM_RULES)
-  .map(({ NAME, PARAM_TYPE }) => {
-    if (PARAM_TYPE !== "filter") return;
-
-    return NAME;
+  .map((p) => {
+    if (p.TYPE === PARAM_TYPES.FILTERING) return p.NAME;
   })
-  .filter(Boolean) as string[];
+  .filter((p) => p != null);

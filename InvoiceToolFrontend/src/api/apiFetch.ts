@@ -1,12 +1,20 @@
+import type { QueryParams } from "../types";
+import { paramsToArray } from "../utils";
+
 const API_BASE_URL = "https://localhost:7083/api";
 
 export const apiFetch = async <T>(
   endpoint: string,
+  params: QueryParams,
   options?: RequestInit,
 ): Promise<T> => {
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+    const queryParams = new URLSearchParams(paramsToArray(params));
+    response = await fetch(
+      `${API_BASE_URL}${endpoint}?${queryParams}`,
+      options,
+    );
   } catch {
     throw new Error();
   }

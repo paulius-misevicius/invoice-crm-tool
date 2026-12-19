@@ -1,5 +1,1 @@
-import type { useInvoiceQueryParams } from "../hooks";
-
-export type QueryParams = ReturnType<
-  typeof useInvoiceQueryParams
->["queryParams"];
+export type QueryParams = Record<string, string | string[]>;

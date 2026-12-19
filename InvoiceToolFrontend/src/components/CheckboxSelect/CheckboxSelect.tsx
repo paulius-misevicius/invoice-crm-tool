@@ -11,11 +11,20 @@ export const CheckboxSelect = ({
   label,
   placeholder,
 }: CheckboxSelectProps) => {
+  let finalValue: string[];
+  if (Array.isArray(value)) {
+    finalValue = value;
+  } else if (typeof value === "string") {
+    finalValue = [value];
+  } else {
+    finalValue = [];
+  }
+
   return (
     <Autocomplete
       multiple
       disablePortal
-      value={value}
+      value={finalValue}
       onChange={onChange}
       options={options}
       disableCloseOnSelect
@@ -51,8 +60,8 @@ export const CheckboxSelect = ({
             htmlInput: {
               ...params.slotProps.htmlInput,
               "aria-description":
-                value.length > 0
-                  ? `${value.length} selected. From the start of the input, press Left Arrow to focus the selected items`
+                finalValue.length > 0
+                  ? `${finalValue.length} selected. From the start of the input, press Left Arrow to focus the selected items`
                   : undefined,
             },
           }}

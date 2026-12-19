@@ -5,10 +5,11 @@ import type { SortButtonProps } from "./SortButton.types";
 import SwapVertIcon from "@mui/icons-material/SwapVert";
 import { PARAM_RULES } from "../../constants";
 import { useCustomContext } from "../../hooks";
-import { QueryParamContext } from "../../pages";
+import { QueryParamsContext } from "../../shells";
 
 export const SortButton = ({ prop }: SortButtonProps) => {
-  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+  const { queryParams, updateQueryParams } =
+    useCustomContext(QueryParamsContext);
 
   const { SORT_BY, SORT_ORDER } = PARAM_RULES;
   const sortOrder = queryParams[SORT_ORDER.NAME];
@@ -24,23 +25,15 @@ export const SortButton = ({ prop }: SortButtonProps) => {
       break;
   }
 
-  const handleClick = () => {
-    setQueryParams((prev) => {
-      const updatedParams = new URLSearchParams(prev);
-
-      updatedParams.set(SORT_BY.NAME, prop.toLowerCase());
-      isActive
-        ? updatedParams.set(
-            SORT_ORDER.NAME,
-            sortOrder === SORT_ORDER.VALUES.DESCENDING
-              ? SORT_ORDER.VALUES.ASCENDING
-              : SORT_ORDER.VALUES.DESCENDING,
-          )
-        : updatedParams.set(SORT_ORDER.NAME, SORT_ORDER.VALUES.DEFAULT);
-
-      return updatedParams;
+  const handleClick = () =>
+    updateQueryParams({
+      [SORT_BY.NAME]: prop.toLowerCase(),
+      [SORT_ORDER.NAME]: isActive
+        ? sortOrder === SORT_ORDER.VALUES.DESCENDING
+          ? SORT_ORDER.VALUES.ASCENDING
+          : SORT_ORDER.VALUES.DESCENDING
+        : SORT_ORDER.VALUES.DEFAULT(),
     });
-  };
 
   return (
     <button className={styles.sortButton} onClick={handleClick}>

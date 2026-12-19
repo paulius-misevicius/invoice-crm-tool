@@ -5,13 +5,12 @@ import { getPageNumbers } from "./getPageNumbers";
 import { useEffect, useState } from "react";
 import { PaginationButton } from "../PaginationButton";
 import { PARAM_RULES } from "../../constants";
-import { addQueryParams } from "../../utils";
-import type { ParamName } from "../../types";
 import { useCustomContext } from "../../hooks";
-import { QueryParamContext } from "../../pages";
+import { QueryParamsContext } from "../../shells";
 
 export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
-  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+  const { queryParams, updateQueryParams } =
+    useCustomContext(QueryParamsContext);
 
   const { PAGE, LIMIT } = PARAM_RULES;
 
@@ -24,9 +23,6 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
   useEffect(() => {
     setPageInput(currentPage);
   }, [currentPage]);
-
-  const updatePagination = (params: [ParamName, number | string][]) =>
-    addQueryParams(params, setQueryParams);
 
   return (
     <section className={styles.pagination}>
@@ -43,7 +39,7 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
                 setPageInput(value);
               }
             }}
-            onBlur={(e) => updatePagination([[PAGE.NAME, e.target.value]])}
+            onBlur={(e) => updateQueryParams({ [PAGE.NAME]: e.target.value })}
             min={1}
             max={totalPages}
           />
@@ -56,13 +52,17 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             variant="double"
             direction="left"
             ariaLabel="Go to first page"
-            onClick={() => updatePagination([[PAGE.NAME, 1]])}
+            onClick={() =>
+              updateQueryParams({ [PAGE.NAME]: PAGE.VALUES.DEFAULT() })
+            }
             disabled={currentPage === 1}
           />
           <PaginationButton
             direction="left"
             ariaLabel="Go to previous page"
-            onClick={() => updatePagination([[PAGE.NAME, currentPage - 1]])}
+            onClick={() =>
+              updateQueryParams({ [PAGE.NAME]: (currentPage - 1).toString() })
+            }
             disabled={currentPage === 1}
           />
         </div>
@@ -71,7 +71,9 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
             return Number.isInteger(item) ? (
               <button
                 key={item}
-                onClick={() => updatePagination([[PAGE.NAME, item]])}
+                onClick={() =>
+                  updateQueryParams({ [PAGE.NAME]: item.toString() })
+                }
                 className={`${styles.pageNumber} ${item === currentPage ? styles.currentPage : ""}`}
                 aria-label={`Go to page number ${item}`}
               >
@@ -86,14 +88,18 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
           <PaginationButton
             direction="right"
             ariaLabel="Go to next page"
-            onClick={() => updatePagination([[PAGE.NAME, currentPage + 1]])}
+            onClick={() =>
+              updateQueryParams({ [PAGE.NAME]: (currentPage + 1).toString() })
+            }
             disabled={currentPage === totalPages}
           />
           <PaginationButton
             variant="double"
             direction="right"
             ariaLabel="Go to last page"
-            onClick={() => updatePagination([[PAGE.NAME, totalPages]])}
+            onClick={() =>
+              updateQueryParams({ [PAGE.NAME]: totalPages.toString() })
+            }
             disabled={currentPage === totalPages}
           />
         </div>
@@ -104,10 +110,10 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
           <select
             value={currentLimit}
             onChange={(e) =>
-              updatePagination([
-                [PAGE.NAME, 1],
-                [LIMIT.NAME, e.target.value],
-              ])
+              updateQueryParams({
+                [PAGE.NAME]: PAGE.VALUES.DEFAULT(),
+                [LIMIT.NAME]: e.target.value,
+              })
             }
           >
             {LIMIT_OPTIONS.map((option) => (

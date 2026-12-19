@@ -2,24 +2,24 @@ import styles from "./FilterBar.module.css";
 import FilterIcon from "@mui/icons-material/FilterListAlt";
 import type { FilterBarProps } from "./FilterBar.types";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import { getActiveFilters, removeQueryParams } from "../../utils";
+import { getActiveFilters } from "../../utils";
 import { POSSIBLE_FILTERS } from "../../constants";
 import { SearchField } from "../SearchField";
 import { FilterLabels } from "../FilterLabels";
 import { useCustomContext } from "../../hooks";
-import { QueryParamContext } from "../../pages";
+import { QueryParamsContext } from "../../shells";
 
 export const FilterBar = ({ toggleModal }: FilterBarProps) => {
-  const { queryParams, setQueryParams } = useCustomContext(QueryParamContext);
+  const { queryParams, removeQueryParams } =
+    useCustomContext(QueryParamsContext);
 
-  const activeFilters = getActiveFilters(queryParams);
+  const activeFilters = getActiveFilters(Object.entries(queryParams));
   const isFiltering = activeFilters.length > 0;
 
-  const removeFilter = (name: string) =>
-    removeQueryParams([name], setQueryParams);
+  const removeFilter = (name: string) => removeQueryParams(name);
 
   const removeAllFilters = () => {
-    removeQueryParams(POSSIBLE_FILTERS, setQueryParams);
+    removeQueryParams(POSSIBLE_FILTERS);
   };
 
   return (
