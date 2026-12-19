@@ -4,6 +4,7 @@ import styles from "./Modal.module.css";
 
 export const Modal = ({
   children,
+  onSubmit,
   isOpen,
   setIsOpen,
   title,
@@ -40,7 +41,9 @@ export const Modal = ({
         >
           Cancel
         </button>
-        <button className={styles.submitButton}>{submitText}</button>
+        <button className={styles.submitButton} onClick={onSubmit}>
+          {submitText}
+        </button>
       </div>
     </dialog>
   );

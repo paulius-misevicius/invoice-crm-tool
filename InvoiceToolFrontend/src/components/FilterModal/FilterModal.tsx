@@ -14,14 +14,21 @@ export const FilterModal = ({
   setIsModalOpen,
 }: FilterModalProps) => {
   const { SERIES, DATE_FROM, DATE_TO, MIN_AMOUNT, MAX_AMOUNT } = PARAM_RULES;
-  const { queryParams } = useCustomContext(QueryParamsContext);
+  const { queryParams, updateQueryParams } =
+    useCustomContext(QueryParamsContext);
 
   const [filters, setFilters] = useState(queryParams);
 
   const SERIES_OPTIONS = ["LT", "EN"];
 
+  const onSubmit = () => {
+    updateQueryParams(filters);
+    setIsModalOpen(false);
+  };
+
   return (
     <Modal
+      onSubmit={onSubmit}
       isOpen={isModalOpen}
       setIsOpen={setIsModalOpen}
       title="Filter results"
