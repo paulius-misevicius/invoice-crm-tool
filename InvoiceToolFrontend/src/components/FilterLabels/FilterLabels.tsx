@@ -17,14 +17,17 @@ export const FilterLabels = ({
         const isArray = Array.isArray(value);
         const isObject = typeof value === "object" && !isArray;
 
+        let toRemove = name;
         let displayName = name;
         let displayValue = value;
+
         if (isArray) {
           displayName = name;
           displayValue = value.join(", ");
         }
         if (isObject) {
           if (MIN_AMOUNT.NAME in value || MAX_AMOUNT.NAME in value) {
+            toRemove = [MIN_AMOUNT.NAME, MAX_AMOUNT.NAME];
             displayName = name;
             displayValue = formatRange(
               "amount",
@@ -33,6 +36,7 @@ export const FilterLabels = ({
             );
           }
           if (DATE_FROM.NAME in value || DATE_TO.NAME in value) {
+            toRemove = [DATE_FROM.NAME, DATE_TO.NAME];
             displayName = name;
             displayValue = formatRange(
               "date",
@@ -45,7 +49,7 @@ export const FilterLabels = ({
         return (
           <button
             key={name}
-            onClick={() => removeFilter(name)}
+            onClick={() => removeFilter(toRemove)}
             className={styles.labelButton}
           >{`${toPascalCase(displayName)}: ${displayValue}`}</button>
         );

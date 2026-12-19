@@ -16,7 +16,7 @@ export const FilterBar = ({ toggleModal }: FilterBarProps) => {
   const activeFilters = getActiveFilters(Object.entries(queryParams));
   const isFiltering = activeFilters.length > 0;
 
-  const removeFilter = (name: string) => removeQueryParams(name);
+  const removeFilter = (name: string | string[]) => removeQueryParams(name);
 
   const removeAllFilters = () => {
     removeQueryParams(POSSIBLE_FILTERS);
