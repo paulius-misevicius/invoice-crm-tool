@@ -18,7 +18,7 @@
 
 .listSection {
   width: 100%;
-  margin-top: 20px;
+  margin-top: 36px;
 }
 
 .propertyLabels {
@@ -29,16 +29,20 @@
 .invoiceList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 20px;
+  margin-top: 8px;
+  border: 1px solid grey;
+  box-shadow: 8px 8px 2px grey;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .labelRow {
-  border-bottom: 1px solid black;
-  padding-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .invoiceRow {
-  border: 1px solid black;
-  border-radius: 20px;
+  border-bottom: 1px solid lightgrey;
+  &:last-child {
+    border: none;
+  }
 }
