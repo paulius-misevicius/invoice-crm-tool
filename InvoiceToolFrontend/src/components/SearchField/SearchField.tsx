@@ -13,6 +13,10 @@ export const SearchField = () => {
   const [value, setValue] = useState(queryParams[CUSTOMER.NAME]);
 
   useEffect(() => {
+    if (value === queryParams[CUSTOMER.NAME]) {
+      return;
+    }
+
     if (!value) {
       removeQueryParams(CUSTOMER.NAME);
       return;
@@ -20,10 +24,10 @@ export const SearchField = () => {
 
     const intervalId = setTimeout(() => {
       updateQueryParams({ [CUSTOMER.NAME]: value });
-    }, 350);
+    }, 250);
 
     return () => clearTimeout(intervalId);
-  }, [value, CUSTOMER.NAME, updateQueryParams, removeQueryParams]);
+  }, [value, queryParams, CUSTOMER.NAME, updateQueryParams, removeQueryParams]);
 
   // oxlint-disable-next-line react/set-state-in-effect - Input loses focus on remount if parent "key" is used to keep values in sync
   useEffect(() => {

@@ -19,25 +19,20 @@
 .listSection {
   width: 100%;
   margin-top: 36px;
-}
-
-.propertyLabels {
-  border-bottom: 1px solid black;
-  padding-bottom: 8px;
-}
-
-.invoiceList {
-  display: flex;
-  flex-direction: column;
-  margin-top: 8px;
   border: 1px solid grey;
   box-shadow: 8px 8px 2px grey;
   border-radius: 20px;
   overflow: hidden;
 }
 
+.invoiceList {
+  display: flex;
+  flex-direction: column;
+}
+
 .labelRow {
-  margin-bottom: 12px;
+  padding-block: 16px;
+  border-bottom: 1px solid black;
 }
 
 .invoiceRow {
