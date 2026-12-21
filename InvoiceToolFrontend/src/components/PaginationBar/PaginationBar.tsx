@@ -17,8 +17,10 @@ export const PaginationBar = ({ totalPages }: PaginationBarProps) => {
 
   const { PAGE, LIMIT } = PARAM_RULES;
 
-  const currentPage = Number(queryParams[PAGE.NAME]);
-  const currentLimit = Number(queryParams[LIMIT.NAME]);
+  const currentPage = Number(queryParams[PAGE.NAME] ?? PAGE.VALUES.DEFAULT());
+  const currentLimit = Number(
+    queryParams[LIMIT.NAME] ?? LIMIT.VALUES.DEFAULT(),
+  );
   const pageNumbers = getPageNumbers(currentPage, totalPages);
 
   return (

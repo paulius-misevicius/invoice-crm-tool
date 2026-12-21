@@ -9,13 +9,13 @@ export const Sidebar = () => {
       <nav>
         <NavLink
           className={({ isActive }) => (isActive ? styles.active : "")}
-          to={ROUTES.HOME}
+          to={ROUTES.CUSTOMER_LIST.LINK()}
         >
           Customers
         </NavLink>
         <NavLink
           className={({ isActive }) => (isActive ? styles.active : "")}
-          to={ROUTES.INVOICES}
+          to={ROUTES.INVOICE_LIST.LINK()}
         >
           Invoices
         </NavLink>

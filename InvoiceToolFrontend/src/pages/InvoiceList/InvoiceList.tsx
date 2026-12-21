@@ -1,7 +1,7 @@
-import styles from "./Invoices.module.css";
+import styles from "./InvoiceList.module.css";
 import { ROUTES } from "../../constants";
 import { useState } from "react";
-import { LIST_PROPERTIES } from "./Invoices.constants";
+import { LIST_PROPERTIES } from "./InvoiceList.constants";
 import { useCustomContext, useGetSellerInvoices } from "../../hooks";
 import {
   formatAmount,
@@ -21,7 +21,7 @@ import {
 } from "../../components";
 import { QueryParamsContext } from "../../shells";
 
-export const Invoices = () => {
+export const InvoiceList = () => {
   const { queryParams } = useCustomContext(QueryParamsContext);
   const { data, isError, isLoading } = useGetSellerInvoices(1, queryParams);
 
@@ -100,7 +100,7 @@ export const Invoices = () => {
               key={item.id}
               isSelected={selectedIds.has(item.id)}
               className={styles.invoiceRow}
-              to={ROUTES.HOME}
+              to={ROUTES.INVOICE.LINK(item.id)}
             >
               <p>{item.invoiceSeries}</p>
               <p>{item.invoiceNumber}</p>

@@ -1,5 +1,5 @@
 import { Outlet, useSearchParams } from "react-router";
-import { validateQueryParams } from "../../utils";
+import { getDefaultParams, validateQueryParams } from "../../utils";
 import { useEffect, useMemo } from "react";
 import { paramsToObject } from "../../utils/paramsToObject";
 import { QueryParamsContext } from "./QueryParamsContext";
@@ -53,7 +53,9 @@ export const QueryParamsShell = () => {
   useEffect(() => {
     const validatedSearchParams = new URLSearchParams(validatedParams);
 
-    if (String(searchParams) !== String(validatedParams)) {
+    if (String(validatedSearchParams) === "") {
+      setSearchParams(getDefaultParams);
+    } else if (String(searchParams) !== String(validatedSearchParams)) {
       setSearchParams(validatedSearchParams, { replace: true });
     }
   }, [validatedParams, searchParams, setSearchParams]);
