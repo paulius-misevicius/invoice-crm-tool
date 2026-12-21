@@ -5,7 +5,7 @@ type InvoiceId = string | number;
 
 export const ROUTES = {
   HOME: {
-    PATTERN: "sellers/:sellerId",
+    PATTERN: "/sellers/:sellerId",
     LINK: function ({ sellerId }: { sellerId: SellerId }) {
       return generatePath(this.PATTERN, {
         sellerId: String(sellerId),
@@ -13,7 +13,7 @@ export const ROUTES = {
     },
   },
   CUSTOMER_LIST: {
-    PATTERN: "sellers/:sellerId/customers",
+    PATTERN: "/sellers/:sellerId/customers",
     LINK: function ({ sellerId }: { sellerId: SellerId }) {
       return generatePath(this.PATTERN, {
         sellerId: String(sellerId),
@@ -21,7 +21,7 @@ export const ROUTES = {
     },
   },
   INVOICE_LIST: {
-    PATTERN: "sellers/:sellerId/invoices",
+    PATTERN: "/sellers/:sellerId/invoices",
     LINK: function ({ sellerId }: { sellerId: SellerId }) {
       return generatePath(this.PATTERN, {
         sellerId: String(sellerId),
@@ -29,7 +29,7 @@ export const ROUTES = {
     },
   },
   INVOICE: {
-    PATTERN: "sellers/:sellerId/invoices/:invoiceId",
+    PATTERN: "/sellers/:sellerId/invoices/:invoiceId",
     LINK: function ({
       sellerId,
       invoiceId,
