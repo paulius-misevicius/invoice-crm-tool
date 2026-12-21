@@ -5,12 +5,13 @@ const API_BASE_URL = "https://localhost:7083/api";
 
 export const apiFetch = async <T>(
   endpoint: string,
-  params: QueryParams,
+  params?: QueryParams,
   options?: RequestInit,
 ): Promise<T> => {
   let response: Response;
   try {
-    const queryParams = new URLSearchParams(paramsToArray(params));
+    const paramArray = params ? paramsToArray(params) : {};
+    const queryParams = new URLSearchParams(paramArray);
 
     response = await fetch(`${API_BASE_URL}${endpoint}?${queryParams}`, {
       headers: {

@@ -1,7 +1,7 @@
 export interface InvoiceItemResponse {
-  Id: number;
-  LineNumber: number;
-  Quantity: number;
-  Name: string;
-  Price: number;
+  id: number;
+  lineNumber: number;
+  quantity: number;
+  name: string;
+  price: number;
 }

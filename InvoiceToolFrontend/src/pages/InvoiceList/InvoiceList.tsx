@@ -19,11 +19,15 @@ import {
   SelectBar,
   SortButton,
 } from "../../components";
-import { QueryParamsContext } from "../../shells";
+import { QueryParamsContext, SellerInfoContext } from "../../shells";
 
 export const InvoiceList = () => {
+  const seller = useCustomContext(SellerInfoContext);
   const { queryParams } = useCustomContext(QueryParamsContext);
-  const { data, isError, isLoading } = useGetSellerInvoices(1, queryParams);
+  const { data, isError, isLoading } = useGetSellerInvoices(
+    seller.id,
+    queryParams,
+  );
 
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -100,7 +104,10 @@ export const InvoiceList = () => {
               key={item.id}
               isSelected={selectedIds.has(item.id)}
               className={styles.invoiceRow}
-              to={ROUTES.INVOICE.LINK(item.id)}
+              to={ROUTES.INVOICE.LINK({
+                sellerId: seller.id,
+                invoiceId: item.id,
+              })}
             >
               <p>{item.invoiceSeries}</p>
               <p>{item.invoiceNumber}</p>

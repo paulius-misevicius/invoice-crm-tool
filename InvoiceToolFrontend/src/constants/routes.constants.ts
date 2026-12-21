@@ -1,36 +1,54 @@
 import { generatePath } from "react-router";
 
+type SellerId = string | number;
+type InvoiceId = string | number;
+
 export const ROUTES = {
   HOME: {
-    PATTERN: "/",
-    LINK: function () {
-      return generatePath(this.PATTERN);
+    PATTERN: "sellers/:sellerId",
+    LINK: function ({ sellerId }: { sellerId: SellerId }) {
+      return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
+      });
     },
   },
   CUSTOMER_LIST: {
-    PATTERN: "/customers",
-    LINK: function () {
-      return generatePath(this.PATTERN);
+    PATTERN: "sellers/:sellerId/customers",
+    LINK: function ({ sellerId }: { sellerId: SellerId }) {
+      return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
+      });
     },
   },
   INVOICE_LIST: {
-    PATTERN: "/invoices",
-    LINK: function () {
-      return generatePath(this.PATTERN);
+    PATTERN: "sellers/:sellerId/invoices",
+    LINK: function ({ sellerId }: { sellerId: SellerId }) {
+      return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
+      });
     },
   },
   INVOICE: {
-    PATTERN: "/invoices/:invoiceId",
-    LINK: function (invoiceId: string | number) {
+    PATTERN: "sellers/:sellerId/invoices/:invoiceId",
+    LINK: function ({
+      sellerId,
+      invoiceId,
+    }: {
+      sellerId: SellerId;
+      invoiceId: InvoiceId;
+    }) {
       return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
         invoiceId: String(invoiceId),
       });
     },
   },
   NEW_INVOICE: {
-    PATTERN: "/invoices/new",
-    LINK: function () {
-      return generatePath(this.PATTERN);
+    PATTERN: "sellers/:sellerId/invoices/new",
+    LINK: function ({ sellerId }: { sellerId: SellerId }) {
+      return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
+      });
     },
   },
 };
