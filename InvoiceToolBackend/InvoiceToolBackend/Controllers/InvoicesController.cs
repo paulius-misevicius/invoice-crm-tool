@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using InvoiceToolBackend.Dtos.Queries;
 using InvoiceToolBackend.Dtos.Responses;
 using InvoiceToolBackend.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Controllers
 {
@@ -16,12 +18,11 @@ namespace InvoiceToolBackend.Controllers
         [ProducesResponseType(typeof(PaginatedResponse<InvoiceResponse>), StatusCodes.Status200OK)]
         public async Task<ActionResult<PaginatedResponse<InvoiceResponse>>> GetAllForSellerAsync(
             [Range(1, int.MaxValue)] int sellerId,
-            [FromQuery][Range(1, int.MaxValue)] int page = 1,
-            [FromQuery][Range(1, 100)] int limit = 10,
-            [FromQuery] string sortBy = "date",
-            [FromQuery] string sortOrder = "desc")
+            [FromQuery] PaginationQuery paginationQuery,
+            [FromQuery] SortQuery sortQuery,
+            [FromQuery] FilterQuery filterQuery)
         {
-            var result = await invoicesService.GetAllForSellerAsync(sellerId, page, limit, sortBy, sortOrder);
+            var result = await invoicesService.GetAllForSellerAsync(sellerId, paginationQuery, sortQuery, filterQuery);
 
             return Ok(result);
         }

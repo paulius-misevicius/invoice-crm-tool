@@ -1,11 +1,11 @@
-﻿using InvoiceToolBackend.Dtos.Responses;
+﻿using InvoiceToolBackend.Dtos.Queries;
+using InvoiceToolBackend.Dtos.Responses;
 
 namespace InvoiceToolBackend.Services.Interfaces
 {
     public interface IInvoicesService
     {
         Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
-            int sellerId, int page, int limit, string sortBy, string sortOrder
-            );
+            int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery);
     }
 }

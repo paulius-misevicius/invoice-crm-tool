@@ -26,8 +26,11 @@ builder.Services.AddCors(options =>
         .AllowAnyMethod());
 });
 
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped<IAccountsService, AccountsService>();
 builder.Services.AddScoped<IInvoicesService, InvoicesService>();
+builder.Services.AddScoped<ITimeZoneProvider, TimeZoneProvider>();
 builder.Services.AddScoped<IInvoicesRepository, InvoicesRepository>();
 builder.Services.AddScoped<ISellersRepository, SellersRepository>();
 
