@@ -1,5 +1,5 @@
 import type { QueryParams } from "../types";
-import { paramsToArray } from "../utils";
+import { getTimeZone, paramsToArray } from "../utils";
 
 const API_BASE_URL = "https://localhost:7083/api";
 
@@ -11,10 +11,13 @@ export const apiFetch = async <T>(
   let response: Response;
   try {
     const queryParams = new URLSearchParams(paramsToArray(params));
-    response = await fetch(
-      `${API_BASE_URL}${endpoint}?${queryParams}`,
-      options,
-    );
+
+    response = await fetch(`${API_BASE_URL}${endpoint}?${queryParams}`, {
+      headers: {
+        "Time-Zone": getTimeZone(),
+      },
+      ...options,
+    });
   } catch {
     throw new Error();
   }

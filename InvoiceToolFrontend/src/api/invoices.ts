@@ -7,9 +7,11 @@ const ENDPOINT = "/invoices";
 export const getSellerInvoices = async (
   sellerId: number,
   params: QueryParams,
+  options?: RequestInit,
 ): Promise<PaginatedResponse<InvoiceResponse>> => {
   return await apiFetch<PaginatedResponse<InvoiceResponse>>(
     `${ENDPOINT}/seller/${sellerId}`,
     params,
+    options,
   );
 };
