@@ -1,5 +1,9 @@
 @import "./reset.css";
 
+:root {
+  --sidebar-width: 260px;
+}
+
 *,
 *::after {
   transition:

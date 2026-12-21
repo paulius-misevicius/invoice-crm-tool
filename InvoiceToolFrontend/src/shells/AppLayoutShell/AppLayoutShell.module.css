@@ -1,0 +1,11 @@
+.layout {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  .content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 20px 40px;
+    position: relative;
+  }
+}

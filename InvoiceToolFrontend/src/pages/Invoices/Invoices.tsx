@@ -60,7 +60,7 @@ export const Invoices = () => {
   };
 
   return (
-    <div className={styles.page}>
+    <>
       <FilterModal
         key={String(isModalOpen)}
         isModalOpen={isModalOpen}
@@ -118,6 +118,6 @@ export const Invoices = () => {
         </div>
       </section>
       <PaginationBar totalPages={totalPages} />
-    </div>
+    </>
   );
 };

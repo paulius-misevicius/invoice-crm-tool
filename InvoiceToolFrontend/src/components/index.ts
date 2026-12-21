@@ -11,3 +11,4 @@ export * from "./FilterModal";
 export * from "./CheckboxSelect";
 export * from "./DateInput";
 export * from "./CurrencyInput";
+export * from "./Sidebar";
