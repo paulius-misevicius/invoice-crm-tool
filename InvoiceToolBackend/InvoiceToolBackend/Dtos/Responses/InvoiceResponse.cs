@@ -3,6 +3,8 @@
     public class InvoiceResponse
     {
         public int Id { get; set; }
+        public int SellerId { get; set; }
+        public int CustomerId { get; set; }
         public required string InvoiceSeries { get; set; }
         public int InvoiceNumber { get; set; }
         public decimal InvoiceAmount { get; set; }
