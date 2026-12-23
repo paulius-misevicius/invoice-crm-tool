@@ -1,0 +1,50 @@
+import TextField from "@mui/material/TextField";
+import Autocomplete from "@mui/material/Autocomplete";
+import CircularProgress from "@mui/material/CircularProgress";
+import type { ComboBoxAsyncProps } from "./ComboBoxAsync.types";
+
+export const ComboBoxAsync = ({
+  label,
+  value,
+  onChange,
+  isOpen,
+  onOpen,
+  onClose,
+  options,
+  isLoading,
+  displayProp,
+}: ComboBoxAsyncProps) => {
+  return (
+    <Autocomplete
+      value={value}
+      onChange={onChange}
+      open={isOpen}
+      onOpen={onOpen}
+      onClose={onClose}
+      getOptionValue={(option) => option.id}
+      getOptionLabel={(option) => String(option[displayProp])}
+      options={options ?? []}
+      loading={isLoading}
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          label={label}
+          slotProps={{
+            ...params.slotProps,
+            input: {
+              ...params.slotProps.input,
+              endAdornment: (
+                <>
+                  {isOpen && isLoading ? (
+                    <CircularProgress color="inherit" size={20} />
+                  ) : null}
+                  {params.slotProps.input.endAdornment}
+                </>
+              ),
+            },
+          }}
+        />
+      )}
+    />
+  );
+};

@@ -15,3 +15,9 @@ export const getSellerInvoices = async (
     options,
   );
 };
+
+export const getInvoice = async (
+  invoiceId: number | string,
+): Promise<InvoiceResponse> => {
+  return await apiFetch<InvoiceResponse>(`${ENDPOINT}/${invoiceId}`);
+};

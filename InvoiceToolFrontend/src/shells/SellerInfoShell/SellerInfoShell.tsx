@@ -10,9 +10,9 @@ export const SellerInfoShell = () => {
     return <h1>Invalid seller ID</h1>;
   }
 
-  const { data, isError, isLoading } = useGetSeller(sellerId);
+  const { data, isError, isPending } = useGetSeller(sellerId);
 
-  if (isError || isLoading || !data) {
+  if (isError || isPending || !data) {
     return <h1>...</h1>;
   }
 

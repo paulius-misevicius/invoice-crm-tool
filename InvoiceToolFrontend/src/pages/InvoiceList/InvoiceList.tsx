@@ -24,7 +24,7 @@ import { QueryParamsContext, SellerInfoContext } from "../../shells";
 export const InvoiceList = () => {
   const seller = useCustomContext(SellerInfoContext);
   const { queryParams } = useCustomContext(QueryParamsContext);
-  const { data, isError, isLoading } = useGetSellerInvoices(
+  const { data, isError, isPending } = useGetSellerInvoices(
     seller.id,
     queryParams,
   );
@@ -32,7 +32,7 @@ export const InvoiceList = () => {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  if (isError || isLoading || !data) {
+  if (isError || isPending || !data) {
     return <h1>...</h1>;
   }
 

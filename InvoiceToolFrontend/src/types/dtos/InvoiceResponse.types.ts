@@ -2,6 +2,8 @@ import type { InvoiceItemResponse } from "./InvoiceItemResponse.types";
 
 export interface InvoiceResponse {
   id: number;
+  sellerId: number;
+  customerId: number;
   invoiceSeries: string;
   invoiceNumber: number;
   invoiceAmount: number;

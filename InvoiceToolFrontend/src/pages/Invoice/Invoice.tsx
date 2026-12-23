@@ -1,12 +1,25 @@
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import { ROUTES } from "../../constants";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
-import { useCustomContext } from "../../hooks";
+import { useCustomContext, useGetInvoice } from "../../hooks";
 import { SellerInfoContext } from "../../shells";
+import { isValidNumber } from "../../utils";
+import { InvoiceFields } from "../../components";
 
 export const Invoice = () => {
   const seller = useCustomContext(SellerInfoContext);
+  const { invoiceId } = useParams();
+
+  if (!invoiceId || !isValidNumber(invoiceId, 1, Number.MAX_SAFE_INTEGER)) {
+    return <h1>Invalid invoice ID</h1>;
+  }
+
+  const { data, isError, isPending } = useGetInvoice(invoiceId);
+
+  if (isError || isPending || !data) {
+    return <h1>...</h1>;
+  }
 
   return (
     <>
@@ -17,7 +30,7 @@ export const Invoice = () => {
         <ChevronLeftIcon /> Back to list
       </Link>
       <h1>My invoice</h1>
-      <section>Seller:</section>
+      <InvoiceFields invoiceData={data} />
     </>
   );
 };

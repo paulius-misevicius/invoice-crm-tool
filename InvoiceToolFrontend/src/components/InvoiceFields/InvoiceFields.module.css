@@ -1,0 +1,15 @@
+.invoiceFields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.seller {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  input {
+    flex: 1;
+  }
+}
