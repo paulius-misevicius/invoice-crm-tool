@@ -8,8 +8,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Repositories
 {
-    public class InvoicesRepository(ApplicationDbContext db, ITimeZoneProvider timeZoneProvider) : IInvoicesRepository
+    public class InvoicesRepository(ApplicationDbContext db, ITimeZoneService timeZoneService) : IInvoicesRepository
     {
+        public async Task<Invoice?> GetInvoiceAsync(int invoiceId)
+        {
+            return await db.Invoices
+                .Include(i => i.InvoiceItems)
+                .FirstOrDefaultAsync(i => i.Id == invoiceId);
+        }
         public async Task<(List<Invoice> Invoices, int Total)> GetAllForSellerAsync(
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery)
         {
@@ -37,7 +43,7 @@ namespace InvoiceToolBackend.Repositories
             }
 
             var timeZone = TimeZoneInfo.FindSystemTimeZoneById(
-                timeZoneProvider.GetTimeZoneId() ?? "Europe/Vilnius");
+                timeZoneService.GetTimeZoneId() ?? "Europe/Vilnius");
 
             if (filterQuery.DateFrom is not null)
             {

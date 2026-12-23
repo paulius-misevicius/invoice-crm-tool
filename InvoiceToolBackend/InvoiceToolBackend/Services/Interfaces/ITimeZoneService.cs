@@ -1,6 +1,6 @@
 ﻿namespace InvoiceToolBackend.Services.Interfaces
 {
-    public interface ITimeZoneProvider
+    public interface ITimeZoneService
     {
         string? GetTimeZoneId();
     }

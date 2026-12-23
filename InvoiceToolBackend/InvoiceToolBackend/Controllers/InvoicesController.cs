@@ -26,5 +26,15 @@ namespace InvoiceToolBackend.Controllers
 
             return Ok(result);
         }
+
+        [HttpGet("{invoiceId:int}")]
+        [ProducesResponseType(typeof(PaginatedResponse<InvoiceResponse>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<InvoiceResponse>> GetInvoiceAsync(
+            [Range(1, int.MaxValue)] int invoiceId)
+        {
+            var result = await invoicesService.GetInvoiceAsync(invoiceId);
+
+            return Ok(result);
+        }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using InvoiceToolBackend.Dtos.Queries;
 using InvoiceToolBackend.Dtos.Responses;
+using InvoiceToolBackend.Entities;
 using InvoiceToolBackend.Exceptions;
 using InvoiceToolBackend.Repositories.Interfaces;
 using InvoiceToolBackend.Services.Interfaces;
@@ -22,6 +23,14 @@ namespace InvoiceToolBackend.Services
 
             return new PaginatedResponse<InvoiceResponse>(
                 invoices.Adapt<List<InvoiceResponse>>(), total, paginationQuery.Page, paginationQuery.Limit);
+        }
+
+        public async Task<InvoiceResponse> GetInvoiceAsync(int invoiceId)
+        {
+            var invoice = await invoicesRepository.GetInvoiceAsync(invoiceId)
+                ?? throw new NotFoundException($"Invoice with ID {invoiceId} was not found.");
+
+            return invoice.Adapt<InvoiceResponse>();
         }
     }
 }

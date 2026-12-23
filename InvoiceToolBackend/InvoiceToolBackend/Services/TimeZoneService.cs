@@ -2,7 +2,7 @@
 
 namespace InvoiceToolBackend.Services
 {
-    public class TimeZoneProvider(IHttpContextAccessor httpContextAccessor) : ITimeZoneProvider
+    public class TimeZoneService(IHttpContextAccessor httpContextAccessor) : ITimeZoneService
     {
         public string? GetTimeZoneId()
         {
