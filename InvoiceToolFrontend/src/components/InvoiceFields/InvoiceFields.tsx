@@ -12,11 +12,17 @@ import { SellerInfoContext } from "../../shells";
 export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
   const [values, setValues] = useState(invoice);
+
   const [isCustomerBoxOpen, setIsCustomerBoxOpen] = useState(false);
+  const [isInvoiceSeriesBoxOpen, setIsInvoiceSeriesBoxOpen] = useState(false);
 
   const { data: customers, isPending: areCustomersPending } =
     useGetSellerCustomers(seller.id, {
       enabled: isCustomerBoxOpen,
+    });
+  const { data: invoiceSeries, isPending: areInvoiceSeriesPending } =
+    useGetSellerInvoiceSeries(seller.id, {
+      enabled: isInvoiceSeriesBoxOpen,
     });
 
   const customerDisplay = {
@@ -26,6 +32,11 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
     vatNumber: values.customerVATNumber,
     registrationNumber: values.customerRegistrationNumber,
   };
+  const invoiceSeriesDisplay = {
+    id: values.seriesName,
+    name: values.seriesName,
+  };
+  console.log(values);
   return (
     <section className={styles.invoiceFields}>
       <div className={styles.seller}>
@@ -35,7 +46,6 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
       <ComboBoxAsync
         value={customerDisplay}
         onChange={(_, newValue) => {
-          console.log(newValue);
           setValues((prev) => ({
             ...prev,
             customerId: newValue.id,
@@ -51,6 +61,22 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
         onClose={() => setIsCustomerBoxOpen(false)}
         isLoading={areCustomersPending}
         options={customers ?? [customerDisplay]}
+        displayProp="name"
+      />
+      <ComboBoxAsync
+        value={invoiceSeriesDisplay}
+        onChange={(_, newValue) => {
+          setValues((prev) => ({
+            ...prev,
+            seriesName: newValue.name,
+          }));
+        }}
+        label="Invoice series"
+        isOpen={isInvoiceSeriesBoxOpen}
+        onOpen={() => setIsInvoiceSeriesBoxOpen(true)}
+        onClose={() => setIsInvoiceSeriesBoxOpen(false)}
+        isLoading={areInvoiceSeriesPending}
+        options={invoiceSeries ?? [invoiceSeriesDisplay]}
         displayProp="name"
       />
     </section>

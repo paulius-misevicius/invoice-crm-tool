@@ -9,7 +9,7 @@ export const useGetSellerInvoiceSeries = (
   >,
 ) => {
   const query = useQuery({
-    queryKey: ["get-seller-customers", sellerId],
+    queryKey: ["get-seller-invoice-series", sellerId],
     queryFn: () => getSellerInvoiceSeries(sellerId),
     ...options,
   });
