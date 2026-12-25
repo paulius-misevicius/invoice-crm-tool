@@ -109,7 +109,7 @@ export const InvoiceList = () => {
                 invoiceId: item.id,
               })}
             >
-              <p>{item.invoiceSeries}</p>
+              <p>{item.seriesName}</p>
               <p>{item.invoiceNumber}</p>
               <p>{item.customerName}</p>
               <p>

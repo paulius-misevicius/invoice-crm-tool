@@ -21,8 +21,9 @@ export const ComboBoxAsync = ({
       open={isOpen}
       onOpen={onOpen}
       onClose={onClose}
-      getOptionValue={(option) => option.id}
+      isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionLabel={(option) => String(option[displayProp])}
+      filterOptions={(options) => options}
       options={options ?? []}
       loading={isLoading}
       renderInput={(params) => (

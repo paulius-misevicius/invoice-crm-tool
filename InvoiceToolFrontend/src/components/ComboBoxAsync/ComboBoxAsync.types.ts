@@ -6,7 +6,7 @@ import type {
 import type { SyntheticEvent } from "react";
 
 export interface ComboBoxAsyncProps {
-  value: number | string;
+  value: Record<string, string | number>;
   onChange:
     | ((
         event: React.SyntheticEvent<Element, Event>,

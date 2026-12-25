@@ -2,3 +2,4 @@ export * from "./useGetSellerInvoices";
 export * from "./useCustomContext";
 export * from "./useGetInvoice";
 export * from "./useGetSellerCustomers";
+export * from "./useGetSellerInvoiceSeries";

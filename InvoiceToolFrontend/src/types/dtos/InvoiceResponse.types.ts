@@ -4,7 +4,8 @@ export interface InvoiceResponse {
   id: number;
   sellerId: number;
   customerId: number;
-  invoiceSeries: string;
+  invoiceSeriesId: number;
+  seriesName: string;
   invoiceNumber: number;
   invoiceAmount: number;
   issuedOn: string;
