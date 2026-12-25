@@ -21,6 +21,7 @@ export const ComboBoxAsync = ({
       open={isOpen}
       onOpen={onOpen}
       onClose={onClose}
+      disableClearable
       isOptionEqualToValue={(option, value) => option.id === value.id}
       getOptionLabel={(option) => String(option[displayProp])}
       filterOptions={(options) => options}

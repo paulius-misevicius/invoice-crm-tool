@@ -36,12 +36,12 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
     id: values.seriesName,
     name: values.seriesName,
   };
-  console.log(values);
+
   return (
     <section className={styles.invoiceFields}>
-      <div className={styles.seller}>
+      <div className={styles.manualInput}>
         <label htmlFor="seller">Seller:</label>
-        <input id="seller" value={invoice.sellerName} disabled />
+        <input id="seller" value={values.sellerName} disabled />
       </div>
       <ComboBoxAsync
         value={customerDisplay}
@@ -60,7 +60,7 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
         onOpen={() => setIsCustomerBoxOpen(true)}
         onClose={() => setIsCustomerBoxOpen(false)}
         isLoading={areCustomersPending}
-        options={customers ?? [customerDisplay]}
+        options={customers}
         displayProp="name"
       />
       <ComboBoxAsync
@@ -76,9 +76,13 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
         onOpen={() => setIsInvoiceSeriesBoxOpen(true)}
         onClose={() => setIsInvoiceSeriesBoxOpen(false)}
         isLoading={areInvoiceSeriesPending}
-        options={invoiceSeries ?? [invoiceSeriesDisplay]}
+        options={invoiceSeries}
         displayProp="name"
       />
+      <div className={styles.manualInput}>
+        <label htmlFor="invoice-number">Invoice number:</label>
+        <input id="invoice-number" value={values.invoiceNumber} disabled />
+      </div>
     </section>
   );
 };
