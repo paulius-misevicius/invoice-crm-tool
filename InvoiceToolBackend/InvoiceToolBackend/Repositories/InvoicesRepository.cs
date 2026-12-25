@@ -27,7 +27,7 @@ namespace InvoiceToolBackend.Repositories
 
             if (filterQuery.Series is not null)
             {
-                query = query.Where(i => filterQuery.Series.Contains(i.InvoiceSeries));
+                query = query.Where(i => filterQuery.Series.Contains(i.SeriesName));
             }
             if (filterQuery.Customer is not null)
             {
@@ -66,7 +66,7 @@ namespace InvoiceToolBackend.Repositories
 
             query = sortQuery.SortBy.ToLowerInvariant() switch
             {
-                "series" => query.OrderByDirection(sortQuery.SortOrder, i => i.InvoiceSeries)
+                "series" => query.OrderByDirection(sortQuery.SortOrder, i => i.SeriesName)
                     .ThenBy(i => i.InvoiceNumber),
                 "number" => query.OrderByDirection(sortQuery.SortOrder, i => i.InvoiceNumber),
                 "customer" => query.OrderByDirection(sortQuery.SortOrder, i => i.Customer),

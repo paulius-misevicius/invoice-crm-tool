@@ -6,16 +6,16 @@ using Microsoft.AspNetCore.Mvc;
 namespace InvoiceToolBackend.Controllers
 {
     [ApiController]
-    [Route("api/seller-invoice-series")]
+    [Route("api/invoice-series")]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
-    public class SellerInvoiceSeriesController(ISellerInvoiceSeriesService sellerInvoiceSeriesService) : ControllerBase
+    public class InvoiceSeriesController(IInvoiceSeriesService invoiceSeriesService) : ControllerBase
     {
         [HttpGet("seller/{sellerId:int}")]
-        public async Task<ActionResult<List<SellerInvoiceSeriesResponse>>> GetAllForSellerAsync([Range(1, int.MaxValue)] int sellerId)
+        public async Task<ActionResult<List<InvoiceSeriesResponse>>> GetAllForSellerAsync([Range(1, int.MaxValue)] int sellerId)
         {
-            var result = await sellerInvoiceSeriesService.GetAllForSellerAsync(sellerId);
+            var result = await invoiceSeriesService.GetAllForSellerAsync(sellerId);
 
             return Ok(result);
         }

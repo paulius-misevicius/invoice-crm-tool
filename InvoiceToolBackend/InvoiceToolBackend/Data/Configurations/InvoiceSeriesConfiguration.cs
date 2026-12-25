@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace InvoiceToolBackend.Data.Configurations
 {
-    public class SellerInvoiceSeriesConfiguration : IEntityTypeConfiguration<SellerInvoiceSeries>
+    public class InvoiceSeriesConfiguration : IEntityTypeConfiguration<InvoiceSeries>
     {
-        public void Configure(EntityTypeBuilder<SellerInvoiceSeries> builder)
+        public void Configure(EntityTypeBuilder<InvoiceSeries> builder)
         {
-            builder.HasData(SellerInvoiceSeriesSeedData.SellerInvoiceSeries);
+            builder.HasData(InvoiceSeriesSeedData.InvoiceSeries);
         }
     }
 }

@@ -16,13 +16,13 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206163407_AddSeedData";
+    public override string LastMigrationId => "20261225174619_RemoveSeriesIdFromInvoiceTable";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -203,11 +203,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("InvoiceNumber")
                     .HasColumnType("int");
 
-                b.Property<string>("InvoiceSeries")
-                    .IsRequired()
-                    .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)");
-
                 b.Property<bool>("IsActive")
                     .HasColumnType("bit");
 
@@ -237,6 +232,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(50)
                     .HasColumnType("nvarchar(50)");
 
+                b.Property<string>("SeriesName")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
                 b.Property<DateTimeOffset>("UpdatedOn")
                     .HasColumnType("datetimeoffset");
 
@@ -244,7 +244,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CustomerId");
 
-                b.HasIndex("SellerId", "InvoiceSeries", "InvoiceNumber")
+                b.HasIndex("SellerId", "SeriesName", "InvoiceNumber")
                     .IsUnique();
 
                 b.ToTable("Invoices");
@@ -259,7 +259,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 1,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -267,6 +266,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 1, 15, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -278,7 +278,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 2,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 1, 29, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -286,6 +285,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 1, 29, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -297,7 +297,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 3,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 2, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -305,6 +304,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 2, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -316,7 +316,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 4,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 2, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -324,6 +323,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 2, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -335,7 +335,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 5,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 3, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -343,6 +342,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 3, 12, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -354,7 +354,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 6,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 3, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -362,6 +361,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 3, 26, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -373,7 +373,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 7,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 4, 9, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -381,6 +380,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 4, 9, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -392,7 +392,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 8,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 4, 23, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -400,6 +399,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 4, 23, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -411,7 +411,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 9,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 5, 7, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -419,6 +418,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 5, 7, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -430,7 +430,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 10,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 5, 21, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -438,6 +437,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 5, 21, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -449,7 +449,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 11,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 6, 4, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -457,6 +456,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 6, 4, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -468,7 +468,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 12,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 6, 18, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -476,6 +475,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 6, 18, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -487,7 +487,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 13,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 2, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -495,6 +494,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 2, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -506,7 +506,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 14,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 16, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -514,6 +513,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 16, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -525,7 +525,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 15,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 7, 30, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -533,6 +532,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 7, 30, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -544,7 +544,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 16,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 8, 13, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -552,6 +551,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 8, 13, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -563,7 +563,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 17,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 8, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -571,6 +570,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 8, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -582,7 +582,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 18,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 9, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -590,6 +589,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 9, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -601,7 +601,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 19,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 9, 24, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -609,6 +608,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 9, 24, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -620,7 +620,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 20,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 10, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -628,6 +627,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 10, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -639,7 +639,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 21,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -647,6 +646,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 10, 22, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -658,7 +658,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 22,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -666,6 +665,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 11, 5, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -677,7 +677,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "304567891",
                         CustomerVATNumber = "LT100045678912",
                         InvoiceNumber = 23,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -685,6 +684,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 11, 19, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -696,7 +696,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "306123789",
                         CustomerVATNumber = "",
                         InvoiceNumber = 24,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 12, 3, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -704,6 +703,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 12, 3, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     },
                     new
@@ -715,7 +715,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         CustomerRegistrationNumber = "302987654",
                         CustomerVATNumber = "LT100098765432",
                         InvoiceNumber = 25,
-                        InvoiceSeries = "LT",
                         IsActive = true,
                         IssuedOn = new DateTimeOffset(new DateTime(2026, 12, 6, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                         SellerAddress = "Vilniaus g. 10, Vilnius, LT-01119",
@@ -723,6 +722,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         SellerName = "Baltic Software Solutions",
                         SellerRegistrationNumber = "305123456",
                         SellerVATNumber = "LT100012345678",
+                        SeriesName = "LT",
                         UpdatedOn = new DateTimeOffset(new DateTime(2026, 12, 6, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0))
                     });
             });
@@ -1212,6 +1212,42 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("InvoiceToolBackend.Entities.InvoiceSeries", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<bool>("IsDefault")
+                    .HasColumnType("bit");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
+
+                b.Property<int>("SellerId")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("SellerId", "Name")
+                    .IsUnique();
+
+                b.ToTable("InvoiceSeries");
+
+                b.HasData(
+                    new
+                    {
+                        Id = 1,
+                        IsDefault = true,
+                        Name = "LT",
+                        SellerId = 1
+                    });
+            });
+
         modelBuilder.Entity("InvoiceToolBackend.Entities.Seller", b =>
             {
                 var id = b.Property<int>("Id")
@@ -1263,42 +1299,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                         RegistrationNumber = "305123456",
                         UserId = "76b15cef-9ab7-4163-82fd-edaa6b1e38c1",
                         VATNumber = "LT100012345678"
-                    });
-            });
-
-        modelBuilder.Entity("InvoiceToolBackend.Entities.SellerInvoiceSeries", b =>
-            {
-                var id = b.Property<int>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("int");
-
-                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
-
-                b.Property<string>("InvoiceSeries")
-                    .IsRequired()
-                    .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)");
-
-                b.Property<bool>("IsDefault")
-                    .HasColumnType("bit");
-
-                b.Property<int>("SellerId")
-                    .HasColumnType("int");
-
-                b.HasKey("Id");
-
-                b.HasIndex("SellerId", "InvoiceSeries")
-                    .IsUnique();
-
-                b.ToTable("SellerInvoiceSeries");
-
-                b.HasData(
-                    new
-                    {
-                        Id = 1,
-                        InvoiceSeries = "LT",
-                        IsDefault = true,
-                        SellerId = 1
                     });
             });
 
@@ -1534,12 +1534,23 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("InvoiceToolBackend.Entities.InvoiceItem", b =>
             {
                 b.HasOne("InvoiceToolBackend.Entities.Invoice", "Invoice")
-                    .WithMany()
+                    .WithMany("InvoiceItems")
                     .HasForeignKey("InvoiceId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
                 b.Navigation("Invoice");
+            });
+
+        modelBuilder.Entity("InvoiceToolBackend.Entities.InvoiceSeries", b =>
+            {
+                b.HasOne("InvoiceToolBackend.Entities.Seller", "Seller")
+                    .WithMany()
+                    .HasForeignKey("SellerId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Seller");
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.Seller", b =>
@@ -1551,17 +1562,6 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("User");
-            });
-
-        modelBuilder.Entity("InvoiceToolBackend.Entities.SellerInvoiceSeries", b =>
-            {
-                b.HasOne("InvoiceToolBackend.Entities.Seller", "Seller")
-                    .WithMany()
-                    .HasForeignKey("SellerId")
-                    .OnDelete(DeleteBehavior.Cascade)
-                    .IsRequired();
-
-                b.Navigation("Seller");
             });
 
         modelBuilder.Entity("InvoiceToolBackend.Entities.SellerItem", b =>
@@ -1600,6 +1600,11 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("InvoiceToolBackend.Entities.Invoice", b =>
+            {
+                b.Navigation("InvoiceItems");
             });
 #pragma warning restore 612, 618
     }

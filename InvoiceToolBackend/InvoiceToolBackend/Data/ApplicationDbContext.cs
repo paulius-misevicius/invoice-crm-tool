@@ -8,7 +8,7 @@ namespace InvoiceToolBackend.Data
     {
         public DbSet<Seller> Sellers { get; set; }
         public DbSet<SellerItem> SellerItems { get; set; }
-        public DbSet<SellerInvoiceSeries> SellerInvoiceSeries { get; set; }
+        public DbSet<InvoiceSeries> InvoiceSeries { get; set; }
         public DbSet<Customer> Customers { get; set; }
         public DbSet<CustomerEvent> CustomerEvents { get; set; }
         public DbSet<Invoice> Invoices { get; set; }

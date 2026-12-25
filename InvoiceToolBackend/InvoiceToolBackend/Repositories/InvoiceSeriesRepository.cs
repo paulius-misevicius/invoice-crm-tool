@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Repositories
 {
-    public class SellerInvoiceSeriesRepository(ApplicationDbContext db) : ISellerInvoiceSeriesRepository
+    public class InvoiceSeriesRepository(ApplicationDbContext db) : IInvoiceSeriesRepository
     {
-        public async Task<List<SellerInvoiceSeries>> GetAllForSellerAsync(int sellerId)
+        public async Task<List<InvoiceSeries>> GetAllForSellerAsync(int sellerId)
         {
-            return await db.SellerInvoiceSeries
+            return await db.InvoiceSeries
                 .Where(s => s.SellerId == sellerId)
                 .ToListAsync();
         }

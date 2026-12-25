@@ -3,14 +3,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Entities
 {
-    [Index(nameof(SellerId), nameof(InvoiceSeries), nameof(InvoiceNumber), IsUnique = true)]
+    [Index(nameof(SellerId), nameof(SeriesName), nameof(InvoiceNumber), IsUnique = true)]
     public class Invoice
     {
         public int Id { get; set; }
         public int SellerId { get; set; }
         public int CustomerId { get; set; }
         [MaxLength(50)]
-        public required string InvoiceSeries { get; set; }
+        public required string SeriesName { get; set; }
         [Range(1, int.MaxValue)]
         public int InvoiceNumber { get; set; }
         public DateTimeOffset IssuedOn { get; set; }

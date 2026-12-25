@@ -2,13 +2,13 @@
 
 namespace InvoiceToolBackend.Data.SeedData
 {
-    public static class SellerInvoiceSeriesSeedData
+    public static class InvoiceSeriesSeedData
     {
-        public static SellerInvoiceSeries[] SellerInvoiceSeries => [
-            new SellerInvoiceSeries {
+        public static InvoiceSeries[] InvoiceSeries => [
+            new InvoiceSeries {
                 Id = 1,
                 SellerId = 1,
-                InvoiceSeries = "LT",
+                Name = "LT",
                 IsDefault = true
             }
             ];
