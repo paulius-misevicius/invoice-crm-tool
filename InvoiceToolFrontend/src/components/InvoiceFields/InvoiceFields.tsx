@@ -8,6 +8,8 @@ import {
   useGetSellerInvoiceSeries,
 } from "../../hooks";
 import { SellerInfoContext } from "../../shells";
+import { DateInput } from "../DateInput";
+import { formatDate } from "../../utils";
 
 export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
@@ -36,13 +38,9 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
     id: values.seriesName,
     name: values.seriesName,
   };
-
+  console.log(values);
   return (
     <section className={styles.invoiceFields}>
-      <div className={styles.manualInput}>
-        <label htmlFor="seller">Seller:</label>
-        <input id="seller" value={values.sellerName} disabled />
-      </div>
       <ComboBoxAsync
         value={customerDisplay}
         onChange={(_, newValue) => {
@@ -55,7 +53,7 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
             customerVATNumber: newValue.vatNumber,
           }));
         }}
-        label="Customers"
+        label="Customer"
         isOpen={isCustomerBoxOpen}
         onOpen={() => setIsCustomerBoxOpen(true)}
         onClose={() => setIsCustomerBoxOpen(false)}
@@ -82,6 +80,34 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
       <div className={styles.manualInput}>
         <label htmlFor="invoice-number">Invoice number:</label>
         <input id="invoice-number" value={values.invoiceNumber} disabled />
+      </div>
+      <div className={styles.manualInput}>
+        <DateInput
+          id="invoice-date"
+          label="Issued on:"
+          value={formatDate(values.issuedOn)}
+          onChange={(e) =>
+            setValues((prev) => ({ ...prev, issuedOn: e.target.value }))
+          }
+        />
+      </div>
+      <div className={styles.invoiceItems}>
+        {[
+          ...values.invoiceItems.sort((a, b) => a.lineNumber - b.lineNumber),
+        ].map((item) => (
+          <div className={styles.item} key={item.id}>
+            <span>{`${item.lineNumber}.`}</span>
+            <p>{item.name}</p>
+            <div>
+              <label htmlFor="item-quantity">Qty.:</label>
+              <input
+                id="item-quantity"
+                className={styles.qtyInput}
+                type="number"
+              />
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

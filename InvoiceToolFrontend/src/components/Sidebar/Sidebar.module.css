@@ -1,22 +1,29 @@
 .sidebar {
   position: fixed;
+  display: flex;
+  flex-direction: column;
   border-right: 1px solid black;
   padding: 20px 28px;
   width: var(--sidebar-width);
-  height: 100%;
+  height: calc(100% - var(--header-height));
   nav {
     display: flex;
     flex-direction: column;
     gap: 12px;
     margin-top: 20px;
-    a {
-      border: 1px solid grey;
-      padding: 4px 12px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
     .active {
       color: blue;
     }
+  }
+  a,
+  .accountButton {
+    border: 1px solid grey;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .accountButton {
+    margin-top: auto;
+    text-align: left;
   }
 }

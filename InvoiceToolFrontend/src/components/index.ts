@@ -14,3 +14,4 @@ export * from "./CurrencyInput";
 export * from "./Sidebar";
 export * from "./ComboBoxAsync";
 export * from "./InvoiceFields";
+export * from "./Header";

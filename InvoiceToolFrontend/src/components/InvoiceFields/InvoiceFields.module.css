@@ -14,3 +14,17 @@
     flex: 1;
   }
 }
+
+.invoiceItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  .item {
+    display: flex;
+    gap: 12px;
+  }
+  .qtyInput {
+    text-align: center;
+    width: 40px;
+  }
+}
