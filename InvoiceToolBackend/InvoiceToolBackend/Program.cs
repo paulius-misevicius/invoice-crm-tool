@@ -31,12 +31,14 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAccountsService, AccountsService>();
 builder.Services.AddScoped<IInvoicesService, InvoicesService>();
 builder.Services.AddScoped<ICustomersService, CustomersService>();
+builder.Services.AddScoped<ISellerItemsService, SellerItemsService>();
 builder.Services.AddScoped<ISellersService, SellersService>();
 builder.Services.AddScoped<IInvoiceSeriesService, InvoiceSeriesService>();
 builder.Services.AddScoped<ITimeZoneService, TimeZoneService>();
 builder.Services.AddScoped<IInvoicesRepository, InvoicesRepository>();
 builder.Services.AddScoped<ICustomersRepository, CustomersRepository>();
 builder.Services.AddScoped<ISellersRepository, SellersRepository>();
+builder.Services.AddScoped<ISellerItemsRepository, SellerItemsRepository>();
 builder.Services.AddScoped<IInvoiceSeriesRepository, InvoiceSeriesRepository>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(

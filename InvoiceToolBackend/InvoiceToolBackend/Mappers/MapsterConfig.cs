@@ -9,6 +9,7 @@ namespace InvoiceToolBackend.Mappers
         public static void Register(TypeAdapterConfig config)
         {
             config.NewConfig<InvoiceSeries, InvoiceSeriesResponse>();
+            config.NewConfig<SellerItem, SellerItemResponse>();
             config.NewConfig<Customer, CustomerResponse>();
             config.NewConfig<Seller, SellerResponse>();
             config.NewConfig<Invoice, InvoiceResponse>()

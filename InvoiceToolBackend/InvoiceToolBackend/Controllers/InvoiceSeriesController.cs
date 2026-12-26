@@ -13,6 +13,7 @@ namespace InvoiceToolBackend.Controllers
     public class InvoiceSeriesController(IInvoiceSeriesService invoiceSeriesService) : ControllerBase
     {
         [HttpGet("seller/{sellerId:int}")]
+        [ProducesResponseType(typeof(List<InvoiceSeriesResponse>), StatusCodes.Status200OK)]
         public async Task<ActionResult<List<InvoiceSeriesResponse>>> GetAllForSellerAsync([Range(1, int.MaxValue)] int sellerId)
         {
             var result = await invoiceSeriesService.GetAllForSellerAsync(sellerId);
