@@ -1,0 +1,14 @@
+import type {
+  DateValidationError,
+  PickerChangeHandlerContext,
+} from "@mui/x-date-pickers";
+import type { PickerValue } from "@mui/x-date-pickers/internals";
+
+export interface DateInputProps {
+  label: string;
+  value: string;
+  onChange: (
+    value: PickerValue,
+    context: PickerChangeHandlerContext<DateValidationError>,
+  ) => void;
+}

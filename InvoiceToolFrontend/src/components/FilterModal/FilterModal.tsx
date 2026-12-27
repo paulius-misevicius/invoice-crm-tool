@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Modal } from "../Modal";
 import type { FilterModalProps } from "./FilterModal.types";
 import { useCustomContext } from "../../hooks";
-import { CheckboxSelect } from "../CheckboxSelect";
+import { CheckboxSelect } from "../Inputs/CheckboxSelect";
 import styles from "./FilterModal.module.css";
 import { PARAM_RULES } from "../../constants";
-import { DateInput } from "../DateInput";
 import { CurrencyInput } from "../CurrencyInput";
 import { QueryParamsContext } from "../../shells";
+import { DateInput } from "../Inputs";
 
 export const FilterModal = ({
   isModalOpen,
@@ -44,7 +44,7 @@ export const FilterModal = ({
           label="Series"
         />
         <div className={styles.rangeInputGroup}>
-          <DateInput
+          {/* <DateInput
             id="date-from"
             label="Date from:"
             value={filters[DATE_FROM.NAME]}
@@ -54,9 +54,9 @@ export const FilterModal = ({
                 [DATE_FROM.NAME]: e.target.value,
               }))
             }
-          />
+          /> */}
           <span>–</span>
-          <DateInput
+          {/* <DateInput
             id="date-to"
             label="Date to:"
             value={filters[DATE_TO.NAME]}
@@ -66,7 +66,7 @@ export const FilterModal = ({
                 [DATE_TO.NAME]: e.target.value,
               }))
             }
-          />
+          /> */}
         </div>
         <div className={styles.rangeInputGroup}>
           <CurrencyInput

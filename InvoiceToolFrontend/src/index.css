@@ -39,10 +39,6 @@ h2 {
   font-weight: 600;
 }
 
-.MuiInputBase-root {
-  padding: 8px 40px 8px 12px !important;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
