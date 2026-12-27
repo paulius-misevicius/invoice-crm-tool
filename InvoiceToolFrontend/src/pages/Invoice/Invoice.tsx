@@ -29,7 +29,7 @@ export const Invoice = () => {
       >
         <ChevronLeftIcon /> Back to list
       </Link>
-      <h1>My invoice</h1>
+      <h1 className={styles.heading}>My invoice</h1>
       <InvoiceFields invoice={data} />
     </>
   );

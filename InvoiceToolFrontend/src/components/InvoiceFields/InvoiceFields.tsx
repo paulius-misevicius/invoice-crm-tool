@@ -9,7 +9,7 @@ import {
 } from "../../hooks";
 import { SellerInfoContext } from "../../shells";
 import { DateInput } from "../DateInput";
-import { formatDate } from "../../utils";
+import { formatAmount, formatDate } from "../../utils";
 
 export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
@@ -38,10 +38,43 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
     id: values.seriesName,
     name: values.seriesName,
   };
-  console.log(values);
+
   return (
     <section className={styles.invoiceFields}>
+      <div className={styles.generalFields}>
+        <ComboBoxAsync
+          label="Series"
+          value={invoiceSeriesDisplay}
+          onChange={(_, newValue) => {
+            setValues((prev) => ({
+              ...prev,
+              seriesName: newValue.name,
+            }));
+          }}
+          isOpen={isInvoiceSeriesBoxOpen}
+          onOpen={() => setIsInvoiceSeriesBoxOpen(true)}
+          onClose={() => setIsInvoiceSeriesBoxOpen(false)}
+          isLoading={areInvoiceSeriesPending}
+          options={invoiceSeries}
+          displayProp="name"
+        />
+        <div className={styles.stack}>
+          <label>Nr.</label>
+          <input id="invoice-number" value={values.invoiceNumber} />
+        </div>
+        <div className={styles.stack}>
+          <DateInput
+            id="invoice-date"
+            label="Date"
+            value={formatDate(values.issuedOn)}
+            onChange={(e) =>
+              setValues((prev) => ({ ...prev, issuedOn: e.target.value }))
+            }
+          />
+        </div>
+      </div>
       <ComboBoxAsync
+        label="Customer"
         value={customerDisplay}
         onChange={(_, newValue) => {
           setValues((prev) => ({
@@ -53,7 +86,6 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
             customerVATNumber: newValue.vatNumber,
           }));
         }}
-        label="Customer"
         isOpen={isCustomerBoxOpen}
         onOpen={() => setIsCustomerBoxOpen(true)}
         onClose={() => setIsCustomerBoxOpen(false)}
@@ -61,49 +93,31 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
         options={customers}
         displayProp="name"
       />
-      <ComboBoxAsync
-        value={invoiceSeriesDisplay}
-        onChange={(_, newValue) => {
-          setValues((prev) => ({
-            ...prev,
-            seriesName: newValue.name,
-          }));
-        }}
-        label="Invoice series"
-        isOpen={isInvoiceSeriesBoxOpen}
-        onOpen={() => setIsInvoiceSeriesBoxOpen(true)}
-        onClose={() => setIsInvoiceSeriesBoxOpen(false)}
-        isLoading={areInvoiceSeriesPending}
-        options={invoiceSeries}
-        displayProp="name"
-      />
-      <div className={styles.manualInput}>
-        <label htmlFor="invoice-number">Invoice number:</label>
-        <input id="invoice-number" value={values.invoiceNumber} disabled />
-      </div>
-      <div className={styles.manualInput}>
-        <DateInput
-          id="invoice-date"
-          label="Issued on:"
-          value={formatDate(values.issuedOn)}
-          onChange={(e) =>
-            setValues((prev) => ({ ...prev, issuedOn: e.target.value }))
-          }
-        />
-      </div>
-      <div className={styles.invoiceItems}>
+      <div className={styles.itemFields}>
         {[
           ...values.invoiceItems.sort((a, b) => a.lineNumber - b.lineNumber),
-        ].map((item) => (
-          <div className={styles.item} key={item.id}>
-            <span>{`${item.lineNumber}.`}</span>
-            <p>{item.name}</p>
-            <div>
-              <label htmlFor="item-quantity">Qty.:</label>
+        ].map(({ id, name, quantity, price }) => (
+          <div className={styles.invoiceItem} key={id}>
+            <div className={styles.stack}>
+              <label htmlFor={`item-${id}-quantity`}>Qty.</label>
               <input
-                id="item-quantity"
-                className={styles.qtyInput}
+                id={`item-${id}-quantity`}
+                defaultValue={quantity}
                 type="number"
+              />
+            </div>
+            <div className={styles.stack}>
+              <label htmlFor={`item-${id}-name`}>Name</label>
+              <input id={`item-${id}-name`} defaultValue={name} />
+            </div>
+            <div className={styles.stack}>
+              <label htmlFor={`item-${id}-price`}>Price</label>
+              <input
+                id={`item-${id}-price`}
+                defaultValue={formatAmount({
+                  amount: price,
+                  includeDecimals: true,
+                })}
               />
             </div>
           </div>

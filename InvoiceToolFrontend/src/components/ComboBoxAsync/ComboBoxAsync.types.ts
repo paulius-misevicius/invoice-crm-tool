@@ -6,6 +6,7 @@ import type {
 import type { SyntheticEvent } from "react";
 
 export interface ComboBoxAsyncProps {
+  label: string;
   value: Record<string, string | number>;
   onChange:
     | ((
@@ -22,7 +23,7 @@ export interface ComboBoxAsyncProps {
     event: SyntheticEvent<Element, Event>,
     reason: AutocompleteCloseReason,
   ) => void;
-  label: string;
   isLoading: boolean;
   displayProp: string;
+  className?: string;
 }

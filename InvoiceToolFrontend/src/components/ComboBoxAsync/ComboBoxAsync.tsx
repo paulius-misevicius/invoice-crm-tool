@@ -2,6 +2,7 @@ import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
 import type { ComboBoxAsyncProps } from "./ComboBoxAsync.types";
+import styles from "./ComboBoxAsync.module.css";
 
 export const ComboBoxAsync = ({
   label,
@@ -13,9 +14,11 @@ export const ComboBoxAsync = ({
   options,
   isLoading,
   displayProp,
+  className,
 }: ComboBoxAsyncProps) => {
   return (
     <Autocomplete
+      className={`${styles.comboBox} ${className ?? ""}`}
       value={value}
       onChange={onChange}
       open={isOpen}
@@ -28,24 +31,26 @@ export const ComboBoxAsync = ({
       options={options ?? []}
       loading={isLoading}
       renderInput={(params) => (
-        <TextField
-          {...params}
-          label={label}
-          slotProps={{
-            ...params.slotProps,
-            input: {
-              ...params.slotProps.input,
-              endAdornment: (
-                <>
-                  {isOpen && isLoading ? (
-                    <CircularProgress color="inherit" size={20} />
-                  ) : null}
-                  {params.slotProps.input.endAdornment}
-                </>
-              ),
-            },
-          }}
-        />
+        <label>
+          {label}
+          <TextField
+            {...params}
+            slotProps={{
+              ...params.slotProps,
+              input: {
+                ...params.slotProps.input,
+                endAdornment: (
+                  <>
+                    {isOpen && isLoading ? (
+                      <CircularProgress color="inherit" size={20} />
+                    ) : null}
+                    {params.slotProps.input.endAdornment}
+                  </>
+                ),
+              },
+            }}
+          />
+        </label>
       )}
     />
   );

@@ -1,7 +1,7 @@
 @import "./reset.css";
 
 :root {
-  --sidebar-width: 260px;
+  --sidebar-width: 200px;
   --header-height: 64px;
 }
 
@@ -37,6 +37,10 @@ h1 {
 h2 {
   font-size: 36px;
   font-weight: 600;
+}
+
+.MuiInputBase-root {
+  padding: 8px 40px 8px 12px !important;
 }
 
 .sr-only {

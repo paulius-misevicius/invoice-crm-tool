@@ -3,4 +3,8 @@
   align-items: center;
   gap: 4px;
   margin-bottom: 20px;
+  width: fit-content;
+}
+.heading {
+  font-size: 32px;
 }

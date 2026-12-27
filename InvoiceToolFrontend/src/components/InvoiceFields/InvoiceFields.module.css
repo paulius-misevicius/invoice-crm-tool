@@ -3,28 +3,28 @@
   flex-direction: column;
   gap: 20px;
   margin-top: 20px;
-  max-width: 500px;
-}
-
-.manualInput {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  label {
+    font-size: 14px;
+  }
   input {
-    flex: 1;
+    padding: 8px 12px;
   }
 }
-
-.invoiceItems {
+.generalFields {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.stack {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  .item {
-    display: flex;
-    gap: 12px;
-  }
-  .qtyInput {
-    text-align: center;
-    width: 40px;
-  }
+}
+.itemFields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.invoiceItem {
+  display: flex;
+  gap: 12px;
 }
