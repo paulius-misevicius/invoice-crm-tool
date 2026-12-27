@@ -13,5 +13,9 @@ namespace InvoiceToolBackend.Repositories
                 .Where(si => si.SellerId == sellerId)
                 .ToListAsync();
         }
+        public async Task<SellerItem?> GetSellerDefaultAsync(int sellerId)
+        {
+            return await db.SellerItems.FirstOrDefaultAsync(si => si.SellerId == sellerId && si.IsDefault);
+        }
     }
 }

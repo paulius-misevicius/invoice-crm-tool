@@ -20,5 +20,17 @@ namespace InvoiceToolBackend.Services
 
             return sellerItems.Adapt<List<SellerItemResponse>>();
         }
+        public async Task<SellerItemResponse> GetSellerDefaultAsync(int sellerId)
+        {
+            if (await sellersRepository.FindSellerAsync(sellerId) is null)
+            {
+                throw new NotFoundException($"Seller with ID {sellerId} was not found.");
+            }
+
+            var defaultItem = await sellerItemsRepository.GetSellerDefaultAsync(sellerId) 
+                ?? throw new NotFoundException($"Seller's default item was not found.");
+
+            return defaultItem.Adapt<SellerItemResponse>();
+        }
     }
 }

@@ -21,5 +21,14 @@ namespace InvoiceToolBackend.Controllers
 
             return Ok(result);
         }
+        [HttpGet("seller/{sellerId:int}/default")]
+        [ProducesResponseType(typeof(SellerItemResponse), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<SellerItemResponse>>> GetSellerDefaultAsync(
+            [Range(1, int.MaxValue)] int sellerId)
+        {
+            var result = await sellerItemsService.GetSellerDefaultAsync(sellerId);
+
+            return Ok(result);
+        }
     }
 }
