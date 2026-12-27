@@ -19,6 +19,7 @@ export const CurrencyInput = ({
   label,
   error,
   size = "medium",
+  min,
   ...other
 }: BaseNumberField.Root.Props & {
   width?: number;
@@ -33,7 +34,7 @@ export const CurrencyInput = ({
   return (
     <BaseNumberField.Root
       {...other}
-      min={0.01}
+      min={min ?? 0.01}
       format={{
         style: "decimal",
         minimumFractionDigits: 2,

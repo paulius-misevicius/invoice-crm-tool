@@ -11,4 +11,6 @@ export interface DateInputProps {
     value: PickerValue,
     context: PickerChangeHandlerContext<DateValidationError>,
   ) => void;
+  min?: string;
+  max?: string;
 }
