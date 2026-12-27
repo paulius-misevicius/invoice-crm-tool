@@ -5,9 +5,10 @@ import { useCustomContext } from "../../hooks";
 import { CheckboxSelect } from "../Inputs/CheckboxSelect";
 import styles from "./FilterModal.module.css";
 import { PARAM_RULES } from "../../constants";
-import { CurrencyInput } from "../CurrencyInput";
 import { QueryParamsContext } from "../../shells";
-import { DateInput } from "../Inputs";
+import { CurrencyInput, DateInput } from "../Inputs";
+import { format } from "date-fns";
+import { lt } from "date-fns/locale";
 
 export const FilterModal = ({
   isModalOpen,
@@ -44,53 +45,57 @@ export const FilterModal = ({
           label="Series"
         />
         <div className={styles.rangeInputGroup}>
-          {/* <DateInput
-            id="date-from"
-            label="Date from:"
+          <DateInput
+            label="Date from"
+            onChange={(v, context) => {
+              if (!v || context.validationError) return;
+
+              setFilters((prev) => ({
+                ...prev,
+                [DATE_FROM.NAME]: format(v, "P", { locale: lt }),
+              }));
+            }}
             value={filters[DATE_FROM.NAME]}
-            onChange={(e) =>
-              setFilters((prev) => ({
-                ...prev,
-                [DATE_FROM.NAME]: e.target.value,
-              }))
-            }
-          /> */}
+          />
           <span>–</span>
-          {/* <DateInput
-            id="date-to"
-            label="Date to:"
-            value={filters[DATE_TO.NAME]}
-            onChange={(e) =>
+          <DateInput
+            label="Date to"
+            onChange={(v, context) => {
+              if (!v || context.validationError) return;
+
               setFilters((prev) => ({
                 ...prev,
-                [DATE_TO.NAME]: e.target.value,
-              }))
-            }
-          /> */}
+                [DATE_TO.NAME]: format(v, "P", { locale: lt }),
+              }));
+            }}
+            value={filters[DATE_TO.NAME]}
+          />
         </div>
         <div className={styles.rangeInputGroup}>
           <CurrencyInput
-            id="min-amount"
-            label="Min amount:"
-            value={filters[MIN_AMOUNT.NAME]}
-            onChange={(e) =>
-              setFilters((prev) => ({
-                ...prev,
-                [MIN_AMOUNT.NAME]: e.target.value,
-              }))
+            label="Min amount"
+            value={
+              Number.isInteger(Number(filters[MIN_AMOUNT.NAME]))
+                ? Number(filters[MIN_AMOUNT.NAME])
+                : null
             }
+            onValueChange={(v) => {
+              if (!v) return;
+              setFilters((prev) => ({ ...prev, [MIN_AMOUNT.NAME]: String(v) }));
+            }}
           />
           <span>–</span>
           <CurrencyInput
-            id="max-amount"
-            label="Max amount:"
-            value={filters[MAX_AMOUNT.NAME]}
-            onChange={(e) =>
-              setFilters((prev) => ({
-                ...prev,
-                [MAX_AMOUNT.NAME]: e.target.value,
-              }))
+            label="Max amount"
+            value={
+              Number.isInteger(Number(filters[MAX_AMOUNT.NAME]))
+                ? Number(filters[MAX_AMOUNT.NAME])
+                : null
             }
+            onValueChange={(v) => {
+              if (!v) return;
+              setFilters((prev) => ({ ...prev, [MAX_AMOUNT.NAME]: String(v) }));
+            }}
           />
         </div>
       </div>

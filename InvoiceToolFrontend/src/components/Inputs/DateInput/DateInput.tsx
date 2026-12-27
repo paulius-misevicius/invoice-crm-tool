@@ -7,7 +7,14 @@ import type { DateInputProps } from "./DateInput.types";
 export const DateInput = ({ label, value, onChange }: DateInputProps) => {
   return (
     <LocalizationProvider adapterLocale={lt} dateAdapter={AdapterDateFns}>
-      <DatePicker onChange={onChange} value={new Date(value)} label={label} />
+      <DatePicker
+        onChange={onChange}
+        value={value ? new Date(value) : null}
+        label={label}
+        sx={{
+          width: "100%",
+        }}
+      />
     </LocalizationProvider>
   );
 };

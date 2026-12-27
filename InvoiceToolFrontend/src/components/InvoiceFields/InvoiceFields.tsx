@@ -212,6 +212,7 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
               displayProp="name"
             />
             <CurrencyInput
+              width={140}
               label="Price"
               value={price}
               onValueChange={(v) => handleItemNumberChange(v, id, "price")}

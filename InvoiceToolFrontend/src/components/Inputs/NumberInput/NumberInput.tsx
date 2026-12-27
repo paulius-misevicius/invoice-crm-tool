@@ -3,7 +3,6 @@ import FormControl from "@mui/material/FormControl";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputLabel from "@mui/material/InputLabel";
 import { useId } from "react";
-import styles from "./NumberInput.module.css";
 
 /**
  * This component is a placeholder for FormControl to correctly set the shrink label state on SSR.

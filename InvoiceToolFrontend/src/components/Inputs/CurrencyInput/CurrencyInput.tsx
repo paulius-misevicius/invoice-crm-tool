@@ -15,11 +15,13 @@ SSRInitialFilled.muiName = "Input";
 
 export const CurrencyInput = ({
   id: idProp,
+  width,
   label,
   error,
   size = "medium",
   ...other
 }: BaseNumberField.Root.Props & {
+  width?: number;
   label?: React.ReactNode;
   size?: "small" | "medium";
   error?: boolean;
@@ -47,7 +49,7 @@ export const CurrencyInput = ({
           error={error}
           variant="outlined"
           sx={{
-            width: 140,
+            width: width ?? "100%",
           }}
         >
           {props.children}

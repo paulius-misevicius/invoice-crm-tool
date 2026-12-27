@@ -45,7 +45,7 @@ export const PARAM_RULES = {
     VALIDATE: function (value: string) {
       const isValid =
         isValidNumber(value, this.VALUES.MIN(), this.VALUES.MAX()) &&
-        Object.values(this.VALUES).includes(value);
+        (Object.values(this.VALUES) as unknown[]).includes(value);
       return isValid ? value : this.VALUES.DEFAULT();
     },
     ALLOW_MULTIPLE: false,
@@ -64,7 +64,7 @@ export const PARAM_RULES = {
       DATE: "date",
     },
     VALIDATE: function (value: string) {
-      const isValid = Object.values(this.VALUES).includes(value);
+      const isValid = (Object.values(this.VALUES) as unknown[]).includes(value);
       return isValid ? value : this.VALUES.DEFAULT();
     },
     ALLOW_MULTIPLE: false,
@@ -80,7 +80,7 @@ export const PARAM_RULES = {
       ASCENDING: "asc",
     },
     VALIDATE: function (value: string) {
-      const isValid = Object.values(this.VALUES).includes(value);
+      const isValid = (Object.values(this.VALUES) as unknown[]).includes(value);
       return isValid ? value : this.VALUES.DEFAULT();
     },
     ALLOW_MULTIPLE: false,
@@ -147,7 +147,7 @@ export const PARAM_RULES = {
     },
     ALLOW_MULTIPLE: false,
   },
-};
+} as const;
 
 export const POSSIBLE_FILTERS = Object.values(PARAM_RULES)
   .map((p) => {

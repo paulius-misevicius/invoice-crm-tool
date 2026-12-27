@@ -6,7 +6,7 @@ import type { PickerValue } from "@mui/x-date-pickers/internals";
 
 export interface DateInputProps {
   label: string;
-  value: string;
+  value: string | undefined;
   onChange: (
     value: PickerValue,
     context: PickerChangeHandlerContext<DateValidationError>,
