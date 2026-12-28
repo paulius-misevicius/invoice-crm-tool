@@ -5,6 +5,7 @@ import { lt } from "date-fns/locale";
 import type { DateInputProps } from "./DateInput.types";
 
 export const DateInput = ({
+  disabled,
   label,
   value,
   onChange,
@@ -14,6 +15,7 @@ export const DateInput = ({
   return (
     <LocalizationProvider adapterLocale={lt} dateAdapter={AdapterDateFns}>
       <DatePicker
+        disabled={disabled}
         minDate={min ? new Date(min) : undefined}
         maxDate={max ? new Date(max) : undefined}
         onChange={onChange}

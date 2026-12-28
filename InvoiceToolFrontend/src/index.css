@@ -12,7 +12,10 @@
     color 0.15s ease-in-out,
     opacity 0.15s ease-in-out;
 }
-
+#root {
+  display: flex;
+  min-height: 100dvh;
+}
 body {
   font-family: "Space Mono", serif;
   font-weight: 500;

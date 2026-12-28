@@ -6,6 +6,7 @@
   padding: 24px 20px;
   width: var(--sidebar-width);
   height: calc(100% - var(--header-height));
+  margin-top: var(--header-height);
   nav {
     display: flex;
     flex-direction: column;

@@ -5,6 +5,7 @@ import type {
 import type { PickerValue } from "@mui/x-date-pickers/internals";
 
 export interface DateInputProps {
+  disabled?: boolean;
   label: string;
   value: string | undefined;
   onChange: (

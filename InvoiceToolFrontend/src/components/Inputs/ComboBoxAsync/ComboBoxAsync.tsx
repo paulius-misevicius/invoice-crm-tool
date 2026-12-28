@@ -4,6 +4,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import type { ComboBoxAsyncProps } from "./ComboBoxAsync.types";
 
 export const ComboBoxAsync = ({
+  disabled,
   label,
   value,
   onChange,
@@ -17,6 +18,7 @@ export const ComboBoxAsync = ({
 }: ComboBoxAsyncProps) => {
   return (
     <Autocomplete
+      disabled={disabled}
       className={className ?? ""}
       value={value}
       onChange={onChange}

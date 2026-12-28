@@ -17,8 +17,9 @@ import type {
   DateValidationError,
   PickerChangeHandlerContext,
 } from "@mui/x-date-pickers";
+import AddIcon from "@mui/icons-material/Add";
 
-export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
+export const InvoiceFields = ({ isEditing, invoice }: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
   const [values, setValues] = useState(invoice);
   const sortedInvoiceItems = [
@@ -144,6 +145,7 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
     <section className={styles.invoiceFields}>
       <div className={styles.generalFields}>
         <ComboBoxAsync
+          disabled={!isEditing}
           label="Series"
           value={invoiceSeriesDisplay}
           onChange={(_, newValue) => handleSeriesChange(newValue)}
@@ -161,12 +163,14 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
           disabled
         />
         <DateInput
+          disabled={!isEditing}
           label="Date"
           value={values.issuedOn}
           onChange={(v, context) => handleDateChange(v, context)}
         />
       </div>
       <ComboBoxAsync
+        disabled={!isEditing}
         label="Customer"
         value={customerDisplay}
         onChange={(_, newValue) => handleCustomerChange(newValue)}
@@ -182,12 +186,14 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
           <div className={styles.invoiceItem} key={lineNumber}>
             <span>{lineNumber}.</span>
             <NumberInput
+              disabled={!isEditing}
               label="Quantity"
               value={quantity}
               min={1}
               onValueChange={(v) => handleItemNumberChange(v, id, "quantity")}
             />
             <ComboBoxAsync
+              disabled={!isEditing}
               className={styles.comboBox}
               label="Item"
               value={{ id, name }}
@@ -212,25 +218,34 @@ export const InvoiceFields = ({ invoice }: InvoiceFieldsProps) => {
               displayProp="name"
             />
             <CurrencyInput
+              disabled={!isEditing}
               width={140}
               label="Price"
               value={price}
               onValueChange={(v) => handleItemNumberChange(v, id, "price")}
             />
-            {lineNumber === values.invoiceItems.length && lineNumber > 1 && (
-              <button
-                aria-label={`Remove item ${lineNumber}`}
-                className={styles.removeItemButton}
-                onClick={() => removeInvoiceItem(id)}
-              >
-                <ClearIcon />
-              </button>
-            )}
+            {isEditing &&
+              lineNumber === values.invoiceItems.length &&
+              lineNumber > 1 && (
+                <button
+                  aria-label={`Remove item ${lineNumber}`}
+                  className={styles.removeItemButton}
+                  onClick={() => removeInvoiceItem(id)}
+                >
+                  <ClearIcon />
+                </button>
+              )}
           </div>
         ))}
-        <button onClick={addInvoiceItem} className={styles.addItemButton}>
-          Add item
-        </button>
+        {isEditing && (
+          <button
+            aria-label="Add invoice item"
+            onClick={addInvoiceItem}
+            className={styles.addItemButton}
+          >
+            <AddIcon />
+          </button>
+        )}
       </div>
     </section>
   );

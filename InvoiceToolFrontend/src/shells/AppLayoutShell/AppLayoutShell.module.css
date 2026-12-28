@@ -1,8 +1,11 @@
 .layout {
   position: relative;
   display: flex;
-  min-height: 100vh;
+  flex: 1;
   .content {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--header-height);
     flex: 1;
     margin-left: var(--sidebar-width);
     padding: 20px 40px;
