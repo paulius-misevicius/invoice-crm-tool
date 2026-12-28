@@ -7,6 +7,7 @@ export const apiFetch = async <T>(
   endpoint: string,
   params?: QueryParams,
   options?: RequestInit,
+  responseType: "json" | "blob" = "json",
 ): Promise<T> => {
   let response: Response;
   try {
@@ -14,23 +15,25 @@ export const apiFetch = async <T>(
     const queryParams = new URLSearchParams(paramArray);
 
     response = await fetch(`${API_BASE_URL}${endpoint}?${queryParams}`, {
+      ...options,
       headers: {
+        ...options?.headers,
         "Time-Zone": getTimeZone(),
       },
-      ...options,
     });
   } catch {
-    throw new Error();
+    throw new Error("Network error");
   }
 
   if (!response.ok) {
-    throw new Error();
+    throw new Error("Request failed");
   }
 
   let body: T;
 
   try {
-    body = await response.json();
+    body =
+      responseType === "blob" ? await response.blob() : await response.json();
   } catch {
     throw new Error();
   }

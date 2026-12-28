@@ -5,7 +5,7 @@ import styles from "./Invoice.module.css";
 import { useCustomContext, useGetInvoice } from "../../hooks";
 import { SellerInfoContext } from "../../shells";
 import { isValidNumber } from "../../utils";
-import { InvoiceFields } from "../../components";
+import { InvoiceFields, InvoicePreview } from "../../components";
 import EditDocumentIcon from "@mui/icons-material/EditDocument";
 import { useState } from "react";
 
@@ -57,7 +57,9 @@ export const Invoice = () => {
           </div>
         )}
       </div>
-      <div className={styles.preview}></div>
+      <div className={styles.preview}>
+        <InvoicePreview />
+      </div>
     </div>
   );
 };

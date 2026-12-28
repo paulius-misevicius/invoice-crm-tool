@@ -1,5 +1,5 @@
 import type { QueryParams } from "../types";
-import type { SellerResponse } from "../types/dtos/SellerResponse.types";
+import type { SellerResponse } from "../types/dtos/responses/SellerResponse.types";
 import { apiFetch } from "./apiFetch";
 
 const ENDPOINT = "/sellers";

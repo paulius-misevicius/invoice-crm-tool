@@ -1,4 +1,4 @@
-import type { ContactPlatform } from "../../enums";
+import type { ContactPlatform } from "../../../enums";
 
 export interface CustomerResponse {
   id: number;
