@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using InvoiceToolBackend.Dtos.Queries;
+using InvoiceToolBackend.Dtos.Requests;
 using InvoiceToolBackend.Dtos.Responses;
 using InvoiceToolBackend.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -36,5 +37,14 @@ namespace InvoiceToolBackend.Controllers
 
             return Ok(result);
         }
+
+        [HttpPost("preview")]
+        [ProducesResponseType(typeof(byte[]), StatusCodes.Status200OK)]
+        public ActionResult<byte[]> GetInvoicePreview([FromBody] InvoicePreviewRequest request)
+        {
+            var result = invoicesService.GetInvoicePreview(request);
+
+            return File(result, "application/pdf");
+        } 
     }
 }

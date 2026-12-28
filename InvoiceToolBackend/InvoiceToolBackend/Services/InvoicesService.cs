@@ -1,10 +1,13 @@
-﻿using InvoiceToolBackend.Dtos.Queries;
+﻿using InvoiceToolBackend.Documents;
+using InvoiceToolBackend.Dtos.Queries;
+using InvoiceToolBackend.Dtos.Requests;
 using InvoiceToolBackend.Dtos.Responses;
 using InvoiceToolBackend.Entities;
 using InvoiceToolBackend.Exceptions;
 using InvoiceToolBackend.Repositories.Interfaces;
 using InvoiceToolBackend.Services.Interfaces;
 using Mapster;
+using QuestPDF.Fluent;
 
 namespace InvoiceToolBackend.Services
 {
@@ -31,6 +34,13 @@ namespace InvoiceToolBackend.Services
                 ?? throw new NotFoundException($"Invoice with ID {invoiceId} was not found.");
 
             return invoice.Adapt<InvoiceResponse>();
+        }
+
+        public byte[] GetInvoicePreview(InvoicePreviewRequest request)
+        {
+            var document = new InvoiceDocument(request);
+
+            return document.GeneratePdf();
         }
     }
 }

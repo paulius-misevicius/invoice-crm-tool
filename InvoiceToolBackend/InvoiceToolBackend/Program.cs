@@ -1,18 +1,23 @@
 using InvoiceToolBackend.Data;
 using InvoiceToolBackend.Entities;
-using InvoiceToolBackend.Middleware;
-using InvoiceToolBackend.Services;
 using InvoiceToolBackend.Extensions;
+using InvoiceToolBackend.Mappers;
+using InvoiceToolBackend.Middleware;
+using InvoiceToolBackend.Repositories;
+using InvoiceToolBackend.Repositories.Interfaces;
+using InvoiceToolBackend.Services;
+using InvoiceToolBackend.Services.Interfaces;
+using Mapster;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Drawing;
 using Scalar.AspNetCore;
-using InvoiceToolBackend.Services.Interfaces;
-using InvoiceToolBackend.Mappers;
-using Mapster;
-using InvoiceToolBackend.Repositories.Interfaces;
-using InvoiceToolBackend.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
+
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
+FontManager.RegisterFontFromFile("Fonts/times.ttf");
 
 builder.Services.AddControllers()
     .AddCustomValidation();
