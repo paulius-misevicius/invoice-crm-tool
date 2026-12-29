@@ -148,7 +148,7 @@ export const InvoiceFields = ({
     <section className={styles.invoiceFields}>
       <div className={styles.generalFields}>
         <ComboBoxAsync
-          disabled={!isEditing}
+          disabled
           label="Series"
           value={invoiceSeriesDisplay}
           onChange={(_, newValue) => handleSeriesChange(newValue)}

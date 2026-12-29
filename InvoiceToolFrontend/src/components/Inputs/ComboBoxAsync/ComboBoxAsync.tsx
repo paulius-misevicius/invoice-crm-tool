@@ -19,6 +19,7 @@ export const ComboBoxAsync = ({
   return (
     <Autocomplete
       disabled={disabled}
+      readOnly={disabled}
       className={className ?? ""}
       value={value}
       onChange={onChange}
@@ -44,7 +45,7 @@ export const ComboBoxAsync = ({
                   {isOpen && isLoading ? (
                     <CircularProgress color="inherit" size={20} />
                   ) : null}
-                  {params.slotProps.input.endAdornment}
+                  {!disabled && params.slotProps.input.endAdornment}
                 </>
               ),
             },

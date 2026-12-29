@@ -1,7 +1,6 @@
 export interface InvoiceUpdateRequest {
   sellerId: number;
   customerId: number;
-  seriesName: string;
   sellerName: string;
   sellerAddress: string;
   sellerVATNumber: string;
