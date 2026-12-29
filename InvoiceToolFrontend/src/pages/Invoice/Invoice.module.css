@@ -35,20 +35,30 @@
     }
   }
 }
-.actionButtons {
+.footer {
   display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  margin-top: auto;
-  button {
-    padding: 4px 20px;
-    border-radius: 4px;
-  }
-  .cancelButton {
-    background-color: transparent;
-  }
-  .saveButton {
-    color: white;
-    background-color: black;
+  align-items: center;
+  justify-content: space-between;
+  .actionButtons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    button {
+      padding: 4px 20px;
+      border-radius: 4px;
+    }
+    .cancelButton {
+      background-color: transparent;
+    }
+    .primaryButton {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      background-color: black;
+      svg {
+        width: 22px;
+      }
+    }
   }
 }

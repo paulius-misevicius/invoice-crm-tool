@@ -27,7 +27,7 @@ export const InvoicePreview = ({ values }: InvoicePreviewProps) => {
 
     const intervalId = setTimeout(() => {
       handlePreview(values);
-    }, 500);
+    }, 400);
 
     return () => clearTimeout(intervalId);
   }, [valuesKey]);

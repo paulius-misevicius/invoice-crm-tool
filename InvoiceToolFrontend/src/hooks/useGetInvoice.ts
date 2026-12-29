@@ -3,7 +3,7 @@ import { getInvoice } from "../api";
 
 export const useGetInvoice = (invoiceId: number | string) => {
   const query = useQuery({
-    queryKey: ["get-invoice", invoiceId],
+    queryKey: ["get-invoice", Number(invoiceId)],
     queryFn: () => getInvoice(invoiceId),
   });
 

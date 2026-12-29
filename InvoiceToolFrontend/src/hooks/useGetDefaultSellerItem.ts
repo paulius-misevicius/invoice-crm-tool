@@ -9,7 +9,7 @@ export const useGetDefaultSellerItem = (
   >,
 ) => {
   const query = useQuery({
-    queryKey: ["get-default-seller-item", sellerId],
+    queryKey: ["get-default-seller-item", Number(sellerId)],
     queryFn: () => getDefaultSellerItem(sellerId),
     ...options,
   });

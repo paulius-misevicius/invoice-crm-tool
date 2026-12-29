@@ -2,19 +2,53 @@ import { Link } from "react-router";
 import { ROUTES } from "../../constants";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
-import { useCustomContext } from "../../hooks";
+import { useCustomContext, useUpdateInvoice } from "../../hooks";
 import { InvoiceInfoContext, SellerInfoContext } from "../../shells";
 import { InvoiceFields, InvoicePreview } from "../../components";
 import EditDocumentIcon from "@mui/icons-material/EditDocument";
+import DownloadIcon from "@mui/icons-material/Download";
 import { useState } from "react";
+import { formatDate } from "date-fns";
+import { useQueryClient } from "@tanstack/react-query";
 
 export const Invoice = () => {
   const seller = useCustomContext(SellerInfoContext);
   const invoice = useCustomContext(InvoiceInfoContext);
+  const queryClient = useQueryClient();
+
+  const { mutate } = useUpdateInvoice();
 
   const [values, setValues] = useState(invoice);
   const [isEditing, setIsEditing] = useState(false);
 
+  const saveChanges = () => {
+    if (JSON.stringify(invoice) === JSON.stringify(values)) {
+      return;
+    }
+
+    mutate(
+      {
+        invoiceId: invoice.id,
+        request: values,
+      },
+      {
+        onSuccess: () => {
+          queryClient.invalidateQueries({
+            queryKey: ["get-invoice", invoice.id],
+          });
+          setIsEditing(false);
+        },
+      },
+    );
+  };
+
+  const cancelEditing = () => {
+    if (JSON.stringify(invoice) !== JSON.stringify(values)) {
+      setValues(invoice);
+    }
+    setIsEditing(false);
+  };
+  console.log(invoice);
   return (
     <div className={styles.page}>
       <div className={styles.content}>
@@ -25,7 +59,7 @@ export const Invoice = () => {
           <ChevronLeftIcon /> Back to list
         </Link>
         <div className={styles.header}>
-          <h1>My invoice</h1>
+          <h1>{`Invoice ${invoice.seriesName}-${invoice.invoiceNumber}`}</h1>
           {!isEditing && (
             <button
               onClick={() => setIsEditing(true)}
@@ -40,17 +74,27 @@ export const Invoice = () => {
           values={values}
           setValues={setValues}
         />
-        {isEditing && (
+        <div className={styles.footer}>
+          {invoice.updatedOn && (
+            <p>Last updated: {formatDate(invoice.updatedOn, "yyyy-MM-dd")}</p>
+          )}
           <div className={styles.actionButtons}>
-            <button
-              onClick={() => setIsEditing(false)}
-              className={styles.cancelButton}
-            >
-              Cancel
-            </button>
-            <button className={styles.saveButton}>Save</button>
+            {isEditing ? (
+              <>
+                <button onClick={cancelEditing} className={styles.cancelButton}>
+                  Cancel
+                </button>
+                <button onClick={saveChanges} className={styles.primaryButton}>
+                  Save
+                </button>
+              </>
+            ) : (
+              <button className={styles.primaryButton}>
+                <DownloadIcon /> Download
+              </button>
+            )}
           </div>
-        )}
+        </div>
       </div>
       <InvoicePreview values={values} />
     </div>

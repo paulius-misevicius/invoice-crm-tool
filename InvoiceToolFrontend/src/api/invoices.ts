@@ -1,5 +1,9 @@
 import type { PaginatedResponse, QueryParams } from "../types";
-import type { InvoicePreviewRequest, InvoiceResponse } from "../types/dtos";
+import type {
+  InvoicePreviewRequest,
+  InvoiceResponse,
+  InvoiceUpdateRequest,
+} from "../types/dtos";
 import { apiFetch } from "./apiFetch";
 
 const ENDPOINT = "/invoices";
@@ -20,6 +24,26 @@ export const getInvoice = async (
   invoiceId: number | string,
 ): Promise<InvoiceResponse> => {
   return await apiFetch<InvoiceResponse>(`${ENDPOINT}/${invoiceId}`);
+};
+
+export const updateInvoice = async ({
+  invoiceId,
+  request,
+}: {
+  invoiceId: number | string;
+  request: InvoiceUpdateRequest;
+}): Promise<InvoiceResponse> => {
+  return await apiFetch<InvoiceResponse>(
+    `${ENDPOINT}/${invoiceId}`,
+    undefined,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(request),
+    },
+  );
 };
 
 export const generateInvoicePreview = async (

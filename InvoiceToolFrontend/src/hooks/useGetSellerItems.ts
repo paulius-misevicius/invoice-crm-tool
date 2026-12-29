@@ -9,7 +9,7 @@ export const useGetSellerItems = (
   >,
 ) => {
   const query = useQuery({
-    queryKey: ["get-seller-items", sellerId],
+    queryKey: ["get-seller-items", Number(sellerId)],
     queryFn: () => getSellerItems(sellerId),
     ...options,
   });
