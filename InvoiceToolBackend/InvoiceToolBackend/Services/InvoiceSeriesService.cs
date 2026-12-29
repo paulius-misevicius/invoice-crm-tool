@@ -18,7 +18,7 @@ namespace InvoiceToolBackend.Services
 
             var invoiceSeries = await invoiceSeriesRepository.GetAllForSellerAsync(sellerId);
 
-            return invoiceSeries.Adapt<List<InvoiceSeriesResponse>>();
+            return invoiceSeries;
         }
     }
 }

@@ -10,9 +10,6 @@ namespace InvoiceToolBackend.Dtos.Requests
         public int CustomerId { get; set; }
         [Required]
         [MaxLength(50)]
-        public required string SeriesName { get; set; }
-        [Required]
-        [MaxLength(50)]
         public required string SellerName { get; set; }
         [Required]
         [MaxLength(200)]

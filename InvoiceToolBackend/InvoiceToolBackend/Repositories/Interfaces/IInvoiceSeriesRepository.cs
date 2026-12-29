@@ -1,9 +1,9 @@
-﻿using InvoiceToolBackend.Entities;
+﻿using InvoiceToolBackend.Dtos.Responses;
 
 namespace InvoiceToolBackend.Repositories.Interfaces
 {
     public interface IInvoiceSeriesRepository
     {
-        Task<List<InvoiceSeries>> GetAllForSellerAsync(int sellerId);
+        Task<List<InvoiceSeriesResponse>> GetAllForSellerAsync(int sellerId);
     }
 }

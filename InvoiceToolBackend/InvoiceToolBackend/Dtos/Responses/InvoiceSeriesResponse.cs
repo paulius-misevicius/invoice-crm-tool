@@ -6,5 +6,6 @@
         public int SellerId { get; set; }
         public required string Name { get; set; }
         public bool IsDefault { get; set; }
+        public int NextInvoiceNumber { get; set; } = 0;
     }
 }
