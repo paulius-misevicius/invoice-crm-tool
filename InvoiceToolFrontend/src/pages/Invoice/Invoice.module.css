@@ -7,9 +7,6 @@
     flex-direction: column;
     flex: 1;
   }
-  .preview {
-    min-width: 500px;
-  }
 }
 .backButton {
   display: flex;

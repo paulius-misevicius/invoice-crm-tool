@@ -52,9 +52,7 @@ export const Invoice = () => {
           </div>
         )}
       </div>
-      <div className={styles.preview}>
-        <InvoicePreview values={values} />
-      </div>
+      <InvoicePreview values={values} />
     </div>
   );
 };
