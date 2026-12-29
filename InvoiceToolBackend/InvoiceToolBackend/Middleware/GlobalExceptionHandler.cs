@@ -5,13 +5,22 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace InvoiceToolBackend.Middleware
 {
-    public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService) : IExceptionHandler
+    public class GlobalExceptionHandler(
+        IProblemDetailsService problemDetailsService,
+        ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
     {
         public async ValueTask<bool> TryHandleAsync(
             HttpContext httpContext, 
             Exception exception, 
             CancellationToken cancellationToken)
         {
+            logger.LogError(
+                exception,
+                "Unhandled exception occurred while processing {Method} {Path}",
+                httpContext.Request.Method,
+                httpContext.Request.Path
+            );
+
             var response = exception is BaseException apiException
                 ? new
                 {

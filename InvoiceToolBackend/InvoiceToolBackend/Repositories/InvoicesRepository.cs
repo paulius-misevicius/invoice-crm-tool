@@ -10,6 +10,10 @@ namespace InvoiceToolBackend.Repositories
 {
     public class InvoicesRepository(ApplicationDbContext db, ITimeZoneService timeZoneService) : IInvoicesRepository
     {
+        public async Task UpdateInvoiceAsync()
+        {
+            await db.SaveChangesAsync();
+        }
         public async Task<Invoice?> GetInvoiceAsync(int invoiceId)
         {
             return await db.Invoices

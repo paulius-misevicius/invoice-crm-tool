@@ -10,5 +10,6 @@ namespace InvoiceToolBackend.Services.Interfaces
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery);
         Task<InvoiceResponse> GetInvoiceAsync(int invoiceId);
         byte[] GetInvoicePreview(InvoicePreviewRequest request);
+        Task<InvoiceResponse> UpdateInvoiceAsync(int invoiceId, InvoiceUpdateRequest request);
     }
 }

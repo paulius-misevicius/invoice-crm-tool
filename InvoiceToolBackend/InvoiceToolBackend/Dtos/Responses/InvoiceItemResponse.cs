@@ -1,8 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using InvoiceToolBackend.Entities;
-using Microsoft.EntityFrameworkCore;
-
-namespace InvoiceToolBackend.Dtos.Responses
+﻿namespace InvoiceToolBackend.Dtos.Responses
 {
     public class InvoiceItemResponse
     {

@@ -1,4 +1,5 @@
-﻿using InvoiceToolBackend.Dtos.Responses;
+﻿using InvoiceToolBackend.Dtos.Requests;
+using InvoiceToolBackend.Dtos.Responses;
 using InvoiceToolBackend.Entities;
 using Mapster;
 
@@ -9,6 +10,12 @@ namespace InvoiceToolBackend.Mappers
         public static void Register(TypeAdapterConfig config)
         {
             config.NewConfig<InvoiceSeries, InvoiceSeriesResponse>();
+            config.NewConfig<InvoiceUpdateRequest, Invoice>()
+                .Ignore(dest => dest.Id)
+                .Ignore(dest => dest.IssuedOn)
+                .Ignore(dest => dest.InvoiceNumber)
+                .Map(dest => dest.UpdatedOn, _ => DateTimeOffset.UtcNow);
+            config.NewConfig<InvoiceItemUpdateRequest, InvoiceItem>();
             config.NewConfig<SellerItem, SellerItemResponse>();
             config.NewConfig<Customer, CustomerResponse>();
             config.NewConfig<Seller, SellerResponse>();

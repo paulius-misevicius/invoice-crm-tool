@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace InvoiceToolBackend.Dtos.Requests
 {
-    public class InvoiceItemRequest
+    public class InvoiceItemPreviewRequest
     {
         [Required]
         [Range(1, int.MaxValue)]

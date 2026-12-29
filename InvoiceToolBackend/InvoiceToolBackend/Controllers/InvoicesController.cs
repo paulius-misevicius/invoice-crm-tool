@@ -29,7 +29,7 @@ namespace InvoiceToolBackend.Controllers
         }
 
         [HttpGet("{invoiceId:int}")]
-        [ProducesResponseType(typeof(PaginatedResponse<InvoiceResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(InvoiceResponse), StatusCodes.Status200OK)]
         public async Task<ActionResult<InvoiceResponse>> GetInvoiceAsync(
             [Range(1, int.MaxValue)] int invoiceId)
         {
@@ -45,6 +45,17 @@ namespace InvoiceToolBackend.Controllers
             var result = invoicesService.GetInvoicePreview(request);
 
             return File(result, "application/pdf");
-        } 
+        }
+
+        [HttpPut("{invoiceId:int}")]
+        [ProducesResponseType(typeof(InvoiceResponse), StatusCodes.Status200OK)]
+        public async Task<ActionResult<InvoiceResponse>> UpdateInvoiceAsync(
+            [Range(1, int.MaxValue)] int invoiceId,
+            [FromBody] InvoiceUpdateRequest request)
+        {
+            var result = await invoicesService.UpdateInvoiceAsync(invoiceId, request);
+
+            return Ok(result);
+        }
     }
 }

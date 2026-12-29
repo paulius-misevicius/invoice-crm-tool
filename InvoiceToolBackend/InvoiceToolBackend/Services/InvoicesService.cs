@@ -11,7 +11,9 @@ using QuestPDF.Fluent;
 
 namespace InvoiceToolBackend.Services
 {
-    public class InvoicesService(IInvoicesRepository invoicesRepository, ISellersRepository sellersRepository) : IInvoicesService
+    public class InvoicesService(
+        IInvoicesRepository invoicesRepository, ISellersRepository sellersRepository, IInvoiceItemsRepository invoiceItemsRepository)
+        : IInvoicesService
     {
         public async Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery)
@@ -27,7 +29,6 @@ namespace InvoiceToolBackend.Services
             return new PaginatedResponse<InvoiceResponse>(
                 invoices.Adapt<List<InvoiceResponse>>(), total, paginationQuery.Page, paginationQuery.Limit);
         }
-
         public async Task<InvoiceResponse> GetInvoiceAsync(int invoiceId)
         {
             var invoice = await invoicesRepository.GetInvoiceAsync(invoiceId)
@@ -35,12 +36,34 @@ namespace InvoiceToolBackend.Services
 
             return invoice.Adapt<InvoiceResponse>();
         }
-
         public byte[] GetInvoicePreview(InvoicePreviewRequest request)
         {
             var document = new InvoiceDocument(request);
 
             return document.GeneratePdf();
+        }
+        public async Task<InvoiceResponse> UpdateInvoiceAsync(int invoiceId, InvoiceUpdateRequest request)
+        {
+            var invoice = await invoicesRepository.GetInvoiceAsync(invoiceId)
+                ?? throw new NotFoundException($"Invoice with ID {invoiceId} was not found.");
+
+            var items = request.InvoiceItems.Adapt<List<InvoiceItem>>();
+
+            foreach (var item in items)
+            {
+                item.InvoiceId = invoiceId;
+            }
+
+            invoiceItemsRepository.RemoveAllItems(invoice.InvoiceItems);
+            invoiceItemsRepository.AddItems(items);
+
+            invoice.InvoiceItems = items;
+
+            request.Adapt(invoice);
+
+            await invoicesRepository.UpdateInvoiceAsync();
+
+            return invoice.Adapt<InvoiceResponse>();
         }
     }
 }

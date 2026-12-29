@@ -37,6 +37,6 @@ namespace InvoiceToolBackend.Dtos.Requests
         public string CustomerRegistrationNumber { get; set => field = Normalize(value); } = "-";
         [Required]
         [MinLength(1)]
-        public required List<InvoiceItemRequest> InvoiceItems { get; set; }
+        public required List<InvoiceItemPreviewRequest> InvoiceItems { get; set; }
     }
 }
