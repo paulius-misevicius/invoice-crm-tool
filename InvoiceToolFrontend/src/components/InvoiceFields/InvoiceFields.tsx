@@ -19,9 +19,12 @@ import type {
 } from "@mui/x-date-pickers";
 import AddIcon from "@mui/icons-material/Add";
 
-export const InvoiceFields = ({ isEditing, invoice }: InvoiceFieldsProps) => {
+export const InvoiceFields = ({
+  isEditing,
+  values,
+  setValues,
+}: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
-  const [values, setValues] = useState(invoice);
   const sortedInvoiceItems = [
     ...values.invoiceItems.sort((a, b) => a.lineNumber - b.lineNumber),
   ];

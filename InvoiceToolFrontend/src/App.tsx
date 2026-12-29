@@ -1,7 +1,12 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { ROUTES } from "./constants";
 import { CustomerList, Invoice, InvoiceList } from "./pages";
-import { AppLayoutShell, QueryParamsShell, SellerInfoShell } from "./shells";
+import {
+  AppLayoutShell,
+  InvoiceInfoShell,
+  QueryParamsShell,
+  SellerInfoShell,
+} from "./shells";
 
 const router = createBrowserRouter([
   {
@@ -24,8 +29,13 @@ const router = createBrowserRouter([
             ],
           },
           {
-            path: ROUTES.INVOICE.PATTERN,
-            element: <Invoice />,
+            element: <InvoiceInfoShell />,
+            children: [
+              {
+                path: ROUTES.INVOICE.PATTERN,
+                element: <Invoice />,
+              },
+            ],
           },
         ],
       },

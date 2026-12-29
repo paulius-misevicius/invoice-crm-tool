@@ -1,28 +1,19 @@
-import { Link, useParams } from "react-router";
+import { Link } from "react-router";
 import { ROUTES } from "../../constants";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
-import { useCustomContext, useGetInvoice } from "../../hooks";
-import { SellerInfoContext } from "../../shells";
-import { isValidNumber } from "../../utils";
+import { useCustomContext } from "../../hooks";
+import { InvoiceInfoContext, SellerInfoContext } from "../../shells";
 import { InvoiceFields, InvoicePreview } from "../../components";
 import EditDocumentIcon from "@mui/icons-material/EditDocument";
 import { useState } from "react";
 
 export const Invoice = () => {
   const seller = useCustomContext(SellerInfoContext);
-  const { invoiceId } = useParams();
+  const invoice = useCustomContext(InvoiceInfoContext);
+
+  const [values, setValues] = useState(invoice);
   const [isEditing, setIsEditing] = useState(false);
-
-  if (!invoiceId || !isValidNumber(invoiceId, 1, Number.MAX_SAFE_INTEGER)) {
-    return <h1>Invalid invoice ID</h1>;
-  }
-
-  const { data, isError, isPending } = useGetInvoice(invoiceId);
-
-  if (isError || isPending || !data) {
-    return <h1>...</h1>;
-  }
 
   return (
     <div className={styles.page}>
@@ -44,7 +35,11 @@ export const Invoice = () => {
             </button>
           )}
         </div>
-        <InvoiceFields isEditing={isEditing} invoice={data} />
+        <InvoiceFields
+          isEditing={isEditing}
+          values={values}
+          setValues={setValues}
+        />
         {isEditing && (
           <div className={styles.actionButtons}>
             <button
@@ -58,7 +53,7 @@ export const Invoice = () => {
         )}
       </div>
       <div className={styles.preview}>
-        <InvoicePreview />
+        <InvoicePreview values={values} />
       </div>
     </div>
   );
