@@ -26,9 +26,8 @@ namespace InvoiceToolBackend.Dtos.Requests
         [Required]
         [MaxLength(50)]
         public string SellerRegistrationNumber { get; set => field = Normalize(value); } = "-";
-        [Required]
         [MaxLength(50)]
-        public required string CustomerName { get; set; }
+        public string CustomerName { get; set => field = Normalize(value); } = "-";
         [MaxLength(200)]
         public string CustomerAddress { get; set => field = Normalize(value); } = "-";
         [MaxLength(50)]

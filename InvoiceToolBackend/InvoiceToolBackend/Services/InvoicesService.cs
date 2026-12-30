@@ -12,7 +12,11 @@ using QuestPDF.Fluent;
 namespace InvoiceToolBackend.Services
 {
     public class InvoicesService(
-        IInvoicesRepository invoicesRepository, ISellersRepository sellersRepository, IInvoiceItemsRepository invoiceItemsRepository)
+        IInvoicesRepository invoicesRepository, 
+        ISellersRepository sellersRepository, 
+        IInvoiceItemsRepository invoiceItemsRepository,
+        ISellerItemsRepository sellerItemsRepository,
+        IInvoiceSeriesRepository invoiceSeriesRepository)
         : IInvoicesService
     {
         public async Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
@@ -73,6 +77,32 @@ namespace InvoiceToolBackend.Services
             await invoicesRepository.UpdateInvoiceAsync();
 
             return invoice.Adapt<InvoiceResponse>();
+        }
+        public async Task<InvoiceDefaultResponse> GetDefaultSellerInvoiceAsync(int sellerId)
+        {
+            var seller = await sellersRepository.FindSellerAsync(sellerId) 
+                ?? throw new NotFoundException($"Seller with ID {sellerId} was not found.");
+
+            var defaultItem = await sellerItemsRepository.GetSellerDefaultAsync(sellerId)
+                ?? throw new NotFoundException($"Default invoice item for seller with ID {sellerId} was not found.");
+
+            var defaultSeries = await invoiceSeriesRepository.GetSellerDefaultAsync(sellerId)
+                ?? throw new NotFoundException($"Default invoice series for seller with ID {sellerId} was not found.");
+
+            var defaultInvoice = new InvoiceDefaultResponse
+            {
+                SellerId = sellerId,
+                SellerName = seller.Name,
+                SellerAddress = seller.Address,
+                SellerRegistrationNumber = seller.RegistrationNumber,
+                SellerVATNumber = seller.VATNumber,
+                InvoiceNumber = defaultSeries.NextInvoiceNumber,
+                SeriesName = defaultSeries.Name,
+                InvoiceAmount = defaultItem.Price,
+                InvoiceItems = [defaultItem.Adapt<InvoiceItemResponse>()]
+            };
+
+            return defaultInvoice;
         }
     }
 }

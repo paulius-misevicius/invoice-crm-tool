@@ -1,4 +1,5 @@
 ﻿using InvoiceToolBackend.Dtos.Queries;
+using InvoiceToolBackend.Dtos.Responses;
 using InvoiceToolBackend.Entities;
 
 namespace InvoiceToolBackend.Repositories.Interfaces
