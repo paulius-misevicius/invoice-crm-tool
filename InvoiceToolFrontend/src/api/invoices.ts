@@ -1,5 +1,6 @@
 import type { PaginatedResponse, QueryParams } from "../types";
 import type {
+  InvoiceDefaultResponse,
   InvoicePreviewRequest,
   InvoiceResponse,
   InvoiceUpdateRequest,
@@ -24,6 +25,14 @@ export const getInvoice = async (
   invoiceId: number | string,
 ): Promise<InvoiceResponse> => {
   return await apiFetch<InvoiceResponse>(`${ENDPOINT}/${invoiceId}`);
+};
+
+export const getDefaultInvoice = async (
+  sellerId: number | string,
+): Promise<InvoiceDefaultResponse> => {
+  return await apiFetch<InvoiceDefaultResponse>(
+    `${ENDPOINT}/seller/${sellerId}/new`,
+  );
 };
 
 export const updateInvoice = async ({

@@ -4,12 +4,12 @@ export interface InvoicePreviewRequest {
   issuedOn: string;
   sellerName: string;
   sellerAddress: string;
-  sellerVATNumber?: string;
+  sellerVATNumber: string | null;
   sellerRegistrationNumber: string;
-  customerName: string;
-  customerAddress?: string;
-  customerVATNumber?: string;
-  customerRegistrationNumber?: string;
+  customerName: string | null;
+  customerAddress: string | null;
+  customerVATNumber: string | null;
+  customerRegistrationNumber: string | null;
   invoiceItems: {
     lineNumber: number;
     name: string;

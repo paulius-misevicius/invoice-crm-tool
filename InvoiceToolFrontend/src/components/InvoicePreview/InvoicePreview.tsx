@@ -6,7 +6,7 @@ import styles from "./InvoicePreview.module.css";
 import CircularProgress from "@mui/material/CircularProgress";
 
 export const InvoicePreview = ({ values }: InvoicePreviewProps) => {
-  const { mutate, isPending } = useInvoicePreview();
+  const { mutate, isPending, isError } = useInvoicePreview();
 
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -51,7 +51,11 @@ export const InvoicePreview = ({ values }: InvoicePreviewProps) => {
       )}
       {(isPending || isLoading) && (
         <div className={styles.loader}>
-          <CircularProgress className={styles.spinner} />
+          {isError ? (
+            <p role="alert">Preview unavailable</p>
+          ) : (
+            <CircularProgress className={styles.spinner} />
+          )}
         </div>
       )}
     </div>

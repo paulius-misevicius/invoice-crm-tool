@@ -1,5 +1,5 @@
-import type { InvoiceResponse } from "../../types";
+import type { InvoiceDefaultResponse, InvoiceResponse } from "../../types";
 
 export interface InvoicePreviewProps {
-  values: InvoiceResponse;
+  values: InvoiceResponse | InvoiceDefaultResponse;
 }

@@ -44,7 +44,7 @@ export const ROUTES = {
     },
   },
   NEW_INVOICE: {
-    PATTERN: "sellers/:sellerId/invoices/new",
+    PATTERN: "/sellers/:sellerId/invoices/new",
     LINK: function ({ sellerId }: { sellerId: SellerId }) {
       return generatePath(this.PATTERN, {
         sellerId: String(sellerId),

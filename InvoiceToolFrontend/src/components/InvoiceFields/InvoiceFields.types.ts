@@ -1,8 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { InvoiceResponse } from "../../types";
+import type { InvoiceDefaultResponse, InvoiceResponse } from "../../types";
 
 export interface InvoiceFieldsProps {
   isEditing: boolean;
-  values: InvoiceResponse;
-  setValues: Dispatch<SetStateAction<InvoiceResponse>>;
+  values: InvoiceResponse | InvoiceDefaultResponse;
+  setValues: Dispatch<SetStateAction<InvoiceResponse | InvoiceDefaultResponse>>;
 }

@@ -43,12 +43,14 @@
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    button {
+    button,
+    a {
       padding: 4px 20px;
       border-radius: 4px;
     }
     .cancelButton {
       background-color: transparent;
+      border: 1px solid grey;
     }
     .primaryButton {
       display: flex;

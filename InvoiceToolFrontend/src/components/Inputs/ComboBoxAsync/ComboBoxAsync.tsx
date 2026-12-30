@@ -28,7 +28,10 @@ export const ComboBoxAsync = ({
       onClose={onClose}
       disableClearable
       isOptionEqualToValue={(option, value) => option.id === value.id}
-      getOptionLabel={(option) => String(option[displayProp])}
+      getOptionLabel={(option) => {
+        const displayLabel = option[displayProp];
+        return displayLabel == null ? "" : String(displayLabel);
+      }}
       filterOptions={(options) => options}
       options={options ?? []}
       loading={isLoading}
@@ -36,6 +39,7 @@ export const ComboBoxAsync = ({
         <TextField
           {...params}
           label={label}
+          placeholder="Select a customer"
           slotProps={{
             ...params.slotProps,
             input: {

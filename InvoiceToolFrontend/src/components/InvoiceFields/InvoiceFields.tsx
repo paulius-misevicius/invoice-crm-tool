@@ -8,7 +8,7 @@ import {
   useGetSellerInvoiceSeries,
   useGetSellerItems,
 } from "../../hooks";
-import { SellerInfoContext } from "../../shells";
+import { InvoiceInfoContext, SellerInfoContext } from "../../shells";
 import ClearIcon from "@mui/icons-material/Clear";
 import { CurrencyInput, DateInput, NumberInput } from "../Inputs";
 import { useGetDefaultSellerItem } from "../../hooks/useGetDefaultSellerItem";
@@ -25,6 +25,7 @@ export const InvoiceFields = ({
   setValues,
 }: InvoiceFieldsProps) => {
   const seller = useCustomContext(SellerInfoContext);
+  const { isNewInvoice } = useCustomContext(InvoiceInfoContext);
   const sortedInvoiceItems = [
     ...values.invoiceItems.sort((a, b) => a.lineNumber - b.lineNumber),
   ];
@@ -141,6 +142,7 @@ export const InvoiceFields = ({
     setValues((prev) => ({
       ...prev,
       seriesName: newValue.name,
+      invoiceNumber: newValue.nextInvoiceNumber,
     }));
   };
 
@@ -148,7 +150,7 @@ export const InvoiceFields = ({
     <section className={styles.invoiceFields}>
       <div className={styles.generalFields}>
         <ComboBoxAsync
-          disabled
+          disabled={!isNewInvoice}
           label="Series"
           value={invoiceSeriesDisplay}
           onChange={(_, newValue) => handleSeriesChange(newValue)}
@@ -160,20 +162,20 @@ export const InvoiceFields = ({
           displayProp="name"
         />
         <NumberInput
-          defaultValue={values.invoiceNumber}
+          value={values.invoiceNumber}
           label="Number"
           readOnly
           disabled
         />
         <DateInput
-          disabled={!isEditing}
+          disabled={!isEditing && !isNewInvoice}
           label="Date"
           value={values.issuedOn}
           onChange={(v, context) => handleDateChange(v, context)}
         />
       </div>
       <ComboBoxAsync
-        disabled={!isEditing}
+        disabled={!isEditing && !isNewInvoice}
         label="Customer"
         value={customerDisplay}
         onChange={(_, newValue) => handleCustomerChange(newValue)}
@@ -189,14 +191,14 @@ export const InvoiceFields = ({
           <div className={styles.invoiceItem} key={lineNumber}>
             <span>{lineNumber}.</span>
             <NumberInput
-              disabled={!isEditing}
+              disabled={!isEditing && !isNewInvoice}
               label="Quantity"
               value={quantity}
               min={1}
               onValueChange={(v) => handleItemNumberChange(v, id, "quantity")}
             />
             <ComboBoxAsync
-              disabled={!isEditing}
+              disabled={!isEditing && !isNewInvoice}
               className={styles.comboBox}
               label="Item"
               value={{ id, name }}
@@ -221,13 +223,13 @@ export const InvoiceFields = ({
               displayProp="name"
             />
             <CurrencyInput
-              disabled={!isEditing}
+              disabled={!isEditing && !isNewInvoice}
               width={140}
               label="Price"
               value={price}
               onValueChange={(v) => handleItemNumberChange(v, id, "price")}
             />
-            {isEditing &&
+            {(isEditing || isNewInvoice) &&
               lineNumber === values.invoiceItems.length &&
               lineNumber > 1 && (
                 <button
@@ -240,7 +242,7 @@ export const InvoiceFields = ({
               )}
           </div>
         ))}
-        {isEditing && (
+        {(isEditing || isNewInvoice) && (
           <button
             aria-label="Add invoice item"
             onClick={addInvoiceItem}

@@ -35,6 +35,10 @@ const router = createBrowserRouter([
                 path: ROUTES.INVOICE.PATTERN,
                 element: <Invoice />,
               },
+              {
+                path: ROUTES.NEW_INVOICE.PATTERN,
+                element: <Invoice />,
+              },
             ],
           },
         ],

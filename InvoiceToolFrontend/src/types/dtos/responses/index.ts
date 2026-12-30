@@ -4,3 +4,4 @@ export * from "./InvoiceResponse.types";
 export * from "./InvoiceSeriesResponse.types";
 export * from "./SellerItemResponse.types";
 export * from "./SellerResponse.types";
+export * from "./InvoiceDefaultResponse.types";

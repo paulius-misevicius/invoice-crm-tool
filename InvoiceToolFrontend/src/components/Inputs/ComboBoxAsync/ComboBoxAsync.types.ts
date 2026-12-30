@@ -8,7 +8,7 @@ import type { SyntheticEvent } from "react";
 export interface ComboBoxAsyncProps {
   disabled?: boolean;
   label: string;
-  value: Record<string, string | number>;
+  value: Record<string, string | number | null>;
   onChange:
     | ((
         event: React.SyntheticEvent<Element, Event>,

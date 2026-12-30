@@ -20,6 +20,7 @@ import {
   SortButton,
 } from "../../components";
 import { QueryParamsContext, SellerInfoContext } from "../../shells";
+import { Link } from "react-router";
 
 export const InvoiceList = () => {
   const seller = useCustomContext(SellerInfoContext);
@@ -72,7 +73,9 @@ export const InvoiceList = () => {
       />
       <header className={styles.headerSection}>
         <h1>All invoices</h1>
-        <button>Create new</button>
+        <Link to={ROUTES.NEW_INVOICE.LINK({ sellerId: seller.id })}>
+          Create new
+        </Link>
       </header>
       <section className={styles.filterSection}>
         {isSelectMode ? (

@@ -18,10 +18,11 @@ import DownloadIcon from "@mui/icons-material/Download";
 import { useState } from "react";
 import { formatDate } from "date-fns";
 import { useQueryClient } from "@tanstack/react-query";
+import type { InvoiceResponse } from "../../types";
 
 export const Invoice = () => {
   const seller = useCustomContext(SellerInfoContext);
-  const invoice = useCustomContext(InvoiceInfoContext);
+  const { data: invoice, isNewInvoice } = useCustomContext(InvoiceInfoContext);
   const addSnackbar = useCustomContext(SnackbarContext);
   const queryClient = useQueryClient();
 
@@ -36,6 +37,8 @@ export const Invoice = () => {
   const [isEditing, setIsEditing] = useState(false);
 
   const saveChanges = () => {
+    if (isNewInvoice) return;
+
     if (JSON.stringify(invoice) === JSON.stringify(values) || isUpdatePending) {
       setIsEditing(false);
       return;
@@ -44,7 +47,7 @@ export const Invoice = () => {
     updateMutation(
       {
         invoiceId: invoice.id,
-        request: values,
+        request: values as InvoiceResponse,
       },
       {
         onSuccess: () => {
@@ -75,6 +78,8 @@ export const Invoice = () => {
   };
 
   const downloadInvoice = () => {
+    if (isNewInvoice) return;
+
     downloadMutation(invoice.id, {
       onError: (error) =>
         addSnackbar({
@@ -87,15 +92,21 @@ export const Invoice = () => {
   return (
     <div className={styles.page}>
       <div className={styles.content}>
-        <Link
-          className={styles.backButton}
-          to={ROUTES.INVOICE_LIST.LINK({ sellerId: seller.id })}
-        >
-          <ChevronLeftIcon /> Back to list
-        </Link>
+        {!isNewInvoice && (
+          <Link
+            className={styles.backButton}
+            to={ROUTES.INVOICE_LIST.LINK({ sellerId: seller.id })}
+          >
+            <ChevronLeftIcon /> Back to list
+          </Link>
+        )}
         <div className={styles.header}>
-          <h1>{`Invoice ${invoice.seriesName}-${invoice.invoiceNumber}`}</h1>
-          {!isEditing && (
+          <h1>
+            {isNewInvoice
+              ? "New invoice"
+              : `Invoice ${invoice.seriesName}-${invoice.invoiceNumber}`}
+          </h1>
+          {!isEditing && !isNewInvoice && (
             <button
               onClick={() => setIsEditing(true)}
               className={styles.editButton}
@@ -110,26 +121,47 @@ export const Invoice = () => {
           setValues={setValues}
         />
         <div className={styles.footer}>
-          {invoice.updatedOn && (
+          {invoice.updatedOn ? (
             <p>Last updated: {formatDate(invoice.updatedOn, "yyyy-MM-dd")}</p>
+          ) : (
+            <span />
           )}
           <div className={styles.actionButtons}>
-            {isEditing ? (
+            {isEditing || isNewInvoice ? (
               <>
-                <button
-                  disabled={isUpdatePending}
-                  onClick={cancelEditing}
-                  className={styles.cancelButton}
-                >
-                  Cancel
-                </button>
-                <button
-                  disabled={isUpdatePending}
-                  onClick={saveChanges}
-                  className={styles.primaryButton}
-                >
-                  {isUpdatePending ? "Saving..." : "Save"}
-                </button>
+                {isNewInvoice ? (
+                  <Link
+                    className={styles.cancelButton}
+                    to={ROUTES.INVOICE_LIST.LINK({ sellerId: seller.id })}
+                  >
+                    Back
+                  </Link>
+                ) : (
+                  <button
+                    disabled={isUpdatePending}
+                    onClick={cancelEditing}
+                    className={styles.cancelButton}
+                  >
+                    Cancel
+                  </button>
+                )}
+                {isNewInvoice ? (
+                  <button
+                    disabled={isUpdatePending}
+                    onClick={saveChanges}
+                    className={styles.primaryButton}
+                  >
+                    Create
+                  </button>
+                ) : (
+                  <button
+                    disabled={isUpdatePending}
+                    onClick={saveChanges}
+                    className={styles.primaryButton}
+                  >
+                    {isUpdatePending ? "Saving..." : "Save"}
+                  </button>
+                )}
               </>
             ) : (
               <button

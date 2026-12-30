@@ -3,4 +3,5 @@ export interface InvoiceSeriesResponse {
   sellerId: number;
   name: string;
   isDefault: boolean;
+  nextInvoiceNumber: number;
 }
