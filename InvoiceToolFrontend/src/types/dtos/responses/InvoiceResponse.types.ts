@@ -8,7 +8,7 @@ export interface InvoiceResponse {
   invoiceNumber: number;
   invoiceAmount: number;
   issuedOn: string;
-  updatedOn: string;
+  updatedOn: string | null;
   sellerName: string;
   sellerAddress: string;
   sellerVATNumber: string;

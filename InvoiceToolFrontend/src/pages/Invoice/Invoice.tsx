@@ -1,8 +1,9 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { ROUTES } from "../../constants";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
 import {
+  useCreateInvoice,
   useCustomContext,
   useDownloadInvoice,
   useUpdateInvoice,
@@ -25,7 +26,10 @@ export const Invoice = () => {
   const { data: invoice, isNewInvoice } = useCustomContext(InvoiceInfoContext);
   const addSnackbar = useCustomContext(SnackbarContext);
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
+  const { mutate: createMutation, isPending: isCreationPending } =
+    useCreateInvoice();
   const { mutate: updateMutation, isPending: isUpdatePending } =
     useUpdateInvoice();
   const { mutate: downloadMutation, isPending: isDownloadPending } =
@@ -89,6 +93,31 @@ export const Invoice = () => {
     });
   };
 
+  const createInvoice = () => {
+    if (!values.customerId) return;
+
+    createMutation(values, {
+      onSuccess: (newInvoice) => {
+        addSnackbar({
+          message: "Invoice successfully created!",
+          type: "success",
+        });
+        navigate(
+          ROUTES.INVOICE.LINK({
+            sellerId: seller.id,
+            invoiceId: newInvoice.id,
+          }),
+        );
+      },
+      onError: (error) => {
+        addSnackbar({
+          message: `Failed to create. ${error.message}`,
+          type: "error",
+        });
+      },
+    });
+  };
+
   return (
     <div className={styles.page}>
       <div className={styles.content}>
@@ -147,11 +176,11 @@ export const Invoice = () => {
                 )}
                 {isNewInvoice ? (
                   <button
-                    disabled={isUpdatePending}
-                    onClick={saveChanges}
+                    disabled={isCreationPending}
+                    onClick={createInvoice}
                     className={styles.primaryButton}
                   >
-                    Create
+                    {isCreationPending ? "Creating..." : "Create"}
                   </button>
                 ) : (
                   <button
