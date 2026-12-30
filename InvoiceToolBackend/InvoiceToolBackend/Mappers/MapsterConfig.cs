@@ -19,6 +19,7 @@ namespace InvoiceToolBackend.Mappers
             config.NewConfig<SellerItem, SellerItemResponse>();
             config.NewConfig<Customer, CustomerResponse>();
             config.NewConfig<Seller, SellerResponse>();
+            config.NewConfig<Invoice, InvoiceDocumentRequest>();
             config.NewConfig<Invoice, InvoiceResponse>()
                 .Map(
                     dest => dest.InvoiceAmount,

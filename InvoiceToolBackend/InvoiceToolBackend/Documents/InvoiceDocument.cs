@@ -5,7 +5,7 @@ using QuestPDF.Infrastructure;
 
 namespace InvoiceToolBackend.Documents
 {
-    public class InvoiceDocument(InvoicePreviewRequest invoice) : IDocument
+    public class InvoiceDocument(InvoiceDocumentRequest invoice) : IDocument
     {
         public DocumentMetadata GetMetadata() => DocumentMetadata.Default;
         public void Compose(IDocumentContainer container)

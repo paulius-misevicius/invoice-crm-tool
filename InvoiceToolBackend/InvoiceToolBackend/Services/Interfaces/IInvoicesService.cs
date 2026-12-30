@@ -9,7 +9,8 @@ namespace InvoiceToolBackend.Services.Interfaces
         Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery);
         Task<InvoiceResponse> GetInvoiceAsync(int invoiceId);
-        byte[] GetInvoicePreview(InvoicePreviewRequest request);
+        byte[] GetInvoicePreview(InvoiceDocumentRequest request);
+        Task<byte[]> DownloadInvoiceAsync(int invoiceId);
         Task<InvoiceResponse> UpdateInvoiceAsync(int invoiceId, InvoiceUpdateRequest request);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace InvoiceToolBackend.Dtos.Requests
 {
-    public class InvoicePreviewRequest
+    public class InvoiceDocumentRequest
     {
         private static string Normalize(string? value)
         {

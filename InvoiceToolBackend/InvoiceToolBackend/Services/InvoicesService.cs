@@ -36,9 +36,18 @@ namespace InvoiceToolBackend.Services
 
             return invoice.Adapt<InvoiceResponse>();
         }
-        public byte[] GetInvoicePreview(InvoicePreviewRequest request)
+        public byte[] GetInvoicePreview(InvoiceDocumentRequest request)
         {
             var document = new InvoiceDocument(request);
+
+            return document.GeneratePdf();
+        }
+        public async Task<byte[]> DownloadInvoiceAsync(int invoiceId)
+        {
+            var invoice = await invoicesRepository.GetInvoiceAsync(invoiceId)
+                ?? throw new NotFoundException($"Invoice with ID {invoiceId} was not found.");
+
+            var document = new InvoiceDocument(invoice.Adapt<InvoiceDocumentRequest>());
 
             return document.GeneratePdf();
         }

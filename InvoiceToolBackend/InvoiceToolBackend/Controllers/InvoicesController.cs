@@ -40,11 +40,21 @@ namespace InvoiceToolBackend.Controllers
 
         [HttpPost("preview")]
         [ProducesResponseType(typeof(byte[]), StatusCodes.Status200OK)]
-        public ActionResult<byte[]> GetInvoicePreview([FromBody] InvoicePreviewRequest request)
+        public ActionResult<byte[]> GetInvoicePreview([FromBody] InvoiceDocumentRequest request)
         {
             var result = invoicesService.GetInvoicePreview(request);
 
             return File(result, "application/pdf");
+        }
+
+        [HttpGet("{invoiceId:int}/download")]
+        [ProducesResponseType(typeof(byte[]), StatusCodes.Status200OK)]
+        public async Task<ActionResult<byte[]>> DownloadInvoiceAsync(
+            [Range(1, int.MaxValue)] int invoiceId)
+        {
+            var result = await invoicesService.DownloadInvoiceAsync(invoiceId);
+
+            return File(result, "application/pdf", "invoice.pdf");
         }
 
         [HttpPut("{invoiceId:int}")]
