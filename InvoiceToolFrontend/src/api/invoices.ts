@@ -62,3 +62,16 @@ export const generateInvoicePreview = async (
     "blob",
   );
 };
+
+export const downloadInvoice = async (
+  invoiceId: number | string,
+): Promise<Blob> => {
+  return await apiFetch<Blob>(
+    `${ENDPOINT}/${invoiceId}/download`,
+    undefined,
+    {
+      method: "GET",
+    },
+    "blob",
+  );
+};

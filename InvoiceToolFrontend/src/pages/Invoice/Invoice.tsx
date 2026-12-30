@@ -2,7 +2,11 @@ import { Link } from "react-router";
 import { ROUTES } from "../../constants";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
-import { useCustomContext, useUpdateInvoice } from "../../hooks";
+import {
+  useCustomContext,
+  useDownloadInvoice,
+  useUpdateInvoice,
+} from "../../hooks";
 import { InvoiceInfoContext, SellerInfoContext } from "../../shells";
 import {
   InvoiceFields,
@@ -21,7 +25,12 @@ export const Invoice = () => {
   const addSnackbar = useCustomContext(SnackbarContext);
   const queryClient = useQueryClient();
 
-  const { mutate, isPending: isUpdatePending } = useUpdateInvoice();
+  const { mutate: updateMutation, isPending: isUpdatePending } =
+    useUpdateInvoice();
+  const { mutate: downloadMutation, isPending: isDownloadPending } =
+    useDownloadInvoice(
+      `invoice-${invoice.seriesName}-${invoice.invoiceNumber}.pdf`,
+    );
 
   const [values, setValues] = useState(invoice);
   const [isEditing, setIsEditing] = useState(false);
@@ -32,7 +41,7 @@ export const Invoice = () => {
       return;
     }
 
-    mutate(
+    updateMutation(
       {
         invoiceId: invoice.id,
         request: values,
@@ -50,7 +59,7 @@ export const Invoice = () => {
         },
         onError(error) {
           addSnackbar({
-            message: error.message,
+            message: `Update failed. ${error.message}`,
             type: "error",
           });
         },
@@ -63,6 +72,16 @@ export const Invoice = () => {
       setValues(invoice);
     }
     setIsEditing(false);
+  };
+
+  const downloadInvoice = () => {
+    downloadMutation(invoice.id, {
+      onError: (error) =>
+        addSnackbar({
+          message: `Download failed. ${error.message}`,
+          type: "error",
+        }),
+    });
   };
 
   return (
@@ -113,8 +132,13 @@ export const Invoice = () => {
                 </button>
               </>
             ) : (
-              <button className={styles.primaryButton}>
-                <DownloadIcon /> Download
+              <button
+                disabled={isDownloadPending || isUpdatePending}
+                onClick={downloadInvoice}
+                className={styles.primaryButton}
+              >
+                <DownloadIcon />
+                {isDownloadPending ? "Downloading..." : "Download"}
               </button>
             )}
           </div>

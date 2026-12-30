@@ -15,3 +15,4 @@ export * from "./paramsToArray";
 export * from "./joinRelatedQueryParams";
 export * from "./getTimeZone";
 export * from "./getDefaultParams";
+export * from "./handleDownload";
