@@ -9,6 +9,6 @@ namespace InvoiceToolBackend.Repositories.Interfaces
         Task<(List<Invoice> Invoices, int Total)> GetAllForSellerAsync(
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery);
         Task<Invoice?> GetInvoiceAsync(int invoiceId);
-        Task UpdateInvoiceAsync();
+        void AddInvoice(Invoice invoice);
     }
 }

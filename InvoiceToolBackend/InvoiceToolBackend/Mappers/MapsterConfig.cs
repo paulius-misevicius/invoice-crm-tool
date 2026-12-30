@@ -9,6 +9,8 @@ namespace InvoiceToolBackend.Mappers
     {
         public static void Register(TypeAdapterConfig config)
         {
+            config.NewConfig<InvoiceItemCreateRequest, InvoiceItem>();
+            config.NewConfig<InvoiceCreateRequest, Invoice>();
             config.NewConfig<SellerItem, InvoiceItemResponse>()
                 .Map(dest => dest.Id, _ => 1)
                 .Map(dest => dest.LineNumber, _ => 1)

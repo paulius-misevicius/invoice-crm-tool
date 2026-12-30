@@ -13,5 +13,9 @@ namespace InvoiceToolBackend.Repositories
                 .Where(c => c.SellerId == sellerId && c.IsActive)
                 .ToListAsync();
         }
+        public async Task<Customer?> FindCustomerAsync(int customerId)
+        {
+            return await db.Customers.FindAsync(customerId);
+        }
     }
 }

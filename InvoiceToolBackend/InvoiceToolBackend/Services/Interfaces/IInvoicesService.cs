@@ -13,5 +13,6 @@ namespace InvoiceToolBackend.Services.Interfaces
         Task<byte[]> DownloadInvoiceAsync(int invoiceId);
         Task<InvoiceResponse> UpdateInvoiceAsync(int invoiceId, InvoiceUpdateRequest request);
         Task<InvoiceDefaultResponse> GetDefaultSellerInvoiceAsync(int sellerId);
+        Task<InvoiceResponse> CreateInvoiceAsync(InvoiceCreateRequest request);
     }
 }

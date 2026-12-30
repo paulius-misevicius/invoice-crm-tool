@@ -9,7 +9,7 @@
         public int InvoiceNumber { get; set; }
         public decimal InvoiceAmount { get; set; }
         public DateTimeOffset IssuedOn { get; set; }
-        public DateTimeOffset UpdatedOn { get; set; }
+        public DateTimeOffset? UpdatedOn { get; set; }
         public required string SellerName { get; set; }
         public string SellerAddress { get; set; } = string.Empty;
         public string SellerVATNumber { get; set; } = string.Empty;

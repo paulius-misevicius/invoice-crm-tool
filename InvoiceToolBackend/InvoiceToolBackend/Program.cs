@@ -46,6 +46,7 @@ builder.Services.AddScoped<ISellersRepository, SellersRepository>();
 builder.Services.AddScoped<ISellerItemsRepository, SellerItemsRepository>();
 builder.Services.AddScoped<IInvoiceSeriesRepository, InvoiceSeriesRepository>();
 builder.Services.AddScoped<IInvoiceItemsRepository, InvoiceItemsRepository>();
+builder.Services.AddScoped<IGeneralRepository, GeneralRepository>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(
     options => options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));

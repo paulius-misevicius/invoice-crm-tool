@@ -28,7 +28,7 @@ namespace InvoiceToolBackend.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{invoiceId:int}")]
+        [HttpGet("{invoiceId:int}", Name = nameof(GetInvoiceAsync))]
         [ProducesResponseType(typeof(InvoiceResponse), StatusCodes.Status200OK)]
         public async Task<ActionResult<InvoiceResponse>> GetInvoiceAsync(
             [Range(1, int.MaxValue)] int invoiceId)
@@ -76,6 +76,16 @@ namespace InvoiceToolBackend.Controllers
             var result = await invoicesService.GetDefaultSellerInvoiceAsync(sellerId);
 
             return Ok(result);
+        }
+
+        [HttpPost]
+        [ProducesResponseType(typeof(InvoiceResponse), StatusCodes.Status201Created)]
+        public async Task<ActionResult<InvoiceResponse>> CreateInvoiceAsync(
+            [FromBody] InvoiceCreateRequest request)
+        {
+            var invoice = await invoicesService.CreateInvoiceAsync(request);
+
+            return CreatedAtRoute(nameof(GetInvoiceAsync), new { invoiceId = invoice.Id }, invoice);
         }
     }
 }

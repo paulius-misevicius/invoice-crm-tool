@@ -16,7 +16,9 @@ namespace InvoiceToolBackend.Services
         ISellersRepository sellersRepository, 
         IInvoiceItemsRepository invoiceItemsRepository,
         ISellerItemsRepository sellerItemsRepository,
-        IInvoiceSeriesRepository invoiceSeriesRepository)
+        IInvoiceSeriesRepository invoiceSeriesRepository,
+        ICustomersRepository customersRepository,
+        IGeneralRepository generalRepository)
         : IInvoicesService
     {
         public async Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
@@ -74,7 +76,7 @@ namespace InvoiceToolBackend.Services
 
             request.Adapt(invoice);
 
-            await invoicesRepository.UpdateInvoiceAsync();
+            await generalRepository.SaveChangesAsync();
 
             return invoice.Adapt<InvoiceResponse>();
         }
@@ -103,6 +105,29 @@ namespace InvoiceToolBackend.Services
             };
 
             return defaultInvoice;
+        }
+        public async Task<InvoiceResponse> CreateInvoiceAsync(InvoiceCreateRequest request)
+        {
+            if (await customersRepository.FindCustomerAsync(request.CustomerId) is null)
+            {
+                throw new NotFoundException($"Customer with ID {request.CustomerId} was not found.");
+            }
+            if (await sellersRepository.FindSellerAsync(request.SellerId) is null)
+            {
+                throw new NotFoundException($"Seller with ID {request.SellerId} was not found.");
+            }
+
+            var invoice = request.Adapt<Invoice>();
+
+            invoice.InvoiceItems = request.InvoiceItems
+                .Select(i => i.Adapt<InvoiceItem>())
+                .ToList();
+
+            invoicesRepository.AddInvoice(invoice);
+
+            await generalRepository.SaveChangesAsync();
+
+            return invoice.Adapt<InvoiceResponse>();
         }
     }
 }
