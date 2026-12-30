@@ -4,7 +4,11 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import styles from "./Invoice.module.css";
 import { useCustomContext, useUpdateInvoice } from "../../hooks";
 import { InvoiceInfoContext, SellerInfoContext } from "../../shells";
-import { InvoiceFields, InvoicePreview } from "../../components";
+import {
+  InvoiceFields,
+  InvoicePreview,
+  SnackbarContext,
+} from "../../components";
 import EditDocumentIcon from "@mui/icons-material/EditDocument";
 import DownloadIcon from "@mui/icons-material/Download";
 import { useState } from "react";
@@ -14,15 +18,17 @@ import { useQueryClient } from "@tanstack/react-query";
 export const Invoice = () => {
   const seller = useCustomContext(SellerInfoContext);
   const invoice = useCustomContext(InvoiceInfoContext);
+  const addSnackbar = useCustomContext(SnackbarContext);
   const queryClient = useQueryClient();
 
-  const { mutate } = useUpdateInvoice();
+  const { mutate, isPending: isUpdatePending } = useUpdateInvoice();
 
   const [values, setValues] = useState(invoice);
   const [isEditing, setIsEditing] = useState(false);
 
   const saveChanges = () => {
-    if (JSON.stringify(invoice) === JSON.stringify(values)) {
+    if (JSON.stringify(invoice) === JSON.stringify(values) || isUpdatePending) {
+      setIsEditing(false);
       return;
     }
 
@@ -37,6 +43,16 @@ export const Invoice = () => {
             queryKey: ["get-invoice", invoice.id],
           });
           setIsEditing(false);
+          addSnackbar({
+            message: "Invoice successfully updated!",
+            type: "success",
+          });
+        },
+        onError(error) {
+          addSnackbar({
+            message: error.message,
+            type: "error",
+          });
         },
       },
     );
@@ -48,7 +64,7 @@ export const Invoice = () => {
     }
     setIsEditing(false);
   };
-  console.log(invoice);
+
   return (
     <div className={styles.page}>
       <div className={styles.content}>
@@ -81,11 +97,19 @@ export const Invoice = () => {
           <div className={styles.actionButtons}>
             {isEditing ? (
               <>
-                <button onClick={cancelEditing} className={styles.cancelButton}>
+                <button
+                  disabled={isUpdatePending}
+                  onClick={cancelEditing}
+                  className={styles.cancelButton}
+                >
                   Cancel
                 </button>
-                <button onClick={saveChanges} className={styles.primaryButton}>
-                  Save
+                <button
+                  disabled={isUpdatePending}
+                  onClick={saveChanges}
+                  className={styles.primaryButton}
+                >
+                  {isUpdatePending ? "Saving..." : "Save"}
                 </button>
               </>
             ) : (

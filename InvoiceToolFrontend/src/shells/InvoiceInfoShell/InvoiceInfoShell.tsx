@@ -10,7 +10,7 @@ export const InvoiceInfoShell = () => {
     return <h1>Invalid invoice ID</h1>;
   }
 
-  const { data, isError, isPending } = useGetInvoice(invoiceId);
+  const { data, isError, isPending, dataUpdatedAt } = useGetInvoice(invoiceId);
 
   if (isError || isPending || !data) {
     return <h1>...</h1>;
@@ -18,7 +18,7 @@ export const InvoiceInfoShell = () => {
 
   return (
     <InvoiceInfoContext.Provider value={data}>
-      <Outlet />
+      <Outlet key={dataUpdatedAt} />
     </InvoiceInfoContext.Provider>
   );
 };
