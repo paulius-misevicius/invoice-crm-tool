@@ -2,7 +2,11 @@ import styles from "./InvoiceList.module.css";
 import { ROUTES } from "../../constants";
 import { useState } from "react";
 import { LIST_PROPERTIES } from "./InvoiceList.constants";
-import { useCustomContext, useGetSellerInvoices } from "../../hooks";
+import {
+  useCustomContext,
+  useDownloadInvoiceArchive,
+  useGetSellerInvoices,
+} from "../../hooks";
 import {
   formatAmount,
   formatDate,
@@ -17,6 +21,7 @@ import {
   LabelRow,
   PaginationBar,
   SelectBar,
+  SnackbarContext,
   SortButton,
 } from "../../components";
 import { QueryParamsContext, SellerInfoContext } from "../../shells";
@@ -24,11 +29,13 @@ import { Link } from "react-router";
 
 export const InvoiceList = () => {
   const seller = useCustomContext(SellerInfoContext);
+  const addSnackbar = useCustomContext(SnackbarContext);
   const { queryParams } = useCustomContext(QueryParamsContext);
   const { data, isError, isPending } = useGetSellerInvoices(
     seller.id,
     queryParams,
   );
+  const archiveDownloadMutation = useDownloadInvoiceArchive();
 
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -64,6 +71,18 @@ export const InvoiceList = () => {
     setIsModalOpen((prev) => !prev);
   };
 
+  const downloadInvoices = () => {
+    if (totalSelectedCount < 1 || archiveDownloadMutation.isPending) return;
+
+    archiveDownloadMutation.mutate([...selectedIds], {
+      onError: (error) =>
+        addSnackbar({
+          message: `Download failed. ${error.message}`,
+          type: "error",
+        }),
+    });
+  };
+
   return (
     <>
       <FilterModal
@@ -73,13 +92,18 @@ export const InvoiceList = () => {
       />
       <header className={styles.headerSection}>
         <h1>All invoices</h1>
-        <Link to={ROUTES.NEW_INVOICE.LINK({ sellerId: seller.id })}>
+        <Link
+          className={styles.createButton}
+          to={ROUTES.NEW_INVOICE.LINK({ sellerId: seller.id })}
+        >
           Create new
         </Link>
       </header>
       <section className={styles.filterSection}>
         {isSelectMode ? (
           <SelectBar
+            handleDownload={downloadInvoices}
+            isDownloadPending={archiveDownloadMutation.isPending}
             cancelSelect={cancelSelect}
             selectedCount={totalSelectedCount}
             totalCount={total}

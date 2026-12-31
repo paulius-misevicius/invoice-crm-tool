@@ -8,3 +8,4 @@ export * from "./useInvoicePreview";
 export * from "./useUpdateInvoice";
 export * from "./useDownloadInvoice";
 export * from "./useCreateInvoice";
+export * from "./useDownloadInvoiceArchive";

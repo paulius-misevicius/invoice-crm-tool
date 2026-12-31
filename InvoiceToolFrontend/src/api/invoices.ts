@@ -97,3 +97,20 @@ export const downloadInvoice = async (
     "blob",
   );
 };
+
+export const downloadInvoiceArchive = async (
+  invoiceIds: (number | string)[],
+): Promise<Blob> => {
+  return await apiFetch<Blob>(
+    `${ENDPOINT}/download`,
+    undefined,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(invoiceIds),
+    },
+    "blob",
+  );
+};
