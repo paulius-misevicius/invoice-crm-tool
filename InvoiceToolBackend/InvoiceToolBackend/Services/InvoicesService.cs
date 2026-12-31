@@ -1,4 +1,5 @@
-﻿using InvoiceToolBackend.Documents;
+﻿using System.IO.Compression;
+using InvoiceToolBackend.Documents;
 using InvoiceToolBackend.Dtos.Queries;
 using InvoiceToolBackend.Dtos.Requests;
 using InvoiceToolBackend.Dtos.Responses;
@@ -21,6 +22,36 @@ namespace InvoiceToolBackend.Services
         IGeneralRepository generalRepository)
         : IInvoicesService
     {
+        public async Task<byte[]> DownloadInvoiceArchiveAsync(List<int> invoiceIds)
+        {
+            using var memoryStream = new MemoryStream();
+
+            using (var archive = new ZipArchive(
+                memoryStream,
+                ZipArchiveMode.Create,
+                leaveOpen: true))
+            {
+                foreach (var invoiceId in invoiceIds)
+                {
+                    var invoice = await invoicesRepository.GetInvoiceAsync(invoiceId)
+                        ?? throw new NotFoundException($"Invoice with ID {invoiceId} was not found.");
+
+                    var document = new InvoiceDocument(invoice.Adapt<InvoiceDocumentRequest>());
+
+                    var pdfBytes = document.GeneratePdf();
+
+                    var entry = archive.CreateEntry(
+                        $"invoice-{invoice.SeriesName}-{invoice.InvoiceNumber}.pdf",
+                        CompressionLevel.Fastest);
+
+                    using var entryStream = entry.Open();
+
+                    entryStream.Write(pdfBytes);
+                }
+            }
+
+            return memoryStream.ToArray();
+        }
         public async Task<PaginatedResponse<InvoiceResponse>> GetAllForSellerAsync(
             int sellerId, PaginationQuery paginationQuery, SortQuery sortQuery, FilterQuery filterQuery)
         {

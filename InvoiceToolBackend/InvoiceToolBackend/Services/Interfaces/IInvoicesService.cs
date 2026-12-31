@@ -11,6 +11,7 @@ namespace InvoiceToolBackend.Services.Interfaces
         Task<InvoiceResponse> GetInvoiceAsync(int invoiceId);
         byte[] GetInvoicePreview(InvoiceDocumentRequest request);
         Task<byte[]> DownloadInvoiceAsync(int invoiceId);
+        Task<byte[]> DownloadInvoiceArchiveAsync(List<int> invoiceIds);
         Task<InvoiceResponse> UpdateInvoiceAsync(int invoiceId, InvoiceUpdateRequest request);
         Task<InvoiceDefaultResponse> GetDefaultSellerInvoiceAsync(int sellerId);
         Task<InvoiceResponse> CreateInvoiceAsync(InvoiceCreateRequest request);

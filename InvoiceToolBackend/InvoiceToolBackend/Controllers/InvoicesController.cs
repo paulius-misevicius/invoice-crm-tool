@@ -57,6 +57,16 @@ namespace InvoiceToolBackend.Controllers
             return File(result, "application/pdf", "invoice.pdf");
         }
 
+        [HttpPost("download")]
+        [ProducesResponseType(typeof(byte[]), StatusCodes.Status200OK)]
+        public async Task<ActionResult<byte[]>> DownloadInvoiceArchiveAsync(
+            [FromBody] List<int> invoiceIds)
+        {
+            var result = await invoicesService.DownloadInvoiceArchiveAsync(invoiceIds);
+
+            return File(result, "application/zip", "invoices.zip");
+        }
+
         [HttpPut("{invoiceId:int}")]
         [ProducesResponseType(typeof(InvoiceResponse), StatusCodes.Status200OK)]
         public async Task<ActionResult<InvoiceResponse>> UpdateInvoiceAsync(
