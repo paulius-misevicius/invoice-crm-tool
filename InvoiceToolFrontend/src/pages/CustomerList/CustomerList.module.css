@@ -1,0 +1,31 @@
+.headerSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .createButton {
+    padding: 4px 12px;
+    border: 1px solid grey;
+    border-radius: 4px;
+    background-color: black;
+    color: white;
+  }
+}
+.listSection {
+  display: flex;
+  flex-direction: column;
+  margin-top: 36px;
+  border: 1px solid grey;
+  box-shadow: 8px 8px 2px grey;
+  border-radius: 20px;
+  overflow: hidden;
+  .customerRow {
+    padding: 16px 20px;
+    border-bottom: 1px solid lightgrey;
+    &:hover {
+      background-color: lightgray;
+    }
+    &:last-child {
+      border: none;
+    }
+  }
+}

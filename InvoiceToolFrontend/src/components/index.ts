@@ -1,6 +1,6 @@
 export * from "./FilterBar";
 export * from "./FilterLabels";
-export * from "./ListRow";
+export * from "./List";
 export * from "./Modal";
 export * from "./PaginationBar";
 export * from "./PaginationButton";

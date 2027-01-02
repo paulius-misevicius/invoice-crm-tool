@@ -1,3 +1,17 @@
+.list {
+  margin-top: 36px;
+  border: 1px solid grey;
+  box-shadow: 8px 8px 2px grey;
+  border-radius: 20px;
+  overflow: hidden;
+  .labelRow {
+    padding-block: 16px;
+    border-bottom: 1px solid black;
+  }
+  .invoiceRow {
+    padding-block: 16px;
+  }
+}
 .listRow {
   --side-width: 120px;
 
@@ -6,6 +20,7 @@
   align-items: center;
   width: 100%;
   transition: background-color 0.15s ease;
+  border-bottom: 1px solid lightgrey;
   .checkbox {
     width: 16px;
     height: 16px;
@@ -17,18 +32,18 @@
   .listRowContent {
     display: grid;
     gap: 20px;
-    grid-template-columns:
+    /* grid-template-columns:
       minmax(0, 0.4fr) minmax(0, 0.4fr) minmax(0, 1fr)
-      minmax(0, 0.6fr) minmax(0, 0.4fr) var(--side-width);
+      minmax(0, 0.6fr) minmax(0, 0.4fr) var(--side-width); */
     align-items: center;
-  }
-  .invoiceRow {
-    padding-block: 16px;
   }
   &:has(.invoiceRow:hover) {
     background-color: lightgray;
   }
   &:has(.checkbox:checked):has(.invoiceRow) {
     background-color: lightblue;
+  }
+  &:last-child {
+    border: none;
   }
 }

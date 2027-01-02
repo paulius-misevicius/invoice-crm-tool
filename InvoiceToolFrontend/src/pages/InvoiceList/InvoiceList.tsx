@@ -17,12 +17,11 @@ import {
 import {
   FilterBar,
   FilterModal,
-  InvoiceRow,
-  LabelRow,
+  List,
+  ListRow,
   PaginationBar,
   SelectBar,
   SnackbarContext,
-  SortButton,
 } from "../../components";
 import { QueryParamsContext, SellerInfoContext } from "../../shells";
 import { Link } from "react-router";
@@ -53,6 +52,10 @@ export const InvoiceList = () => {
   }, 0);
   const totalSelectedCount = selectedIds.size;
   const isSelectMode = totalSelectedCount > 0;
+  const rowStyle = {
+    gridTemplateColumns:
+      "minmax(0, 0.4fr) minmax(0, 0.4fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 0.4fr) var(--side-width)",
+  };
 
   const cancelSelect = () => unselectAllItems(setSelectedIds);
 
@@ -112,45 +115,39 @@ export const InvoiceList = () => {
           <FilterBar toggleModal={toggleModal} />
         )}
       </section>
-      <section className={styles.listSection}>
-        <LabelRow
-          className={styles.labelRow}
-          isSelected={selectedPageItemCount === pageItemCount}
-          handleSelectAll={handleSelectAll}
-        >
-          {LIST_PROPERTIES.map((prop) => (
-            <SortButton key={prop} prop={prop} />
-          ))}
-        </LabelRow>
-        <div className={styles.invoiceList}>
-          {invoices.map((item) => (
-            <InvoiceRow
-              isSelectMode={isSelectMode}
-              handleSelect={handleSelect}
-              id={item.id}
-              key={item.id}
-              isSelected={selectedIds.has(item.id)}
-              className={styles.invoiceRow}
-              to={ROUTES.INVOICE.LINK({
-                sellerId: seller.id,
-                invoiceId: item.id,
+      <List
+        labels={LIST_PROPERTIES}
+        style={rowStyle}
+        isSelected={selectedPageItemCount === pageItemCount}
+        handleSelectAll={handleSelectAll}
+      >
+        {invoices.map((i) => (
+          <ListRow
+            style={rowStyle}
+            isSelectMode={isSelectMode}
+            handleSelect={handleSelect}
+            id={i.id}
+            key={i.id}
+            isSelected={selectedIds.has(i.id)}
+            to={ROUTES.INVOICE.LINK({
+              sellerId: seller.id,
+              invoiceId: i.id,
+            })}
+          >
+            <p>{i.seriesName}</p>
+            <p>{i.invoiceNumber}</p>
+            <p>{i.customerName}</p>
+            <p>
+              {formatAmount({
+                amount: i.invoiceAmount,
+                includeDecimals: true,
+                includeSymbol: true,
               })}
-            >
-              <p>{item.seriesName}</p>
-              <p>{item.invoiceNumber}</p>
-              <p>{item.customerName}</p>
-              <p>
-                {formatAmount({
-                  amount: item.invoiceAmount,
-                  includeDecimals: true,
-                  includeSymbol: true,
-                })}
-              </p>
-              <p>{formatDate(item.issuedOn)}</p>
-            </InvoiceRow>
-          ))}
-        </div>
-      </section>
+            </p>
+            <p>{formatDate(i.issuedOn)}</p>
+          </ListRow>
+        ))}
+      </List>
       <PaginationBar totalPages={totalPages} />
     </>
   );

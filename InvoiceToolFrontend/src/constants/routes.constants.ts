@@ -2,6 +2,7 @@ import { generatePath } from "react-router";
 
 type SellerId = string | number;
 type InvoiceId = string | number;
+type CustomerId = string | number;
 
 export const ROUTES = {
   HOME: {
@@ -17,6 +18,21 @@ export const ROUTES = {
     LINK: function ({ sellerId }: { sellerId: SellerId }) {
       return generatePath(this.PATTERN, {
         sellerId: String(sellerId),
+      });
+    },
+  },
+  CUSTOMER: {
+    PATTERN: "/sellers/:sellerId/customers/:customerId",
+    LINK: function ({
+      sellerId,
+      customerId,
+    }: {
+      sellerId: SellerId;
+      customerId: CustomerId;
+    }) {
+      return generatePath(this.PATTERN, {
+        sellerId: String(sellerId),
+        customerId: String(customerId),
       });
     },
   },
